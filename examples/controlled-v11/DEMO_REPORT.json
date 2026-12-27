@@ -1,0 +1,26 @@
+{
+  "release": "SVE × TFW Synergy v1.1.0",
+  "scope": "controlled-local-P0",
+  "real": [
+    "PDF/ZIP parsing",
+    "Wasmtime execution",
+    "SQLite authority/CAS",
+    "Ed25519 signature",
+    "loopback HTTP effect and receipt",
+    "offline replay"
+  ],
+  "simulated": [
+    "Colony/PostgreSQL task API",
+    "human/reviewer attribution"
+  ],
+  "model_calls": 0,
+  "paid_api_calls": 0,
+  "external_network_effects": 0,
+  "live_contabo_or_docker_test": false,
+  "trace_id": "fde2a890-d924-4870-8d9c-8cf4d4a9d41d",
+  "lifecycle": "DONE",
+  "certificate_id": "274c7ceb67658c17b014420d2665b0bdbbace0187940fdb41dd8890f265963dc",
+  "body_export": "body",
+  "trace_export": "trace/SVE_20261004-130149_T8B3D666C",
+  "loopback_receiver_calls": 1
+}

@@ -1,0 +1,37 @@
+name: phase-algebra-kernel-package
+objective: Build phase_algebra_kernel, the smallest faithful Phase Algebra IV four-beat SVD (n <= 128) that Part V marks as design-only, with proof-carrying certificates and a Docker comparison against
+  LAPACK and nalgebra SVD; previous packages stay in archive.
+owner: human-operator
+data_class: external
+complexity: high
+risk: low
+priority: 30
+max_cost_usd: 9
+constraints:
+- Sources are /projects/phase_algebra (BRIEF.md, papers/, archive/); food refs carry BRIEF.md and the Part V kernel excerpt.
+- Candidate files only; no deployment, no edits to archive/; the Human runs the Docker acceptance.
+- Evidence classes [E]/[M]/[I]/[H]; no speed claim against LAPACK; negative results are reported with numbers.
+stages:
+- id: design
+  ants:
+  - class: architect
+    count: 2
+    objective: From BRIEF.md and the Part V kernel excerpt, design phase_algebra_kernel - module and API list, the four beats in pseudocode with the Wilkinson shift mu = rho+ +- rho- and its restoration,
+      commuting layers applied as one matrix product, certificate fields, profiles, tests and the compare table. Name what must not be claimed.
+    attempt_key: pa-kernel:design
+    repeat_rationale: Earlier 2026-10-11 attempts failed on infrastructure, not on the task (colony-api lease omitted priority; a model relay returned an empty reply after a denied tool call). Both fixed; rerun.
+- id: build
+  ants:
+  - class: builder
+    objective: Implement phase_algebra_kernel per /projects/phase_algebra/BRIEF.md and the sealed designs. Write every package file into the candidate directory (Cargo.toml, src/*.rs, tests, compare/ crate
+      and compare/Dockerfile, root Dockerfile, README.md, CHANGELOG.md). Report only checks actually run; list the Docker acceptance as unchecked if you could not run it.
+    attempt_key: pa-kernel:build
+    repeat_rationale: Earlier 2026-10-11 attempts failed on infrastructure, not on the task (colony-api lease omitted priority; a model relay returned an empty reply after a denied tool call). The Hermes gateway
+      call also failed once with HTTP 500. All fixed; rerun.
+- id: verify
+  ants:
+  - class: verifier
+    count: 2
+    objective: Independently audit the builder result against BRIEF.md and the Part V kernel - phasor identities, shift restoration, orthogonality drift, determinism, missing profiles or compare columns,
+      and every overclaim. Each acceptance step stays unchecked unless sealed evidence exists.
+    attempt_key: pa-kernel:verify

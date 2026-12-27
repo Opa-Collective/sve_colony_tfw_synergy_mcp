@@ -1,0 +1,31 @@
+{
+  "branch_trace_id": "fde2a890-d924-4870-8d9c-8cf4d4a9d41d",
+  "food_refs": [
+    "c8eae0f1b2636630aadc412b1f54b245c58f6fe313804f5bf45c1dbe34be7aea"
+  ],
+  "outputs": [
+    {
+      "media_type": "text/markdown",
+      "path": "article/README.md",
+      "sha256": "3e61091eee2d8a63f10ea439940ea4dc8b319d7478e03710843f035c6c855030",
+      "size_bytes": 127
+    },
+    {
+      "media_type": "text/x-python",
+      "path": "software/count.py",
+      "sha256": "09a88225ace91317f318e35c002798ee2970e78122fd018398a5101a9289e1ae",
+      "size_bytes": 59
+    },
+    {
+      "media_type": "application/json",
+      "path": "data/scope.json",
+      "sha256": "9e228e905a0bb532fd6031bc47fed3a43c1965d46d3752385dafad4ad261136a",
+      "size_bytes": 53
+    }
+  ],
+  "parent_head": "0000000000000000000000000000000000000000000000000000000000000000",
+  "schema": "sve.body.v1",
+  "state": {
+    "input_bytes": "0000001662"
+  }
+}

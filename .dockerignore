@@ -1,0 +1,15 @@
+.git
+.env
+.env.*
+food_inbox
+.venv
+.vendor
+runtime
+data
+backups
+projects
+target
+upload
+__pycache__
+**/__pycache__
+**/*.pyc

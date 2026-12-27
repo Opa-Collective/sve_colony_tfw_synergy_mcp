@@ -1,0 +1,8 @@
+{
+  "release_manifest": "383 files verified",
+  "demo": "pass, real Wasm/CAS/signature/loopback escrow and capsule replay",
+  "init": "pass",
+  "validate": "pass",
+  "compose_all_profiles": "pass",
+  "scope": "extracted ZIP source with pinned runtime dependencies; no actual Docker or production boot"
+}

@@ -1,0 +1,6 @@
+# Template only; reviewer must inspect actual candidate and evidence.
+actor: separate-human-reviewer
+candidate_digest: REPLACE_WITH_EXACT_CANDIDATE_SHA256_FROM_STATUS
+verdict: revise             # approve only after actual review; reject also allowed
+rationale: State checked material claims, objections and remaining limits.
+evidence_refs: []           # must be refs already attached to this candidate

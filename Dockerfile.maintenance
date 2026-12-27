@@ -1,0 +1,8 @@
+FROM python:3.13-slim
+RUN pip install --no-cache-dir PyYAML
+WORKDIR /app
+COPY tools/code_health.py /app/tools/code_health.py
+COPY tools/janitor_optimizer.py /app/tools/janitor_optimizer.py
+COPY config /app/config
+ENV PYTHONPATH=/app/tools
+CMD ["python3","/app/tools/janitor_optimizer.py","scan","--path","/workspace/projects","--config","/app/config/maintenance.yaml"]

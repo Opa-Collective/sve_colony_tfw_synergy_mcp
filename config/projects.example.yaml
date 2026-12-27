@@ -1,0 +1,21 @@
+projects:
+  colony:
+    repo_relpath: SVE_Colony_Seed_v0_5_0
+    language: mixed
+    criticality: high
+    canonical_branch: main
+  phase-svd:
+    repo_relpath: phase-svd
+    language: rust
+    criticality: medium
+    canonical_branch: main
+  graph-bottleneck:
+    repo_relpath: graph-bottleneck
+    language: rust
+    criticality: medium
+    canonical_branch: main
+  harmonic-intelligence:
+    repo_relpath: harmonic-intelligence
+    language: mixed
+    criticality: high
+    canonical_branch: main

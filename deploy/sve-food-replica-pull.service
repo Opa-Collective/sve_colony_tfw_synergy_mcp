@@ -1,0 +1,15 @@
+[Unit]
+Description=SVE TFW verified food replica refresh
+After=network-online.target docker.service
+Wants=network-online.target
+
+[Service]
+Type=oneshot
+User=colony
+Group=colony
+WorkingDirectory=/opt/sve-colony
+ExecStart=/opt/sve-colony/.venv/bin/python scripts/food_replica_pull.py --config deploy/food_replication.yaml
+TimeoutStartSec=3700
+NoNewPrivileges=true
+PrivateTmp=true
+UMask=0077

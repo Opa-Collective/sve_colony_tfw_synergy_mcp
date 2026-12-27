@@ -1,0 +1,21 @@
+version: 1
+# Autonomy creates proposals/tasks; canonical promotion remains separately authorized.
+auto_digest_food: true
+auto_create_tasks: false
+max_tasks_per_digest: 8
+max_parallel_builders: 4
+max_parallel_reviewers: 4
+human_required:
+  - kernel_self_modification
+  - security_boundary_change
+  - secrets_or_identity
+  - canonical_deploy
+  - destructive_data_migration
+  - critical_risk
+  - unresolved_cross_family_disagreement
+auto_accept_eligible:
+  enabled: false
+  risk: [low]
+  require_hard_gates_pass: true
+  require_independent_families: 3
+  random_human_audit_fraction: 0.10

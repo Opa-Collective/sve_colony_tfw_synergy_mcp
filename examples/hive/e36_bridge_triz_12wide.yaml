@@ -1,0 +1,115 @@
+name: e36-bridge-triz-12wide
+owner: human-operator
+data_class: external
+complexity: high
+risk: low
+priority: 40
+max_cost_usd: 5.0
+objective: Invent and falsify phase-native extra-bridge solutions for overlapping tuning actions, then synthesize executable E36/E37 hypotheses without treating correlated DeepSeek routes as independent proof.
+constraints:
+- One ant has one distinct task, construction, implementation route or falsifier.
+- DeepSeek direct and OpenRouter are one provider family for evidential weighting.
+- No classical matrix solver core or intermediate matrix materialization.
+- Preserve every negative result, narrow win and auxiliary residue.
+- Return exact identities, domain, cost, guards and cheapest counterexample.
+stages:
+- id: triz_width
+  tails: false
+  quorum: 9
+  ants:
+  - class: screener
+    models: [deepseek-pro]
+    objective: Derive the Lie-commutator boundary between extra bridge lanes that remove bus contention and false claims of commuting shared-axis actions.
+    attempt_key: e36:direct:commutator-boundary
+  - class: screener
+    models: [router-deepseek-pro]
+    objective: Independently derive the same boundary geometrically and search for an exact counterexample in the smallest dimension.
+    attempt_key: e36:router:geometric-no-go
+  - class: screener
+    models: [deepseek-pro]
+    objective: Construct an exact vertex-to-edge orthogonal fan-out matching and derive its code-subspace closure identity.
+    attempt_key: e36:direct:edge-fiber-lift
+  - class: screener
+    models: [router-deepseek-pro]
+    objective: Find a different sparse or hierarchical fan-out implementation and bound bridge count, depth, work and memory.
+    attempt_key: e36:router:sparse-fanout
+  - class: screener
+    models: [deepseek-pro]
+    objective: Derive a joint-star rotor for many bridge directions sharing one physical axis and state why it is not stale sequential equivalence.
+    attempt_key: e36:direct:joint-star
+  - class: screener
+    models: [router-deepseek-pro]
+    objective: Seek another exact joint-support rotor or Clifford factorization that preserves order with subquadratic storage.
+    attempt_key: e36:router:joint-support
+  - class: screener
+    models: [deepseek-pro]
+    objective: Prove or refute that active holonomy needs only beta1 cycle bridges after a spanning-forest gauge synchronization.
+    attempt_key: e36:direct:cycle-bridges
+  - class: screener
+    models: [router-deepseek-pro]
+    objective: Design a dynamic bridge allocator from semantic-support conflict graph coloring with reusable O(n) lanes.
+    attempt_key: e36:router:bridge-allocator
+  - class: screener
+    models: [deepseek-pro]
+    objective: Derive the projective-infinity nilpotent accumulator and specify the missing phase-native crystallizer as a falsifiable child hypothesis.
+    attempt_key: e37:direct:null-accumulator
+  - class: screener
+    models: [router-deepseek-pro]
+    objective: Attack the null-accumulator proposal with signature, leakage, closure and compact-versus-parabolic counterexamples.
+    attempt_key: e37:router:null-falsifier
+  - class: screener
+    models: [deepseek-pro]
+    objective: Design numerical guards for fan-in residue, near-null cancellation, log scale and placed double-double arithmetic on hard matrices.
+    attempt_key: e36:direct:numerical-guards
+  - class: screener
+    models: [router-deepseek-pro]
+    objective: Apply TRIZ separation in space, time, scale and condition to propose one additional bridge mechanism not present in the context, with a kill-control.
+    attempt_key: e36:router:triz-new-route
+- id: synthesis
+  tails: false
+  quorum: 4
+  ants:
+  - class: architect
+    models: [deepseek-pro]
+    objective: Synthesize only exact algebraic identities into minimal E36 and E37 specifications; keep unproved proposals typed.
+    attempt_key: e36:direct:algebra-synthesis
+  - class: architect
+    models: [router-deepseek-pro]
+    objective: Synthesize a minimal compiler and scheduler design with primitive versus semantic supports and dynamic bridge allocation.
+    attempt_key: e36:router:compiler-synthesis
+  - class: architect
+    models: [deepseek-pro]
+    objective: Synthesize the smallest decisive hard-matrix experiment and ratchet that can reject bridge/fiber routes cheaply.
+    attempt_key: e36:direct:experiment-synthesis
+  - class: architect
+    models: [router-deepseek-pro]
+    objective: Build a contradiction ledger that retains Pareto tools instead of forcing one universal route.
+    attempt_key: e36:router:portfolio-synthesis
+  - class: architect
+    models: [gemini-pro]
+    objective: Cross-family audit of mathematical blind spots, especially no-cloning, projection, gauge and hidden materialization.
+    attempt_key: e36:gemini:blindspot-audit
+  - class: architect
+    models: [claude-sonnet]
+    objective: Cross-family Socratic synthesis of changed claims, synergies and cheapest next executable hypotheses.
+    attempt_key: e36:anthropic:socratic-synthesis
+- id: verify
+  tails: false
+  quorum: 3
+  ants:
+  - class: verifier
+    models: [claude-review]
+    objective: Verify every retained identity and reject any claim that silently projects auxiliary state or reimports a classical solver core.
+    attempt_key: e36:verify:anthropic
+  - class: verifier
+    models: [openai-reasoning]
+    objective: Independently falsify the synthesized E36/E37 route and classify exact theorem, executable small gate, hypothesis and speculation.
+    attempt_key: e36:verify:openai
+  - class: verifier
+    models: [gemini-pro]
+    objective: Verify complexity, bridge-count and hard-matrix experiment claims; name the cheapest missing control.
+    attempt_key: e36:verify:gemini
+  - class: socrates
+    models: [router-deepseek-pro]
+    objective: Ask at most five action-worthy questions about missed bridge mechanisms, synergies, robustness and the most informative failure.
+    attempt_key: e36:socrates:deepseek-router

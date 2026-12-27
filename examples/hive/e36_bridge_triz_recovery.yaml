@@ -1,0 +1,71 @@
+name: e36-bridge-triz-recovery
+owner: human-operator
+data_class: external
+complexity: high
+risk: low
+priority: 41
+max_cost_usd: 4.0
+objective: Recover the four protocol-invalid bridge investigations, resolve contradictions against eight retained results, and produce a cross-family verified executable E36/E37 portfolio.
+constraints:
+- Every ant has a distinct construction, contradiction or falsifier.
+- DeepSeek direct and OpenRouter remain one provider family.
+- No projection, discarded auxiliary state, classical matrix solver core or intermediate matrix materialization.
+- Exact identities, typed residues and negative results are retained as food.
+- Separate storage bounds, execution concurrency and crystallization claims.
+stages:
+- id: recovery_width
+  tails: false
+  quorum: 4
+  ants:
+  - class: screener
+    models: [deepseek-pro]
+    objective: Replace the invalid sparse-fanout reply with one exact unitary hierarchical fan-out/fan-in word, or prove the cheapest no-go; report depth, work, fibers and residue.
+    attempt_key: e36r:direct:sparse-unitary-fanout
+  - class: screener
+    models: [router-deepseek-pro]
+    objective: Replace the invalid joint-support reply by deriving an ordered Clifford factorization that retains commutator curvature with subquadratic storage, or a smallest counterexample.
+    attempt_key: e36r:router:ordered-joint-support
+  - class: screener
+    models: [deepseek-pro]
+    objective: Replace the invalid allocator reply with a compiler rule that distinguishes primitive support, semantic support, cycle holonomy and bridge-vacuum receipts.
+    attempt_key: e36r:direct:typed-bridge-allocator
+  - class: screener
+    models: [router-deepseek-pro]
+    objective: Replace the invalid null falsifier by attacking single-plane and multi-plane crystallization with exact signature, leakage, closure and compact-versus-parabolic controls.
+    attempt_key: e37r:router:null-crystallizer-falsifier
+  - class: screener
+    models: [deepseek-pro]
+    objective: Apply TRIZ to make commutator curvature a conserved phase-native reservoir; derive an exact flush identity or reject it with the smallest executable control.
+    attempt_key: e36r:direct:curvature-reservoir
+  - class: screener
+    models: [router-deepseek-pro]
+    objective: Invent a distinct bridge mechanism using separation in scale or condition, prove it is not reducible to lane duplication, joint-star, fiber lift, cycle gauge or null accumulation, and give a kill-control.
+    attempt_key: e36r:router:nonreducible-triz
+- id: synthesis
+  tails: false
+  quorum: 2
+  ants:
+  - class: architect
+    models: [deepseek-pro]
+    objective: Synthesize a minimal exact algebra and contradiction ledger; distinguish theorem, executable gate, hypothesis and rejected route.
+    attempt_key: e36r:direct:algebra-ledger
+  - class: architect
+    models: [router-deepseek-pro]
+    objective: Synthesize a phase-native compiler/scheduler with typed supports, bridge allocation, fresh receipts and zero-residue closure.
+    attempt_key: e36r:router:compiler
+- id: verify
+  tails: false
+  quorum: 3
+  ants:
+  - class: verifier
+    models: [claude-review]
+    objective: Verify every retained algebraic identity and reject projection, discarded residue or a hidden classical solver.
+    attempt_key: e36r:verify:anthropic
+  - class: verifier
+    models: [openai-reasoning]
+    objective: Independently classify each claim and falsify the proposed E36/E37 execution route.
+    attempt_key: e36r:verify:openai
+  - class: verifier
+    models: [gemini-pro]
+    objective: Verify bridge counts, complexity and hard-matrix controls and name the cheapest missing experiment.
+    attempt_key: e36r:verify:gemini

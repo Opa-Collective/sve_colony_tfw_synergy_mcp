@@ -1,0 +1,362 @@
+diff --git a/server/src/__tests__/issue-recovery-actions.test.ts b/server/src/__tests__/issue-recovery-actions.test.ts
+index 75ea06f..8a252aa 100644
+--- a/server/src/__tests__/issue-recovery-actions.test.ts
++++ b/server/src/__tests__/issue-recovery-actions.test.ts
+@@ -27,7 +27,10 @@ import {
+ import { errorHandler } from "../middleware/index.js";
+ import { issueRoutes } from "../routes/issues.js";
+ import { buildPaperclipWakePayload, heartbeatService } from "../services/heartbeat.js";
+-import { deliverReconciledExecutions } from "../services/execution-recovery-resolution.js";
++import {
++  deliverReconciledExecutions,
++  markExecutionReconciliation,
++} from "../services/execution-recovery-resolution.js";
+ import { issueRecoveryActionService } from "../services/issue-recovery-actions.js";
+ import { recoveryService } from "../services/recovery/service.js";
+ import { noticeMetadataReferencesRecoveryAction } from "../services/recovery/successful-run-handoff.js";
+@@ -1644,6 +1647,12 @@ describeEmbeddedPostgres("issue recovery actions", () => {
+       nextAction: "Preserve recorded work without replay.",
+       evidence: { runId, automaticRecovery: { replay: "blocked", actionOutcome: "unknown" } },
+     }).returning();
++    const [sibling] = await db.insert(issueRecoveryActions).values({
++      companyId, sourceIssueId, kind: "active_run_watchdog", status: "resolved", outcome: "blocked",
++      ownerType: "board", returnOwnerAgentId: coderId, cause: "uncertain_external_action", fingerprint: runId,
++      nextAction: "Preserve duplicate recorded evidence without replay.",
++      evidence: { runId, automaticRecovery: { replay: "blocked", actionOutcome: "unknown" } },
++    }).returning();
+     const app = createApp();
+     const body = { actionId: action!.id, outcome: "restored", sourceIssueStatus: "todo",
+       executionReconciliation: { runId, providerStopped: true, actionOutcome: "not_performed",
+@@ -1656,6 +1665,15 @@ describeEmbeddedPostgres("issue recovery actions", () => {
+     const [recorded] = await db.select().from(issueRecoveryActions).where(eq(issueRecoveryActions.id, action!.id));
+     expect(recorded!.evidence).not.toHaveProperty("automaticRecovery");
+     expect(recorded!.evidence).toMatchObject({ executionReconciliation: { runId }, continuationDelivery: "pending" });
++    const [superseded] = await db.select().from(issueRecoveryActions).where(eq(issueRecoveryActions.id, sibling!.id));
++    expect(superseded!.evidence).toMatchObject({
++      automaticRecovery: {
++        replay: "reconciled",
++        actionOutcome: "unknown",
++        reconciliationActionId: action!.id,
++      },
++    });
++    expect((await request(app).get(`/api/issues/${sourceIssueId}`).expect(200)).body.executionBlocker).toBeNull();
+     await request(app).post(`/api/issues/${sourceIssueId}/recovery-actions/resolve`).send(body).expect(200);
+     expect((await db.select().from(issueRecoveryActions).where(eq(issueRecoveryActions.id, action!.id)))[0]).toEqual(recorded);
+   });
+@@ -1730,7 +1748,31 @@ describeEmbeddedPostgres("issue recovery actions", () => {
+   }
+
+   it("delivers a reconciled execution once across concurrent sweeps without a deferred duplicate", async () => {
+-    const { action, heartbeat } = await seedReconciledDelivery();
++    const { action, heartbeat, companyId, sourceIssueId, previousRunId, coderId } = await seedReconciledDelivery();
++    const [sibling] = await db.insert(issueRecoveryActions).values({
++      companyId,
++      sourceIssueId,
++      kind: "active_run_watchdog",
++      status: "resolved",
++      outcome: "blocked",
++      ownerType: "board",
++      returnOwnerAgentId: coderId,
++      cause: "uncertain_external_action",
++      fingerprint: previousRunId,
++      nextAction: "Preserve duplicate recorded evidence without replay.",
++      evidence: { runId: previousRunId, automaticRecovery: { replay: "blocked", actionOutcome: "unknown" } },
++    }).returning();
++    await markExecutionReconciliation(
++      db,
++      action,
++      action.evidence.executionReconciliation as {
++        runId: string;
++        providerStopped: true;
++        actionOutcome: "not_performed";
++        outcomeEvidence: string;
++      },
++      "operator",
++    );
+     let entered = 0;
+     let release!: () => void;
+     const bothEntered = new Promise<void>((resolve) => {
+@@ -1746,6 +1788,7 @@ describeEmbeddedPostgres("issue recovery actions", () => {
+       deliverReconciledExecutions(db, wake),
+       deliverReconciledExecutions(db, wake),
+     ]);
++    await deliverReconciledExecutions(db, heartbeat.wakeup);
+     const wakes = await db
+       .select()
+       .from(agentWakeupRequests)
+@@ -1765,6 +1808,14 @@ describeEmbeddedPostgres("issue recovery actions", () => {
+       continuationDelivery: "delivered",
+       continuationRunId: wakes[0]!.runId,
+     });
++    const [superseded] = await db.select().from(issueRecoveryActions).where(eq(issueRecoveryActions.id, sibling!.id));
++    expect(superseded!.evidence).toMatchObject({
++      automaticRecovery: {
++        replay: "reconciled",
++        actionOutcome: "unknown",
++        reconciliationActionId: action.id,
++      },
++    });
+   });
+
+   it("reconciles a lost wake acknowledgement after the exact successor has already finished", async () => {
+diff --git a/server/src/services/execution-recovery-resolution.ts b/server/src/services/execution-recovery-resolution.ts
+index e37aa0a..755891f 100644
+--- a/server/src/services/execution-recovery-resolution.ts
++++ b/server/src/services/execution-recovery-resolution.ts
+@@ -138,60 +138,104 @@ export async function markExecutionReconciliation(
+   actorId: string,
+   deliveryOwner?: { kind: "chat_failed_run_retry"; actionId: string },
+ ) {
+-  if (deliveryOwner) {
+-    const [retry] = await db
+-      .select()
+-      .from(chatActions)
++  await db.transaction(async (tx) => {
++    if (deliveryOwner) {
++      const [retry] = await tx
++        .select()
++        .from(chatActions)
++        .where(
++          and(
++            eq(chatActions.companyId, action.companyId),
++            eq(chatActions.id, deliveryOwner.actionId),
++          ),
++        );
++      if (
++        deliveryOwner.kind !== "chat_failed_run_retry" ||
++        !retry ||
++        retry.kind !== "failed_run_retry" ||
++        !["issued", "processing", "processed"].includes(retry.status) ||
++        retry.payload.version !== 1 ||
++        retry.payload.failedRunId !== decision.runId ||
++        retry.payload.issueId !== action.sourceIssueId
++      ) {
++        throw conflict("The authorized chat retry owner is no longer valid.");
++      }
++    }
++    const recordedAt = new Date();
++    await tx
++      .update(nativeRunFinalizations)
++      .set({
++        failureDetail: sql`coalesce(${nativeRunFinalizations.failureDetail}, '{}'::jsonb) || ${JSON.stringify({ replacementDenied: "operator_reconciled" })}::jsonb`,
++      })
+       .where(
+         and(
+-          eq(chatActions.companyId, action.companyId),
+-          eq(chatActions.id, deliveryOwner.actionId),
++          eq(nativeRunFinalizations.companyId, action.companyId),
++          eq(nativeRunFinalizations.runId, decision.runId),
+         ),
+       );
+-    if (
+-      deliveryOwner.kind !== "chat_failed_run_retry" ||
+-      !retry ||
+-      retry.kind !== "failed_run_retry" ||
+-      !["issued", "processing", "processed"].includes(retry.status) ||
+-      retry.payload.version !== 1 ||
+-      retry.payload.failedRunId !== decision.runId ||
+-      retry.payload.issueId !== action.sourceIssueId
+-    ) {
+-      throw conflict("The authorized chat retry owner is no longer valid.");
+-    }
+-  }
+-  await db
+-    .update(nativeRunFinalizations)
+-    .set({
+-      failureDetail: sql`coalesce(${nativeRunFinalizations.failureDetail}, '{}'::jsonb) || ${JSON.stringify({ replacementDenied: "operator_reconciled" })}::jsonb`,
+-    })
+-    .where(
+-      and(
+-        eq(nativeRunFinalizations.companyId, action.companyId),
+-        eq(nativeRunFinalizations.runId, decision.runId),
+-      ),
+-    );
+-  await db
+-    .update(issueRecoveryActions)
+-    .set({
+-      evidence: {
+-        ...action.evidence,
+-        automaticRecovery: undefined,
+-        executionReconciliation: {
+-          ...decision,
+-          actorId,
+-          recordedAt: new Date().toISOString(),
++    const siblings = await tx
++      .update(issueRecoveryActions)
++      .set({
++        evidence: sql`jsonb_set(jsonb_set(
++          ${issueRecoveryActions.evidence},
++          '{automaticRecovery,replay}',
++          '"reconciled"'::jsonb,
++          true
++        ), '{automaticRecovery,reconciliationActionId}', ${JSON.stringify(action.id)}::jsonb, true)`,
++        updatedAt: recordedAt,
++      })
++      .where(
++        and(
++          eq(issueRecoveryActions.companyId, action.companyId),
++          eq(issueRecoveryActions.sourceIssueId, action.sourceIssueId),
++          not(eq(issueRecoveryActions.id, action.id)),
++          eq(issueRecoveryActions.kind, "active_run_watchdog"),
++          inArray(issueRecoveryActions.cause, [
++            ...EXECUTION_RECONCILIATION_CAUSES,
++          ]),
++          sql`coalesce(${issueRecoveryActions.evidence}->'automaticRecovery'->>'runId', ${issueRecoveryActions.evidence}->>'runId') = ${decision.runId}`,
++          sql`${issueRecoveryActions.evidence}->'automaticRecovery'->>'replay' = 'blocked'`,
++        ),
++      )
++      .returning({ id: issueRecoveryActions.id });
++    if (siblings.length)
++      await persistActivity(tx as unknown as Db, {
++        companyId: action.companyId,
++        actorType: "system",
++        actorId: "execution-recovery",
++        action: "issue.execution_recovery_reconciled",
++        entityType: "issue",
++        entityId: action.sourceIssueId,
++        runId: decision.runId,
++        details: {
++          reconciliationActionId: action.id,
++          retiredRecoveryActionIds: siblings.map((sibling) => sibling.id),
++          replay: "reconciled",
+         },
+-        continuationDelivery: deliveryOwner ? "delegated" : "pending",
+-        ...(deliveryOwner ? { continuationDeliveryOwner: deliveryOwner } : {}),
+-      },
+-    })
+-    .where(
+-      and(
+-        eq(issueRecoveryActions.companyId, action.companyId),
+-        eq(issueRecoveryActions.id, action.id),
+-      ),
+-    );
++      });
++    await tx
++      .update(issueRecoveryActions)
++      .set({
++        evidence: {
++          ...action.evidence,
++          automaticRecovery: undefined,
++          executionReconciliation: {
++            ...decision,
++            actorId,
++            recordedAt: recordedAt.toISOString(),
++          },
++          continuationDelivery: deliveryOwner ? "delegated" : "pending",
++          ...(deliveryOwner ? { continuationDeliveryOwner: deliveryOwner } : {}),
++        },
++        updatedAt: recordedAt,
++      })
++      .where(
++        and(
++          eq(issueRecoveryActions.companyId, action.companyId),
++          eq(issueRecoveryActions.id, action.id),
++        ),
++      );
++  });
+ }
+
+ export async function deliverReconciledExecutions(
+diff --git a/server/src/services/legacy-execution-recovery.ts b/server/src/services/legacy-execution-recovery.ts
+index 1cdbeea..e92c8e0 100644
+--- a/server/src/services/legacy-execution-recovery.ts
++++ b/server/src/services/legacy-execution-recovery.ts
+@@ -122,7 +122,11 @@ export async function terminalizeLegacyExecution(input: {
+           eq(issueRecoveryActions.companyId, run.companyId),
+           eq(issueRecoveryActions.sourceIssueId, task.id),
+           eq(issueRecoveryActions.status, "resolved"),
+-          sql`${issueRecoveryActions.evidence}->'executionReconciliation'->>'runId' = ${run.id}`,
++          eq(issueRecoveryActions.cause, LEGACY_RECOVERY_CAUSE),
++          eq(issueRecoveryActions.fingerprint, `legacy-execution:${run.id}`),
++          sql`(${issueRecoveryActions.evidence}->'executionReconciliation'->>'runId' = ${run.id}
++            or (${issueRecoveryActions.evidence}->'automaticRecovery'->>'runId' = ${run.id}
++              and ${issueRecoveryActions.evidence}->'automaticRecovery'->>'replay' in ('blocked', 'reconciled')))`,
+         )).limit(1);
+       if (reconciled) return updated;
+       await issueRecoveryActionService(tx as unknown as Db).upsertSourceScoped({
+diff --git a/server/src/services/native-runtime/native-safe-replacement.test.ts b/server/src/services/native-runtime/native-safe-replacement.test.ts
+index 3d6484a..1da5383 100644
+--- a/server/src/services/native-runtime/native-safe-replacement.test.ts
++++ b/server/src/services/native-runtime/native-safe-replacement.test.ts
+@@ -5,6 +5,7 @@ import { activityService } from "../activity.js";
+ import { buildPaperclipWakePayload, heartbeatService } from "../heartbeat.js";
+ import { legacyExecutionNeedsReconciliation, terminalizeLegacyExecution } from "../legacy-execution-recovery.js";
+ import { deliverExecutionStatuses } from "../execution-status-delivery.js";
++import { getExecutionBlocker } from "../execution-blocker.js";
+ import { publishLiveEvent } from "../live-events.js";
+ import {
+   settleUnrecoverableExecutions,
+@@ -361,18 +362,67 @@ const support = externalDatabaseUrl
+       expect(legacyExecutionNeedsReconciliation({ ...run, status: "failed", resultJson: { executionRecovery: { kind: "bootstrap", providerWorkStarted: false } } })).toBe(false);
+       expect(legacyExecutionNeedsReconciliation({ ...run, status: "failed", scheduledRetryAttempt: 2, resultJson: { executionRecovery: { kind: "bootstrap", providerWorkStarted: false } } })).toBe(true);
+     });
+-    it("does not reopen a reconciled legacy run while continuation is pending", async () => {
++    it("does not duplicate a settled legacy run", async () => {
+       const source = await seed();
+       const [run] = await db.update(heartbeatRuns).set({ runtimeMode: "legacy", status: "cancelled" }).where(eq(heartbeatRuns.id, source.runId)).returning();
++      await db.delete(nativeRunFinalizations).where(eq(nativeRunFinalizations.runId, source.runId));
+       await terminalizeLegacyExecution({ db, run, status: "cancelled" });
+-      const [action] = await db.select().from(issueRecoveryActions).where(eq(issueRecoveryActions.sourceIssueId, source.issueId));
+-      await markExecutionReconciliation(db, action!, { runId: source.runId, providerStopped: true, actionOutcome: "not_performed", outcomeEvidence: "The deterministic fixture has stopped and only printed output." }, "board");
+-      await db.update(issueRecoveryActions).set({ status: "resolved" }).where(eq(issueRecoveryActions.id, action!.id));
++      await settleUnrecoverableExecutions(db);
+       await terminalizeLegacyExecution({ db, run, status: "cancelled" });
+       const actions = await db.select().from(issueRecoveryActions).where(eq(issueRecoveryActions.sourceIssueId, source.issueId));
+       expect(actions).toHaveLength(1);
+-      expect(actions[0]).toMatchObject({ status: "resolved", evidence: { continuationDelivery: "pending", executionReconciliation: { runId: source.runId } } });
+-      await db.update(issueRecoveryActions).set({ evidence: { ...actions[0]!.evidence, continuationDelivery: "invalidated" } }).where(eq(issueRecoveryActions.id, action!.id));
++      expect(actions[0]).toMatchObject({ status: "resolved", evidence: { automaticRecovery: { runId: source.runId, replay: "blocked" } } });
++    });
++    it("reconciles duplicate no-replay holds once without deleting their evidence", async () => {
++      const source = await seed();
++      const [run] = await db.update(heartbeatRuns).set({ runtimeMode: "legacy", status: "cancelled" }).where(eq(heartbeatRuns.id, source.runId)).returning();
++      await db.delete(nativeRunFinalizations).where(eq(nativeRunFinalizations.runId, source.runId));
++      await terminalizeLegacyExecution({ db, run, status: "cancelled" });
++      await settleUnrecoverableExecutions(db);
++      const [sibling] = await db.select().from(issueRecoveryActions).where(eq(issueRecoveryActions.sourceIssueId, source.issueId));
++      const [selected] = await db.insert(issueRecoveryActions).values({
++        companyId: source.companyId,
++        sourceIssueId: source.issueId,
++        kind: "active_run_watchdog",
++        status: "resolved",
++        outcome: "blocked",
++        ownerType: "board",
++        returnOwnerAgentId: source.agentId,
++        cause: "legacy_execution_requires_reconciliation",
++        fingerprint: `duplicate:${source.runId}`,
++        evidence: { runId: source.runId, duplicateFixture: true },
++        nextAction: "Reconcile the duplicate fixture.",
++      }).returning();
++      await markExecutionReconciliation(db, selected!, { runId: source.runId, providerStopped: true, actionOutcome: "not_performed", outcomeEvidence: "The deterministic fixture has stopped and only printed output." }, "board");
++      await terminalizeLegacyExecution({ db, run, status: "cancelled" });
++      expect(await db.select().from(issueRecoveryActions).where(eq(issueRecoveryActions.sourceIssueId, source.issueId))).toHaveLength(2);
++      expect(await getExecutionBlocker(db, source.companyId, source.issueId)).toBeNull();
++      expect((await db.select().from(issueRecoveryActions).where(eq(issueRecoveryActions.id, sibling!.id)))[0]).toMatchObject({
++        status: "resolved",
++        evidence: {
++          adapterRecovery: "unsupported_or_unknown",
++          automaticRecovery: {
++            runId: source.runId,
++            replay: "reconciled",
++            reconciliationActionId: selected!.id,
++          },
++        },
++      });
++      const wake: ReturnType<typeof heartbeatService>["wakeup"] = async (agentId, options = {}) => {
++        const [successor] = await db.insert(heartbeatRuns).values({
++          companyId: source.companyId,
++          agentId,
++          status: "queued",
++          contextSnapshot: options.contextSnapshot ?? {},
++        }).returning();
++        return successor!;
++      };
++      await deliverReconciledExecutions(db, wake);
++      await deliverReconciledExecutions(db, wake);
++      expect(await db.select().from(heartbeatRuns).where(eq(heartbeatRuns.retryOfRunId, source.runId))).toHaveLength(1);
++      expect((await db.select().from(issueRecoveryActions).where(eq(issueRecoveryActions.id, selected!.id)))[0]).toMatchObject({
++        evidence: { continuationDelivery: "delivered", executionReconciliation: { runId: source.runId } },
++      });
+     });
+     it("surfaces a failed current reviewer without transferring the original assignment", async () => {
+       const source = await seed();

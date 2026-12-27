@@ -1,0 +1,22 @@
+[package]
+name = "colony-api"
+version.workspace = true
+edition.workspace = true
+license-file.workspace = true
+
+[dependencies]
+anyhow.workspace = true
+axum.workspace = true
+chrono.workspace = true
+colony-core = { path = "../colony-core" }
+colony-types = { path = "../colony-types" }
+serde.workspace = true
+serde_json.workspace = true
+sha2.workspace = true
+hex.workspace = true
+sqlx.workspace = true
+tokio.workspace = true
+tower-http.workspace = true
+tracing.workspace = true
+tracing-subscriber.workspace = true
+uuid.workspace = true

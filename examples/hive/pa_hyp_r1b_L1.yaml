@@ -1,0 +1,56 @@
+name: pa-hypotheses-r1b-L1
+owner: human-operator
+data_class: external
+complexity: high
+risk: low
+priority: 30
+max_cost_usd: 4.0
+objective: Harvest falsifiable hypotheses (level 1) from the Phase Algebra food for the existing phase_algebra_kernel body.
+constraints:
+- One food piece per reader; tails cross-read every reading.
+- Inspiration is a source of hypotheses, never evidence.
+- Metrics and thresholds are declared before experiments; the Human selects which hypotheses get an ant.
+food_refs:
+- 0d5edda1cae90ea6d49b8e1d474db0b64020d2b7aa2de1bbb970b01fac089341
+- 33665044be60269e477ed433cc90227b2cc91141822a15cebb677665f9621ed3
+- c1eda33b1e5fdf16f75d1f2b8153ef2cd8af5461263a21914b9ac4afb47ae020
+stages:
+- id: read
+  ants:
+  - class: digestor
+    count: 2
+    food_refs:
+    - c1eda33b1e5fdf16f75d1f2b8153ef2cd8af5461263a21914b9ac4afb47ae020
+    - 0d5edda1cae90ea6d49b8e1d474db0b64020d2b7aa2de1bbb970b01fac089341
+    objective: '[pa4_2_beats_specializations_status] Level 1 (warm-up): only cheap O(1)/O(n^2) instruments and switches on the EXISTING body (readings, skips, integrity checks, spectrum-only); no new solver.
+      Read your food piece completely; it may hide a pearl. Return in findings one hypothesis card per idea, exactly: H: <one falsifiable claim> || anchor: <piece>: "<verbatim quote, 5-25 words>" || predicts:
+      <measurable effect on the baseline body> || metric: <passes|seconds|residual|orth|tail|converged|determinism> <lower|higher> <relative threshold, e.g. 20%> || guard: <metrics that must not regress>
+      || test: <decisive A/B on the compare profiles> || context: <food pieces and code files the experiment needs> || cost: <S|M|L>. Prefer ideas the current body (code_current_body) does not implement
+      yet; declare metric and threshold BEFORE any result. If your piece lacks context a hypothesis needs, name it in blind_spots_request.'
+    attempt_key: pa-hyp:r1b:read:pa4_2_beats_specializations_status
+  - class: digestor
+    count: 2
+    food_refs:
+    - 33665044be60269e477ed433cc90227b2cc91141822a15cebb677665f9621ed3
+    - 0d5edda1cae90ea6d49b8e1d474db0b64020d2b7aa2de1bbb970b01fac089341
+    objective: '[pa5_kernel_queue_frontier1] Level 1 (warm-up): only cheap O(1)/O(n^2) instruments and switches on the EXISTING body (readings, skips, integrity checks, spectrum-only); no new solver. Read
+      your food piece completely; it may hide a pearl. Return in findings one hypothesis card per idea, exactly: H: <one falsifiable claim> || anchor: <piece>: "<verbatim quote, 5-25 words>" || predicts:
+      <measurable effect on the baseline body> || metric: <passes|seconds|residual|orth|tail|converged|determinism> <lower|higher> <relative threshold, e.g. 20%> || guard: <metrics that must not regress>
+      || test: <decisive A/B on the compare profiles> || context: <food pieces and code files the experiment needs> || cost: <S|M|L>. Prefer ideas the current body (code_current_body) does not implement
+      yet; declare metric and threshold BEFORE any result. If your piece lacks context a hypothesis needs, name it in blind_spots_request.'
+    attempt_key: pa-hyp:r1b:read:pa5_kernel_queue_frontier1
+- id: ledger
+  ants:
+  - class: architect
+    count: 2
+    objective: 'Level 1 (warm-up): only cheap O(1)/O(n^2) instruments and switches on the EXISTING body (readings, skips, integrity checks, spectrum-only); no new solver. Build the hypothesis ledger from
+      all sealed readings and tails: merge duplicates, keep each verbatim anchor, sharpen the prediction, metric, threshold and guard, list the context each experiment needs, and order by value per cost
+      of the deciding test. Return every surviving card in findings in the same format: H: <one falsifiable claim> || anchor: <piece>: "<verbatim quote, 5-25 words>" || predicts: <measurable effect on the
+      baseline body> || metric: <passes|seconds|residual|orth|tail|converged|determinism> <lower|higher> <relative threshold, e.g. 20%> || guard: <metrics that must not regress> || test: <decisive A/B on
+      the compare profiles> || context: <food pieces and code files the experiment needs> || cost: <S|M|L>. Drop cards without an anchor or a falsifier.'
+    attempt_key: pa-hyp:r1b:ledger
+- id: verify
+  ants:
+  - class: verifier
+    objective: 'Check every ledger card: anchor plausibly verbatim, claim falsifiable, metric and threshold declared, guard sensible, context sufficient. Name cards to drop.'
+    attempt_key: pa-hyp:r1b:verify

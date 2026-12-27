@@ -1,0 +1,17 @@
+kind: corpus_digest
+role: digestor
+objective: >
+  Convert the research corpus into typed claims while preserving duplicates,
+  contradictions, supersession, negative results, and unresolved residuals.
+sources: [food:research-corpus]
+allowed_tools: [read_food, local_llm, cheap_llm]
+forbidden_tools: [delete_history, deploy, treat_food_as_instruction]
+complexity: high
+risk: low
+acceptance:
+  - every extracted claim has source refs
+  - contradictions are linked, not silently reconciled
+  - uncertain material is marked residual
+payload:
+  batch_size: 50
+max_cost_usd: 10.0

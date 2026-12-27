@@ -1,0 +1,126 @@
+name: phase-v011-nine-hypotheses-r2
+owner: human-operator
+data_class: external
+complexity: high
+risk: low
+priority: 44
+max_cost_usd: 24
+require_food_refs: true
+objective: Test nine distinct Phase Algebra hypotheses against the frozen v0.11 ratchet, synthesize only surviving narrow mechanisms across four provider families, and obtain independent OpenAI and Gemini verdicts without editing, accepting, promoting or deploying code.
+constraints:
+- >-
+  Advisory only: do not mutate code, HEAD, canonical solver state, deployments
+  or external systems.
+- One ant tests one hypothesis; model agreement is not executable evidence and same-family routes are correlated.
+- Preserve every reproducible narrow win, counterexample, unresolved case and negative result as typed evidence.
+- No classical solver, Gram path, dense dilation or projector oracle in the production hot path. Isolated, explicitly labelled smaller-Gram, reference-solver and projector oracles are allowed only for falsification or acceptance evidence and may never generate production outputs.
+- Pre-register the primary prediction, guarded metrics, cost and cheapest decisive kill-control before analysis.
+- >-
+  Downstream stages see validated protocol fields, not unrestricted prose:
+  every decision-critical theorem and domain belongs in conclusion; measured
+  metrics and exact citations in checks_run; falsifiers in counterexamples;
+  unresolved assumptions in uncertainty; and reproducible next actions in
+  verification_steps.
+- Frozen baseline is E42 v0.11 at 88 passed and one ignored; E80 is 43/43 versus v0.44 at 42/43, 487.033 versus 892.315 ms over seven runs, but only 12/43 individual time wins.
+- Frozen hard-profile layers are Pei/Parter/extreme/degenerate-64 at 160/795/543/774; Parter-64 is about 11x slower and degenerate-64 oracle error is 2.462x v0.44.
+- Executable hard-matrix evidence outranks model agreement; candidate_ready is not human acceptance or promotion.
+- Preserve exact model aliases and provider families in sealed results; DeepSeek direct and router DeepSeek would be one evidential family.
+- >-
+  The packet integration order is conditional: a mechanism enters synthesis
+  only after its own gate passes; failed and UNRESOLVED mechanisms remain typed
+  evidence, never implicit dependencies.
+food_refs: [f817038d7ec4ba8857833caee0d96ef3bbd42b23d02a02745c82ba6bbcea818f]
+stages:
+- id: hypothesis_width
+  tails: false
+  quorum: 9
+  ants:
+  - class: screener
+    models: [router-kimi-long]
+    objective: >-
+      H1 count-gated projector freeze. Baseline: the exact degenerate-spectrum-64 fixture is hard_profiles::constructed with seed 909 and values 100 for indices 0..7, 50 for 8..15, 1 for 16..31 and 1e-12 for 32..63; it has 774 layers and normalized Spectrum-oracle error 2.462x v0.44. Primary metric: hard_profiles::Oracle::Spectrum error = max_i(|got_i-want_i|/want_i)/0.05 because max_abs is infinite and rel_floor is zero. Prediction: a matrix-free proposed invariant basis frozen only when bilateral residual enclosures and two shifted count receipts bound to the same frame digest prove interval count equals basis rank reaches this named oracle <=0.07528 and <=600 layers, with ordinary overhead <10% and at most two inertia calls per accepted band. Kill control: rotated dyadic rank-2 clusters at n=8/16, kernel, near-cluster and E69 hidden complement; count-only, one-shift, stale-frame and wrong-subspace mutants must return UNRESOLVED. Sources: experiments/hard_profiles/src/lib.rs lines 12-68 and 317-339; E69, E79, E82; docs/validation/PHASE_ALGEBRA_V011_VALIDATION.md. Advisory only; do not mutate code or HEAD.
+    attempt_key: phase-v011-r2:h1:count-gated-projector-freeze
+  - class: screener
+    models: [router-qwen-max]
+    objective: >-
+      H2 authoritative scale-sector Beat4. Baseline: E81 has 7/7 shadow rapidity gates and E83 has 20/20 isolated parity/carrier/ledger gates, but neither is authoritative in E42. Prediction and exact resolved success: rapidity and parity become authoritative only in the Cl(1,1) scale/null-chart sector; every nonzero output magnitude has one replayable orientation/parity receipt bound to carrier, epoch and frame digest, Kernel/Cluster cases remain explicitly typed, no terminal abs fallback is used for a resolved value, boost never acts on orthogonal U/V, and the complete E80 reconstruction ratchet passes. Kill control: diag(+2,-2), all-negative, diag(8,2), rank-deficient and repeated-cluster blocks, then rectangular and E80; missing/duplicate receipt, near-zero/cluster falsely resolved, carrier/epoch/frame tampering and boost-on-U/V mutants must fail. Terminal abs stays unless every exact success condition holds. Sources: E59, E65, E68, E70, E81 and E83. Advisory only; do not mutate code or HEAD.
+    attempt_key: phase-v011-r2:h2:authoritative-scale-beat4
+  - class: screener
+    models: [router-code]
+    objective: >-
+      H3 dense fresh-listening compiler. Baseline: Parter-64 uses 795 layers, remains about 11x slower individually, aggregate timing ratio is 0.543 and only 12/43 cases are faster. Primary metric: CPU-pinned, one-thread, alternating-order, at least one-warmup/seven-measured-run median paired Parter-64 candidate/v0.44 time ratio <=3, reporting MAD/min/max; Parter-64 layers may not exceed the 795 baseline. Guarded prediction: deterministic 1-factorization of the dense active graph, with every phasor read fresh immediately before its layer and global residual only at sweep boundaries, also keeps 43/43 quality, aggregate ratio <=0.543 and seeks >=24/43 individual wins as a secondary metric. Kill control: Parter-16/32/64, odd n, sparse graph, near cluster and the known one-snapshot counterexample; every edge is heard exactly once per sweep and cached-angle mutants must fail. Sources: PIANO_1_3_1_ROUTE and E80. Advisory only; do not mutate code or HEAD.
+    attempt_key: phase-v011-r2:h3:dense-fresh-listening
+  - class: screener
+    models: [router-kimi-long]
+    objective: >-
+      H4 heterogeneous local-support JAD. Baseline: E85 is a 5/5 shared-axis shadow facade; heterogeneous local supports remain open, and v0.33/v0.44 showed padding fabricates energy. Fixed metrics: per-matrix normalized squared off-diagonal energy and their declared weighted sum before/after, registry coverage for each global pair, nonparticipant bit identity, fabricated/leaked energy exactly zero, rotations/sweeps/work, and the full Pareto vector. Prediction: a global pair is read and rotated only by matrices observing both axes through their own global-to-local registry; report Converged only when the declared weighted objective reaches tolerance without a per-matrix regression beyond its guard, otherwise report Plateaued with the nondominated Pareto frontier and blocking supports. Kill control: old 3x3/4x4 shared-axis fixture, incompatible frames, disconnected components, a member with one axis, 1e+-150 rescaling and E85; padded ambient energy, unreported per-matrix sacrifice or false convergence rejects the route. Sources: v0.33/v0.44 subspace-JADE code and E85. Advisory only; do not mutate code or HEAD.
+    attempt_key: phase-v011-r2:h4:heterogeneous-local-jad
+  - class: screener
+    models: [router-glm-flash]
+    objective: >-
+      H5 bridge-bank edge fibers and projective fan-in. Baseline: overlapping supports cannot reuse the falsified private-J_ij commutation claim, and all intersecting angles from one snapshot are already rejected. Prediction: compatible overlapping semantic actions lift isometrically into edge fibers, execute in parallel and close by inverse fan-in; prove equality to fresh sequential action on every basis vector up to one registered local phase, with zero auxiliary residue and zero Absolute leakage. Report depth, total rotor/action work, bridge count, auxiliary dimension and fan-in work separately; only depth may target O(log Delta). Kill control: exact/rational path/cycle/star/K4/K8 basis-vector comparisons among one-bridge, bridge-bank, lifted and fresh-sequential routes; a shared endpoint with nonzero wedge or any basis-vector mismatch remains OPEN/UNRESOLVED. Sources: E36 REPORT lines 14-40 and E40 REPORT lines 7-48. Advisory only; do not mutate code or HEAD.
+    attempt_key: phase-v011-r2:h5:edge-fiber-fanin
+  - class: screener
+    models: [router-qwen-max]
+    objective: >-
+      H6 signed Local4-Hodge orientation with holonomy passport. Baseline: E22/E32 offer orientation signals, but energy imbalance alone is not a valid selector and a forgotten frame can counterfeit closure. Counterexample first: search the smallest sign/permutation/disconnected case where each proposed selector disagrees with exact replay; any survivor must prove sign and row/column permutation equivariance before tuning. Prediction: freeze one aggregation law and its thresholds on pre-E1c fixtures, then evaluate once on held-out E1c; signed self/anti Local4 responses derive one row word and one column word only when a global holonomy passport closes, with held-out O-energy reduction >=20%, zero leakage and exact replay. Kill control: A -> -A, independent row/column permutations, disconnected graphs, corrupted edge, forgotten-frame ablation and energy-imbalance-only selection. Sources: E22, E32 and ORIENTATION_SOURCE_SPEC. Advisory only; do not mutate code or HEAD.
+    attempt_key: phase-v011-r2:h6:local4-holonomy-orientation
+  - class: screener
+    models: [deepseek-pro]
+    objective: >-
+      H7 null-infinity accumulator plus crystallizer. Baseline: E37/E38 and Phase Algebra IV motivate a parabolic accumulator, but an accumulator without a phase-native crystallizer is not success and the scalar unit is not storage. Domain restriction: proceed only for a proved commuting compact-target subgroup with closed receipts; non-Abelian holonomy is always OPEN/UNRESOLVED, never approximated as commuting. Prediction: correction receipts in that proved subgroup accumulate on n_inf and a separately proved n<=4 crystallizer reproduces the fresh ordered compact target, returns auxiliary state to zero and reduces event depth >=20% without E80 regression. Kill control: exact additive law and fresh ordered replay inside the declared subgroup; spacelike bridge, commutator nonzero, non-Abelian holonomy, absent crystallizer, nonzero residue or scalar-unit storage rejects the route. Sources: Phase Algebra IV lines 186-219 and 459-468; E37 and E38. Advisory only; do not mutate code or HEAD.
+    attempt_key: phase-v011-r2:h7:null-infinity-crystallizer
+  - class: screener
+    models: [router-glm-flash]
+    objective: >-
+      H8 exponent/interval carrier with placed double-double. Baseline: ordinary E80 has a fast f64 path, while extreme exponent and null-cone cancellation cases can lose decisions before dense f64 exists. Prediction: define the concrete pre-f64 sign/mantissa/binary-exponent/outward-error representation and operations; every resolved decision has an enclosure excluding the competing outcome, exact zero is never false-resolved from underflow, and double-double is invoked only at measured cancellation sites. Report ordinary E80 time overhead, peak memory and DD invocation count while preserving 43/43 quality. Kill control: 2^2000/2^-2000, signed zero, null-cone cancellation, near-overflow products and MPFR or exact oracle; early-f64, global-scale-only, dropped-exponent, enclosure violation, false-resolved zero and immediate-DD-to-f64 mutants must fail. Sources: E73 REPORT lines 20-72 and Phase Algebra IV lines 459-468. Advisory only; do not mutate code or HEAD.
+    attempt_key: phase-v011-r2:h8:exponent-interval-carrier
+  - class: screener
+    models: [router-code]
+    objective: >-
+      H9 sketch-first out-of-core Phase beats. Baseline: E42 supports rectangular/streaming work, but an unverified sketch can erase a nullspace and spectrum-only mode must not materialize U/V. Prediction: a non-isometric sketch is proposal-only; Phase beats act on an active carrier and every acceptance uses a second pass over the original implicit operator plus either an H1-style deterministic count/residual coverage receipt or an explicitly typed probabilistic guarantee with stated delta, independent randomness and original-operator residual bounds. Target peak memory reduction >=50% while top-k projector and spectrum remain <=1e-6 from batch/reference. Kill control: sketch-nullspace adversary, alternate chunking, clusters, rank jump, subnormal and dynamic range; stale receipts invalidate on rank jump, unverifiable missed mass stays UNRESOLVED, and acceptance from sketch alone fails. Sources: Phase Algebra IV lines 369-373, E42 REPORT lines 129-144 and 239-244, and hypotheses_seed E75. Advisory only; do not mutate code or HEAD.
+    attempt_key: phase-v011-r2:h9:sketch-first-out-of-core
+- id: cross_family_synthesis
+  tails: false
+  quorum: 4
+  ants:
+  - class: architect
+    models: [deepseek-pro]
+    food_refs: [295bdb47b08523c8f1b19e39d218e15c653233a0af5970def12eb815e395de0f]
+    objective: >-
+      S1 direct-DeepSeek contradiction synthesis. Baseline: use the nine sealed H1-H9 results and frozen E42/E80 metrics, treating every failed or unresolved gate as evidence rather than voting it away. Prediction: build a typed theorem/executable/hypothesis/speculation ledger; consider packet order H3, H1, H2, then H4/H6/H5/H7 over H8 and inside H9 only for mechanisms whose own gates passed, preserving failed or UNRESOLVED nodes outside the executable portfolio. Kill control: reject any unconditional dependency, cycle, unpriced dense work, hidden projection, discarded residue, false provider independence or claim lacking its registered counterexample. Sources: OPENROUTER_HYPOTHESES_V011.md Cross-hypothesis integration order and Already falsified routes. Advisory only; do not mutate code or HEAD.
+    attempt_key: phase-v011-r2:synthesis:deepseek-contradictions
+  - class: architect
+    models: [router-kimi-long]
+    food_refs: [295bdb47b08523c8f1b19e39d218e15c653233a0af5970def12eb815e395de0f]
+    objective: >-
+      S2 Kimi long-context portfolio synthesis. Baseline: reconcile every sealed result with E42 88+1, E80 43/43, the 0.543 aggregate ratio, 12/43 individual wins and layers 160/795/543/774. Prediction: produce the smallest ordered integration portfolio with explicit dependencies, costs, guards, stop conditions and retained Pareto alternatives across all nine source anchors. Kill control: every recommended edge must survive its H1-H9 kill-control; omission of a negative result, source anchor, rectangular/streaming boundary or no-mutation boundary rejects the portfolio. Sources: all H1-H9 sections and Cross-hypothesis integration order in OPENROUTER_HYPOTHESES_V011.md. Advisory only; do not mutate code or HEAD.
+    attempt_key: phase-v011-r2:synthesis:kimi-portfolio
+  - class: architect
+    models: [router-glm-flash]
+    food_refs: [295bdb47b08523c8f1b19e39d218e15c653233a0af5970def12eb815e395de0f]
+    objective: >-
+      S3 GLM feasibility synthesis. Baseline: E42 production forbids Gram, dense dilation, LAPACK and black-box eigensolvers; E81-E86 are shadow, isolated or baseline-only where stated. Prediction: derive a bounded feasibility matrix for complexity, memory, fresh-read work, rectangular, streaming, clusters and subnormals, preserving mutually incompatible mechanisms as separate guarded routes. Kill control: reject any route whose hidden work exceeds its prediction, materializes forbidden state, treats shadow evidence as production authority or worsens the complete v0.11 ratchet. Sources: docs/validation/PHASE_ALGEBRA_V011_VALIDATION.md Evidence map and Remaining gates; all H1-H9 gates. Advisory only; do not mutate code or HEAD.
+    attempt_key: phase-v011-r2:synthesis:glm-feasibility
+  - class: architect
+    models: [router-qwen-max]
+    food_refs: [295bdb47b08523c8f1b19e39d218e15c653233a0af5970def12eb815e395de0f]
+    objective: >-
+      S4 Qwen formal synthesis. Baseline: nine sealed hypotheses have different domains and cannot be promoted by consensus. Prediction: state the strongest mutually compatible algebraic claims with exact domains and define one minimal executable integration experiment using H3, H1, H2, H8 or any H4-H7/H9 facade only when that mechanism's registered gate passed; otherwise retain it as a separate unresolved child. Kill control: smallest symbolic counterexample per claim plus full E80 quality, oracle, layer, speed, leakage and residue ratchets; any unconditional failed dependency or Already falsified route rejects the claim. Sources: all H1-H9 sections, Cross-hypothesis integration order and Already falsified routes in OPENROUTER_HYPOTHESES_V011.md. Advisory only; do not mutate code or HEAD.
+    attempt_key: phase-v011-r2:synthesis:qwen-formal
+- id: final_verify
+  tails: false
+  quorum: 2
+  ants:
+  - class: verifier
+    models: [openai-reasoning]
+    food_refs: [295bdb47b08523c8f1b19e39d218e15c653233a0af5970def12eb815e395de0f]
+    objective: >-
+      V1 OpenAI independent falsifier. Baseline: independently inspect all sealed H1-H9 and S1-S4 artifacts against E42 88+1, E80 43/43 versus 42/43, 0.543 aggregate but only 12/43 wins, layers 160/795/543/774 and the stated E81-E86 authority boundaries. Prediction: return a typed verdict for every claim and the smallest safe integration order, without treating agreement as proof. Kill control: replay every registered mutant/counterexample logically, reject classical-core, hidden materialization/projection, false independence, missing cost or any promotion claim unsupported by executable evidence. Sources: docs/validation/PHASE_ALGEBRA_V011_VALIDATION.md and every H1-H9 source anchor in OPENROUTER_HYPOTHESES_V011.md. Advisory only; do not mutate code, HEAD, acceptance or deployment state.
+    attempt_key: phase-v011-r2:verify:openai
+  - class: verifier
+    models: [gemini-pro]
+    food_refs: [295bdb47b08523c8f1b19e39d218e15c653233a0af5970def12eb815e395de0f]
+    objective: >-
+      V2 Gemini independent portfolio verifier. Baseline: audit the same sealed H1-H9 and S1-S4 artifacts, frozen metrics and production/shadow boundaries without relying on the OpenAI verdict. Prediction: identify the integral Pareto portfolio, exact unresolved dependencies, provider-family correlations and the cheapest missing decisive experiment before implementation. Kill control: require complete hard-matrix, rectangular, streaming, cluster, kernel, subnormal, dynamic-range, leakage, residue, memory and cost coverage; any missing food anchor or ratchet becomes UNRESOLVED, never success. Sources: docs/validation/PHASE_ALGEBRA_V011_VALIDATION.md and all H1-H9 plus Cross-hypothesis integration order in OPENROUTER_HYPOTHESES_V011.md. Advisory only; do not mutate code, HEAD, acceptance or deployment state.
+    attempt_key: phase-v011-r2:verify:gemini

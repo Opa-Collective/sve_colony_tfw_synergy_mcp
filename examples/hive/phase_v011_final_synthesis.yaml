@@ -1,0 +1,68 @@
+name: phase-v011-final-synthesis-r3c
+owner: human-operator
+data_class: external
+complexity: high
+risk: low
+priority: 44
+max_cost_usd: 10
+objective: Synthesize the complete conditional r3c Phase Algebra evidence set H1-H9, including valid r3b H8 recovery, across four provider families and obtain independent OpenAI and Gemini verdicts without rerunning hypotheses or editing, accepting, promoting or deploying code.
+constraints:
+- Advisory only; do not mutate code, HEAD, canonical solver state, acceptance, promotion, deployments or external systems.
+- Read the FINAL_RECOVERY_CAS summary and audit first; retrieve exact child evidence only for a decision that cannot be justified from those bounded views.
+- Preserve the partial r3b synthesis as invalid_for_integral_synthesis provenance, not as a portfolio verdict or evidence against any hypothesis.
+- >-
+  R3b mission 7d190054-a999-481f-a781-b3a20dfa905d produced valid conditional
+  H8 artifact b0955fe6cef0c500f0234d74947630e53df4041e16cc0cc49e27962798cb43df
+  on router-glm-flash/z-ai: protocol_error null, verdict UNRESOLVED, concrete EIC
+  protocol but no execution. Its four synthesis artifacts are schema-valid but
+  invalid_for_integral_synthesis because bounded partial reads exhausted their
+  budgets; the final r3b verification stage never ran.
+- No claim is promoted by model vote, provider count or rhetorical agreement; executable evidence and registered gates outrank consensus.
+- No classical solver, Gram path, dense dilation or projector oracle may enter the production hot path; isolated exact/reference oracles may only falsify or verify outputs.
+- Keep every failed gate, counterexample, incompatible domain and unresolved assumption typed and outside the executable portfolio.
+- Preserve exact aliases and provider families; direct and routed variants of one base family are correlated evidence.
+stages:
+- id: four_family_synthesis
+  tails: false
+  quorum: 4
+  ants:
+  - class: architect
+    models: [deepseek-pro]
+    food_refs: [FINAL_RECOVERY_CAS]
+    objective: >-
+      Direct-DeepSeek contradiction synthesis. Read the FINAL_RECOVERY_CAS summary and audit first, then retrieve exact H1-H9 evidence only where needed. Include the valid conditional r3b H8 recovery; retain partial r3b synthesis only as invalid_for_integral_synthesis provenance. Build a typed theorem/executable/hypothesis/speculation ledger and the smallest conditional dependency order. Reject vote-based promotion, cycles, unconditional dependencies, hidden classical cores, unpriced dense work, discarded residue, false provider independence and claims lacking their registered counterexamples. Advisory only; do not mutate code or HEAD.
+    attempt_key: phase-v011-r3c:synthesis:deepseek-contradictions
+  - class: architect
+    models: [router-kimi-long]
+    food_refs: [FINAL_RECOVERY_CAS]
+    objective: >-
+      Kimi portfolio synthesis. Read the FINAL_RECOVERY_CAS summary and audit first, then retrieve exact H1-H9 evidence only where needed. Include the valid conditional r3b H8 recovery; retain partial r3b synthesis only as invalid_for_integral_synthesis provenance. Produce the smallest integration portfolio with dependencies, measured costs, guards, stop conditions and Pareto alternatives. Failed or UNRESOLVED gates remain outside the executable portfolio, and no agreement count promotes a claim. Advisory only; do not mutate code or HEAD.
+    attempt_key: phase-v011-r3c:synthesis:kimi-portfolio
+  - class: architect
+    models: [router-glm-flash]
+    food_refs: [FINAL_RECOVERY_CAS]
+    objective: >-
+      GLM feasibility synthesis. Read the FINAL_RECOVERY_CAS summary and audit first, then retrieve exact H1-H9 evidence only where needed. Include the valid conditional r3b H8 recovery; retain partial r3b synthesis only as invalid_for_integral_synthesis provenance. Derive a bounded feasibility matrix for complexity, memory, fresh-read work, rectangular, streaming, clusters, kernels, subnormals and dynamic range. Reject vote-based promotion, hidden materialization, a classical production core, shadow evidence promoted to authority or any full-ratchet regression. Advisory only; do not mutate code or HEAD.
+    attempt_key: phase-v011-r3c:synthesis:glm-feasibility
+  - class: architect
+    models: [router-qwen-max]
+    food_refs: [FINAL_RECOVERY_CAS]
+    objective: >-
+      Qwen formal synthesis. Read the FINAL_RECOVERY_CAS summary and audit first, then retrieve exact H1-H9 evidence only where needed. Include the valid conditional r3b H8 recovery; retain partial r3b synthesis only as invalid_for_integral_synthesis provenance. State the strongest mutually compatible claims with exact domains and the cheapest decisive falsification experiment for each surviving route. Require every registered kill-control and reject any promotion by vote. Advisory only; do not mutate code or HEAD.
+    attempt_key: phase-v011-r3c:synthesis:qwen-formal
+- id: independent_verify
+  tails: false
+  quorum: 2
+  ants:
+  - class: verifier
+    models: [openai-reasoning]
+    food_refs: [FINAL_RECOVERY_CAS]
+    objective: >-
+      OpenAI independent falsifier. Read the FINAL_RECOVERY_CAS summary and audit first, retrieve exact evidence only as needed, and audit all four sealed r3c synthesis protocols against conditional H1-H9 including valid r3b H8. Treat partial r3b synthesis only as invalid_for_integral_synthesis provenance. Return a typed verdict per claim and the smallest safe integration order; reject vote-based promotion, classical production core, hidden materialization/projection, false independence, missing cost or missing hard-profile coverage. Advisory only; do not mutate code, HEAD, acceptance or deployment state.
+    attempt_key: phase-v011-r3c:verify:openai
+  - class: verifier
+    models: [gemini-pro]
+    food_refs: [FINAL_RECOVERY_CAS]
+    objective: >-
+      Gemini independent portfolio verifier. Read the FINAL_RECOVERY_CAS summary and audit first, retrieve exact evidence only as needed, and independently audit all four sealed r3c synthesis protocols against conditional H1-H9 including valid r3b H8. Treat partial r3b synthesis only as invalid_for_integral_synthesis provenance and do not rely on the OpenAI verdict or model votes. Require hard-matrix, rectangular, streaming, cluster, kernel, subnormal, dynamic-range, leakage, residue, memory and cost coverage; missing evidence is UNRESOLVED, never success. Advisory only; do not mutate code, HEAD, acceptance or deployment state.
+    attempt_key: phase-v011-r3c:verify:gemini

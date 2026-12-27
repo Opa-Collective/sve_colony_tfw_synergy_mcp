@@ -1,0 +1,30 @@
+name: e36-openai-final-verification
+owner: human-operator
+data_class: external
+complexity: high
+risk: low
+priority: 43
+max_cost_usd: 5.0
+objective: Produce the same evidence-typed E36/E37 candidate and obtain the missing independent OpenAI falsifier verdict with an adequate explicit task budget.
+constraints:
+- The builder is DeepSeek; the verifier must be OpenAI.
+- Executable E36-E40 gates outrank LLM consensus.
+- No projection, discarded residue, classical matrix solver core or preterminal materialization.
+- Distinguish theorem, exact executable gate, hypothesis, rejection and missing evidence.
+stages:
+- id: candidate
+  tails: false
+  quorum: 1
+  ants:
+  - class: architect
+    models: [deepseek-pro]
+    objective: Reproduce the minimal sealed candidate ledger from the supplied report without adding claims.
+    attempt_key: e36o:deepseek:candidate
+- id: openai_verify
+  tails: false
+  quorum: 1
+  ants:
+  - class: verifier
+    models: [openai-reasoning]
+    objective: Independently falsify the sealed candidate, check the ordered-flush reconciliation and classify every claim by evidence level.
+    attempt_key: e36o:openai:final

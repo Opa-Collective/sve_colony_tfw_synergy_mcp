@@ -1,0 +1,90 @@
+name: phase-v011-nine-hypotheses
+owner: human-operator
+data_class: external
+complexity: high
+risk: low
+priority: 44
+max_cost_usd: 24
+objective: Test nine distinct Phase Algebra hypotheses against the v0.11 ratchet, synthesize them through four provider families, then run two independent final verifiers without promoting or modifying HEAD.
+constraints:
+- Replace every H05-H09 placeholder and attach disjoint food_refs before mission creation.
+- One ant tests one hypothesis; same-family routes are correlated evidence, not independent proof.
+- Preserve every reproducible narrow win, counterexample and negative result as typed evidence.
+- No classical solver core, intermediate matrix materialization, projection or discarded auxiliary residue.
+- Pre-register the primary metric, guarded metrics and cheapest kill-control for every hypothesis.
+- Executable hard-matrix evidence outranks model agreement; candidate_ready is not promotion.
+- "Advisory only: do not edit code, deploy, accept or promote."
+- Preserve the exact model alias and provider family from every sealed result; same-family repetitions remain correlated.
+stages:
+- id: hypothesis_width
+  tails: false
+  quorum: 9
+  ants:
+  - class: screener
+    models: [router-kimi-long]
+    objective: H01 test whether cluster-typed freeze receipts reduce degenerate-64 layers without regressing the complete v0.11 ratchet; derive the smallest executable experiment and kill-control.
+    attempt_key: phase-v011:h01:cluster-freeze
+  - class: screener
+    models: [router-qwen-max]
+    objective: H02 derive and falsify a phase-native Beat2 interval proposal plus rare exact certification route; account for oracle calls, float margins, rotated dyadic controls and UNRESOLVED tails.
+    attempt_key: phase-v011:h02:beat2-interval
+  - class: screener
+    models: [router-code]
+    objective: H03 audit the Beat4 rapidity and orientation receipt path for a smallest code-level integration that can remove terminal absolute value only when sign resurrection is proved.
+    attempt_key: phase-v011:h03:beat4-orientation
+  - class: screener
+    models: [router-kimi-long]
+    objective: H04 test whether D+O+W+F+A ledger closure can drive active supports directly and reduce layers without hidden dense work; return exact data structures, complexity and a rejection fixture.
+    attempt_key: phase-v011:h04:ledger-active-support
+  - class: screener
+    models: [router-glm-flash]
+    objective: H05_PLACEHOLDER test one food-derived hypothesis with verbatim source anchors, changed claim, retained mechanism, pre-registered metric and cheapest decisive counterexample.
+    attempt_key: phase-v011:h05:food-needle
+  - class: screener
+    models: [router-qwen-max]
+    objective: H06_PLACEHOLDER test one software-food hypothesis by locating the exact reusable mechanism and designing a minimal implementation experiment without editing HEAD.
+    attempt_key: phase-v011:h06:software-needle
+  - class: screener
+    models: [deepseek-pro]
+    objective: H07_PLACEHOLDER adversarially test one food-derived hypothesis for complexity, memory, streaming and rectangular-matrix failures; retain any narrower valid tool.
+    attempt_key: phase-v011:h07:adversarial-needle
+  - class: screener
+    models: [router-glm-flash]
+    objective: H08_PLACEHOLDER formalize one food-derived algebraic hypothesis, state its domain exactly and give the smallest symbolic or executable falsifier.
+    attempt_key: phase-v011:h08:algebra-needle
+  - class: screener
+    models: [router-code]
+    objective: H09_PLACEHOLDER test one food-derived synthesis hypothesis joining two previously separate mechanisms; compare the joint route with each mechanism alone under the same ratchet.
+    attempt_key: phase-v011:h09:synergy-needle
+- id: cross_family_synthesis
+  tails: false
+  quorum: 4
+  ants:
+  - class: architect
+    models: [deepseek-pro]
+    objective: Synthesize the nine sealed results into a typed contradiction ledger and retain every compatible narrow mechanism; do not resolve disagreement by voting.
+    attempt_key: phase-v011:synthesis:deepseek
+  - class: architect
+    models: [router-kimi-long]
+    objective: Build the smallest ordered integration portfolio from the nine sealed results, with explicit dependencies, costs, guards and stop conditions.
+    attempt_key: phase-v011:synthesis:moonshot
+  - class: architect
+    models: [router-glm-flash]
+    objective: Adversarially synthesize the nine results around code feasibility, complexity, rectangular and streaming cases, and preserve conflicting tools as separate routes.
+    attempt_key: phase-v011:synthesis:z-ai
+  - class: architect
+    models: [router-qwen-max]
+    objective: Formalize the strongest compatible algebraic claims from the nine results and define one executable integration experiment with pre-registered ratchet metrics.
+    attempt_key: phase-v011:synthesis:qwen
+- id: final_verify
+  tails: false
+  quorum: 2
+  ants:
+  - class: verifier
+    models: [openai-reasoning]
+    objective: Independently falsify all sealed hypotheses and syntheses, separate theorem, executable evidence, hypothesis and speculation, and reject hidden classical work or false independence.
+    attempt_key: phase-v011:verify:openai
+  - class: verifier
+    models: [gemini-pro]
+    objective: Independently verify the integral portfolio against the full ratchet, cost, hard-matrix coverage and missed-food risk; name the cheapest missing decisive experiment.
+    attempt_key: phase-v011:verify:google

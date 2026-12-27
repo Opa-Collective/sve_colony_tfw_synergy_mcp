@@ -1,0 +1,7 @@
+FROM python:3.13-slim
+RUN apt-get update && apt-get install -y --no-install-recommends poppler-utils git ca-certificates && rm -rf /var/lib/apt/lists/*
+RUN pip install --no-cache-dir PyYAML requests "psycopg[binary]"
+WORKDIR /app
+COPY tools /app/tools
+COPY config /app/config
+CMD ["python3","/app/tools/food_intelligence.py","daemon","--config","/app/config/food_pipeline.yaml"]

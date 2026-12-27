@@ -1,0 +1,19 @@
+- name: Install base packages
+  ansible.builtin.apt:
+    name: [ca-certificates, curl, git, rsync, jq, python3, python3-venv, poppler-utils, acl]
+    state: present
+    update_cache: true
+
+- name: Create colony user
+  ansible.builtin.user:
+    name: "{{ colony_user }}"
+    shell: /bin/bash
+    create_home: true
+
+- name: Create colony root
+  ansible.builtin.file:
+    path: "{{ colony_root }}"
+    state: directory
+    owner: "{{ colony_user }}"
+    group: "{{ colony_user }}"
+    mode: '0750'

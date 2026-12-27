@@ -1,0 +1,189 @@
+{
+  "release": "1.2.0",
+  "ok": true,
+  "presets": [
+    {
+      "preset": "colony.api-only.example.yaml",
+      "role": "primary",
+      "profiles": [
+        "core",
+        "llm",
+        "integration",
+        "paperclip",
+        "hermes",
+        "food-mcp",
+        "food-sync",
+        "food-backup"
+      ],
+      "selected_services": [
+        "colony-api",
+        "food-backup",
+        "food-mcp",
+        "food-sync",
+        "hermes-builder",
+        "hermes-researcher",
+        "integration",
+        "litellm",
+        "paperclip",
+        "postgres"
+      ],
+      "strict_yaml": true,
+      "clean_init_render": true,
+      "secret_scopes": true,
+      "physical_state_mount_readonly": true,
+      "runtime_user_matches_renderer": true,
+      "docker_boot": false
+    },
+    {
+      "preset": "colony.contabo.example.yaml",
+      "role": "primary",
+      "profiles": [
+        "core",
+        "llm",
+        "integration",
+        "paperclip",
+        "hermes",
+        "local-llm",
+        "food-mcp",
+        "food-sync",
+        "food-backup"
+      ],
+      "selected_services": [
+        "colony-api",
+        "food-backup",
+        "food-mcp",
+        "food-sync",
+        "hermes-builder",
+        "hermes-researcher",
+        "integration",
+        "litellm",
+        "ollama",
+        "paperclip",
+        "postgres"
+      ],
+      "strict_yaml": true,
+      "clean_init_render": true,
+      "secret_scopes": true,
+      "physical_state_mount_readonly": true,
+      "runtime_user_matches_renderer": true,
+      "docker_boot": false
+    },
+    {
+      "preset": "colony.example.yaml",
+      "role": "primary",
+      "profiles": [
+        "core",
+        "llm",
+        "integration",
+        "paperclip",
+        "hermes",
+        "local-llm",
+        "food-mcp",
+        "food-sync",
+        "food-backup"
+      ],
+      "selected_services": [
+        "colony-api",
+        "food-backup",
+        "food-mcp",
+        "food-sync",
+        "hermes-builder",
+        "hermes-researcher",
+        "integration",
+        "litellm",
+        "ollama",
+        "paperclip",
+        "postgres"
+      ],
+      "strict_yaml": true,
+      "clean_init_render": true,
+      "secret_scopes": true,
+      "physical_state_mount_readonly": true,
+      "runtime_user_matches_renderer": true,
+      "docker_boot": false
+    },
+    {
+      "preset": "colony.hermes-primary.example.yaml",
+      "role": "primary",
+      "profiles": [
+        "core",
+        "llm",
+        "integration",
+        "paperclip",
+        "hermes",
+        "local-llm",
+        "food-mcp",
+        "food-sync",
+        "food-backup"
+      ],
+      "selected_services": [
+        "colony-api",
+        "food-backup",
+        "food-mcp",
+        "food-sync",
+        "hermes-builder",
+        "hermes-researcher",
+        "integration",
+        "litellm",
+        "ollama",
+        "paperclip",
+        "postgres"
+      ],
+      "strict_yaml": true,
+      "clean_init_render": true,
+      "secret_scopes": true,
+      "physical_state_mount_readonly": true,
+      "runtime_user_matches_renderer": true,
+      "docker_boot": false
+    },
+    {
+      "preset": "colony.mac-inference.example.yaml",
+      "role": "primary",
+      "profiles": [
+        "core",
+        "llm",
+        "integration",
+        "paperclip",
+        "hermes",
+        "food-mcp",
+        "food-sync",
+        "food-backup"
+      ],
+      "selected_services": [
+        "colony-api",
+        "food-backup",
+        "food-mcp",
+        "food-sync",
+        "hermes-builder",
+        "hermes-researcher",
+        "integration",
+        "litellm",
+        "paperclip",
+        "postgres"
+      ],
+      "strict_yaml": true,
+      "clean_init_render": true,
+      "secret_scopes": true,
+      "physical_state_mount_readonly": true,
+      "runtime_user_matches_renderer": true,
+      "docker_boot": false
+    },
+    {
+      "preset": "colony.paperclip-replica.example.yaml",
+      "role": "replica",
+      "profiles": [
+        "food-mcp"
+      ],
+      "selected_services": [
+        "food-mcp"
+      ],
+      "strict_yaml": true,
+      "clean_init_render": true,
+      "secret_scopes": true,
+      "physical_state_mount_readonly": true,
+      "runtime_user_matches_renderer": true,
+      "docker_boot": false
+    }
+  ],
+  "scope": "Strict YAML and generated service/dependency/mount/credential contracts; no Docker execution"
+}

@@ -1,0 +1,6 @@
+<!doctype html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>SVE Colony</title><link rel="stylesheet" href="styles.css"></head>
+<body><header><h1>SVE × TFW Synergy v1.1</h1><span id="health">…</span></header>
+<section class="auth"><input id="token" type="password" placeholder="Human operator token"><input id="humanActor" placeholder="Human actor (e.g. artiom)"><button onclick="saveLocal()">Save session</button><button onclick="refreshAll()">Refresh</button></section>
+<nav><button onclick="show('food')">Food</button><button onclick="show('tasks')">Colony</button><button onclick="show('decisions')">Decisions</button><button onclick="show('healthpanel')">Health</button></nav>
+<main><section id="food" class="panel"><h2>Food</h2><div id="food-list"></div></section><section id="tasks" class="panel hidden"><h2>Colony / Tasks</h2><div id="task-list"></div></section><section id="decisions" class="panel hidden"><h2>Human decisions</h2><p class="muted">Models advise; hard gates constrain; a human click records authority. Approval here does not bypass downstream deployment policy.</p><div id="decision-list"></div></section><section id="healthpanel" class="panel hidden"><h2>Health</h2><pre id="health-json"></pre></section></main>
+<script src="app.js"></script></body></html>

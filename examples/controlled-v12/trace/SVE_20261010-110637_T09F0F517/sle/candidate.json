@@ -1,0 +1,28 @@
+{
+  "body_sha256": "942ec8333d2844db62de397ead696571403afbdd7a0b0dd60e02e01e22c72437",
+  "data_class": "private",
+  "effects": [
+    {
+      "connector": "fixture",
+      "payload": {
+        "purpose": "loopback escrow test"
+      }
+    }
+  ],
+  "execution": {
+    "engine": "wasm",
+    "fuel_used": 198,
+    "input_sha256": "005dfc33c0af3f054e547d579fb116ca013efce0f9b743acd51c6203eb589e7a",
+    "module_sha256": "7374c59be5f3cefcf1db17cdacaf6b26506807b2c8b4514329b399421d25bdfc",
+    "output_sha256": "61252bfb6365caf91bf94ba92e995b3ae6c60e352a1f767d3f8fcf956828bed0",
+    "policy_digest": "6467585f549eee026af137646726292bb813083d9c01ed8f7fc9faa2134a795b",
+    "runtime": "wasmtime-49.0.0"
+  },
+  "expected_head": "0000000000000000000000000000000000000000000000000000000000000000",
+  "plan_digest": "ce259fb4b6b34113b5a446860480a23a7c54ced773108b6ae0c9f6c5bc852f01",
+  "policy_digest": "1c46164547e7be61d59818a1d54cc664c9fa4f175b509348a81f1c75c3965435",
+  "project": "demo",
+  "schema": "sve.sle.candidate.v1",
+  "task_id": "94312564-3d32-4276-bab0-2e2f5cc373f9",
+  "trace_id": "94312564-3d32-4276-bab0-2e2f5cc373f9"
+}

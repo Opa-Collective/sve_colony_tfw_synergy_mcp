@@ -1,0 +1,9 @@
+actor: Dr. Artiom A. Kovnatsky
+rationale: Replace with actual executed checks, source commit, reproducer and environment.
+# Set true ONLY when corresponding evidence was actually obtained.
+gates:
+  unit_tests: false
+  invariant_tests: false
+  provenance_complete: false
+  independent_reproduction: false
+files: [test-output.txt]  # paths relative to THIS YAML file

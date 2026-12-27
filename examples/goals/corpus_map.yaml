@@ -1,0 +1,19 @@
+name: build-evolutionary-idea-map
+project: colony
+objective: Build a source-linked map of ideas, duplicates, contradictions, supersessions, negative results, implementation dependencies and unresolved residuals. Do not silently reconcile disagreement.
+complexity: extreme
+risk: low
+priority: 15
+food_queries:
+  - all high-value research ideas and their later corrections
+constraints:
+  - originals outrank summaries
+  - every material claim keeps source refs
+  - chronology may remain unresolved
+  - no code generation in the first pass
+acceptance:
+  - sample 100 mapped claims and recover exact originals
+  - retrieval benchmark passes declared recall target
+workflow: [digestor, historian, critic, architect]
+human_gate: before_bulk_builder_tasks
+budget: {planning_usd: 15, total_usd: 50}

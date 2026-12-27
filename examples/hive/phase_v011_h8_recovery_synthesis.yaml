@@ -1,0 +1,93 @@
+name: phase-v011-h8-recovery-synthesis
+owner: human-operator
+data_class: external
+complexity: high
+risk: low
+priority: 44
+max_cost_usd: 12
+require_food_refs: true
+objective: Recover only the invalidly delivered r3 H8 experiment, then synthesize that sealed result with the independently preserved valid r3 H1-H7/H9 report across four provider families and obtain separate OpenAI and Gemini verdicts without editing, accepting, promoting or deploying code.
+constraints:
+- Advisory only; do not mutate code, HEAD, canonical solver state, acceptance, promotion, deployments or external systems.
+- The r3 H8 artifact b1b4509e00ddc06ff062ebabbd40b3409afa3e45a997e3e3f1980f6d3f41234e is an instruction-delivery failure, not a hypothesis result.
+- >-
+  R3 H8 provenance: task 76881d78-a49b-474f-8703-fe92f877f932,
+  claim bb77e03a-86eb-4d94-b57d-6215f94fa79e, trace
+  31f5442e-a1f4-46e4-a145-bcdc58dae2af, router-kimi-long/moonshot,
+  status needs_human. Its conclusion says no executable task was received and
+  its checks cover only inbound parsing, so every H8 target remains UNVERIFIED.
+- Executable hard-matrix evidence outranks model agreement; infrastructure, transport and protocol failures are never mathematical falsifications.
+- No classical solver, Gram path, dense dilation or projector oracle in the production hot path; isolated exact/reference oracles may only falsify or verify outputs.
+- Preserve all failed gates, counterexamples and unresolved assumptions as typed evidence; candidate_ready is not human acceptance or promotion.
+- Preserve exact aliases and provider families; direct and routed variants of one base family are correlated evidence.
+food_refs: [295bdb47b08523c8f1b19e39d218e15c653233a0af5970def12eb815e395de0f]
+stages:
+- id: h8_recovery
+  tails: false
+  quorum: 1
+  ants:
+  - class: screener
+    models: [router-glm-flash]
+    objective: >-
+      H8 exponent/interval carrier with placed double-double. Baseline: ordinary E80 has a fast f64 path, while extreme exponent and null-cone cancellation cases can lose decisions before dense f64 exists. Prediction: define the concrete pre-f64 sign/mantissa/binary-exponent/outward-error representation and operations; every resolved decision has an enclosure excluding the competing outcome, exact zero is never false-resolved from underflow, and double-double is invoked only at measured cancellation sites. Report ordinary E80 time overhead, peak memory and DD invocation count while preserving 43/43 quality. Kill control: 2^2000/2^-2000, signed zero, null-cone cancellation, near-overflow products and MPFR or exact oracle; early-f64, global-scale-only, dropped-exponent, enclosure violation, false-resolved zero and immediate-DD-to-f64 mutants must fail. Sources: E73 REPORT lines 20-72 and Phase Algebra IV lines 459-468. Advisory only; do not mutate code or HEAD.
+    attempt_key: phase-v011-r3:h8:exponent-interval-carrier
+    repeat_rationale: One transport-model substitution is allowed only to repair the preserved R3 instruction-delivery defect; this is not a new hypothesis attempt.
+    recovery:
+      hypothesis_id: H8
+      objective_sha256: 92d4b8f986f435f00afd7ba3211b438548d8e6a27b964195a0f5bdeeb02477a2
+      prior_artifact_sha256: b1b4509e00ddc06ff062ebabbd40b3409afa3e45a997e3e3f1980f6d3f41234e
+      prior_provider_family: moonshot
+      max_transport_retries: 1
+      max_model_substitutions: 1
+      required_content_sections:
+      - H8.carrier
+      - H8.operations
+      - H8.enclosure
+      - H8.exact_zero
+      - H8.placed_dd
+      - H8.kill_controls
+      - H8.e80_ratchet
+- id: four_family_synthesis
+  tails: false
+  quorum: 4
+  ants:
+  - class: architect
+    models: [deepseek-pro]
+    food_refs: [b916728304af3e9ebac57edbba83331855955d5eb25619406046b75784296816]
+    objective: >-
+      Direct-DeepSeek contradiction synthesis. Explicitly combine the sealed upstream H8 recovery protocol with recovery CAS b916728304af3e9ebac57edbba83331855955d5eb25619406046b75784296816, the immutable report of valid r3 H1-H7/H9 artifacts. Build a typed theorem/executable/hypothesis/speculation ledger, preserve invalid r3 H8 only as delivery-negative provenance, and admit a mechanism only after its own gate passes. Reject unconditional dependencies, cycles, hidden classical cores, unpriced dense work, discarded residue, false provider independence and claims lacking registered counterexamples. Advisory only; do not mutate code or HEAD.
+    attempt_key: phase-v011-r3b:synthesis:deepseek-contradictions
+  - class: architect
+    models: [router-kimi-long]
+    food_refs: [b916728304af3e9ebac57edbba83331855955d5eb25619406046b75784296816]
+    objective: >-
+      Kimi portfolio synthesis. Explicitly combine the sealed upstream H8 recovery protocol with recovery CAS b916728304af3e9ebac57edbba83331855955d5eb25619406046b75784296816, the immutable report of valid r3 H1-H7/H9 artifacts. Produce the smallest conditional integration order with dependencies, measured costs, guards, stop conditions and retained Pareto alternatives. Failed or UNRESOLVED gates remain outside the executable portfolio; do not convert agreement or the invalid r3 H8 delivery into evidence. Advisory only; do not mutate code or HEAD.
+    attempt_key: phase-v011-r3b:synthesis:kimi-portfolio
+  - class: architect
+    models: [router-glm-flash]
+    food_refs: [b916728304af3e9ebac57edbba83331855955d5eb25619406046b75784296816]
+    objective: >-
+      GLM feasibility synthesis. Explicitly combine the sealed upstream H8 recovery protocol with recovery CAS b916728304af3e9ebac57edbba83331855955d5eb25619406046b75784296816, the immutable report of valid r3 H1-H7/H9 artifacts. Derive a bounded feasibility matrix for complexity, memory, fresh-read work, rectangular, streaming, clusters, kernels, subnormals and dynamic range. Preserve incompatible mechanisms as guarded alternatives and reject hidden materialization, a classical production core, shadow evidence promoted to authority or any complete-ratchet regression. Advisory only; do not mutate code or HEAD.
+    attempt_key: phase-v011-r3b:synthesis:glm-feasibility
+  - class: architect
+    models: [router-qwen-max]
+    food_refs: [b916728304af3e9ebac57edbba83331855955d5eb25619406046b75784296816]
+    objective: >-
+      Qwen formal synthesis. Explicitly combine the sealed upstream H8 recovery protocol with recovery CAS b916728304af3e9ebac57edbba83331855955d5eb25619406046b75784296816, the immutable report of valid r3 H1-H7/H9 artifacts. State the strongest mutually compatible algebraic claims with exact domains and the smallest executable falsification experiment for each surviving route. Require every registered kill-control; keep failures and unknowns typed, and reject any unconditional dependency on the invalid r3 H8 artifact. Advisory only; do not mutate code or HEAD.
+    attempt_key: phase-v011-r3b:synthesis:qwen-formal
+- id: independent_verify
+  tails: false
+  quorum: 2
+  ants:
+  - class: verifier
+    models: [openai-reasoning]
+    food_refs: [b916728304af3e9ebac57edbba83331855955d5eb25619406046b75784296816]
+    objective: >-
+      OpenAI independent falsifier. Audit the sealed upstream H8 recovery, all four synthesis protocols and recovery CAS b916728304af3e9ebac57edbba83331855955d5eb25619406046b75784296816 H1-H7/H9 evidence. Return one typed verdict per claim and the smallest safe integration order. Replay every registered mutant logically; reject a classical production core, hidden materialization/projection, false independence, missing cost, missing hard-profile coverage or promotion unsupported by executable evidence. Advisory only; do not mutate code, HEAD, acceptance or deployment state.
+    attempt_key: phase-v011-r3b:verify:openai
+  - class: verifier
+    models: [gemini-pro]
+    food_refs: [b916728304af3e9ebac57edbba83331855955d5eb25619406046b75784296816]
+    objective: >-
+      Gemini independent portfolio verifier. Independently audit the sealed upstream H8 recovery, all four synthesis protocols and recovery CAS b916728304af3e9ebac57edbba83331855955d5eb25619406046b75784296816 H1-H7/H9 evidence without relying on the OpenAI verdict. Require hard-matrix, rectangular, streaming, cluster, kernel, subnormal, dynamic-range, leakage, residue, memory and cost coverage; every missing anchor or ratchet is UNRESOLVED, never success. Advisory only; do not mutate code, HEAD, acceptance or deployment state.
+    attempt_key: phase-v011-r3b:verify:gemini

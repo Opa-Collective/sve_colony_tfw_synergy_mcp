@@ -1,0 +1,37 @@
+roles:
+  digestor:
+    authority: [read_food, propose_claim, propose_relation]
+    forbidden: [deploy, mutate_canonical, read_prod_secrets]
+  scout:
+    authority: [read_food, read_claims, propose_task]
+    forbidden: [deploy, mutate_canonical]
+  architect:
+    authority: [read_food, read_claims, propose_spec, propose_task]
+    forbidden: [deploy]
+  builder:
+    authority: [read_task, write_candidate_branch, request_ci]
+    forbidden: [certify_own_work, deploy, read_prod_secrets]
+  verifier:
+    authority: [read_candidate, run_approved_tests, attach_evidence, quarantine]
+    forbidden: [promote_without_policy, weaken_tests]
+  janitor:
+    authority: [read_candidate, propose_simplification, propose_dependency_removal, propose_doc_cleanup]
+    forbidden: [semantic_change_by_default, weaken_tests, delete_history, delete_evidence, deploy, certify_own_work]
+  warden:
+    authority: [security_review, quarantine, revoke_agent]
+    forbidden: [silently_modify_candidate]
+  historian:
+    authority: [record_provenance, link_supersession, preserve_negative_result]
+    forbidden: [delete_history]
+  integrator:
+    authority: [propose_merge, request_certificate]
+    forbidden: [self_certify]
+  operator:
+    authority: [execute_certified_promotion]
+    forbidden: [promote_uncertified]
+  consortium:
+    authority: [read_candidate, read_evidence, request_independent_reviews, attach_deliberation]
+    forbidden: [promote, mutate_candidate, hide_disagreement]
+  adjudicator:
+    authority: [read_anonymized_reviews, recommend_decision, request_more_evidence]
+    forbidden: [override_failed_hard_gate, promote, self_certify]

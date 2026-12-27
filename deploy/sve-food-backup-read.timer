@@ -1,0 +1,11 @@
+[Unit]
+Description=Grant read access to newly completed private food snapshots
+
+[Timer]
+OnBootSec=1min
+OnUnitActiveSec=5min
+RandomizedDelaySec=15
+Persistent=true
+
+[Install]
+WantedBy=timers.target

@@ -1,0 +1,68 @@
+---
+- name: Copy release without runtime state or credentials
+  ansible.posix.synchronize:
+    src: "{{ colony_repo_local_path }}/"
+    dest: "{{ colony_root }}/"
+    delete: false
+    rsync_path: sudo rsync
+    rsync_opts:
+      - --exclude=.git
+      - --exclude=target
+      - --exclude=data
+      - --exclude=backups
+      - --exclude=runtime
+      - --exclude=.vendor
+      - --exclude=.venv
+      - --exclude=.env
+      - --exclude=.env.*
+      - --exclude=projects
+      - --exclude=food_inbox
+      - --exclude=__pycache__
+      - --chown={{ colony_user }}:{{ colony_user }}
+  delegate_to: localhost
+  become: false
+- name: Add operator project sources (read-only for Hermes and Paperclip ants; never deletes server files)
+  ansible.posix.synchronize:
+    src: "{{ colony_repo_local_path }}/projects/"
+    dest: "{{ colony_root }}/projects/"
+    delete: false
+    rsync_path: sudo rsync
+    rsync_opts:
+      - --exclude=target
+      - --chown={{ colony_user }}:{{ colony_user }}
+      - "--chmod=D755,F644"
+  delegate_to: localhost
+  become: false
+- name: Write host-specific YAML and profiles
+  ansible.builtin.copy:
+    content: "{{ lookup('file', colony_config_local_path) | from_yaml | combine({'deployment': {'profiles': colony_profiles}}, recursive=True) | to_nice_yaml }}"
+    dest: "{{ colony_root }}/config/colony.yaml"
+    owner: "{{ colony_user }}"
+    group: "{{ colony_user }}"
+    mode: '0600'
+- name: Copy operator-provided secrets without logging them
+  ansible.builtin.copy:
+    src: "{{ colony_secrets_local_path }}"
+    dest: "{{ colony_root }}/.env"
+    owner: "{{ colony_user }}"
+    group: "{{ colony_user }}"
+    mode: '0600'
+  no_log: true
+- name: Install Python runtime in its isolated venv
+  ansible.builtin.shell: python3 -m venv .venv && .venv/bin/python -m pip install -r requirements-runtime.txt
+  become_user: "{{ colony_user }}"
+  args:
+    chdir: "{{ colony_root }}"
+  changed_when: true
+- name: Generate runtime configs and verify source pins
+  ansible.builtin.command: ./colony.sh init
+  become_user: "{{ colony_user }}"
+  args:
+    chdir: "{{ colony_root }}"
+- name: Start the configured host profiles
+  ansible.builtin.command: ./colony.sh up
+  become_user: "{{ colony_user }}"
+  args:
+    chdir: "{{ colony_root }}"
+  changed_when: true
+  when: colony_start_services | default(true) | bool

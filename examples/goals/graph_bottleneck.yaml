@@ -1,0 +1,17 @@
+name: graph-bottleneck-scale-plan
+project: graph-bottleneck
+repo_relpath: graph-bottleneck
+objective: Produce and test a data-locality-aware sharding plan for very large graph bottleneck search, then implement the smallest falsifiable benchmark.
+complexity: extreme
+risk: medium
+priority: 20
+constraints:
+  - workers are disposable and stateless
+  - canonical data never exists only on a worker
+  - locality is measured, not assumed
+acceptance:
+  - worker death causes lease expiry/requeue without lost canonical state
+  - benchmark reports throughput, peak RSS, bytes moved and recovery time
+workflow: [scout, architect, builder, verifier, janitor]
+human_gate: before_canonical_promotion
+budget: {planning_usd: 8, total_usd: 60}

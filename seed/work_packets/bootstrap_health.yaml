@@ -1,0 +1,11 @@
+kind: health_probe
+role: warden
+objective: Verify that at least one disposable worker can lease and complete a safe task.
+sources: [tag:kernel]
+allowed_tools: []
+forbidden_tools: [shell,deploy]
+complexity: trivial
+risk: low
+acceptance: [worker_lease, event_recorded]
+payload: {}
+max_cost_usd: 0

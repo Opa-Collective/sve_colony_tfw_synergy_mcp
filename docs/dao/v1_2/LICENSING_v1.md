@@ -1,0 +1,9 @@
+# License review for v1
+
+Checked 2026-10-04 against the supplied TFW archive and the public original license. Its `LICENSE` is MIT, Copyright (c) 2024-2026 Sanzhar Aubakirov. MIT expressly permits use, modification, merging, distribution and sublicensing, with preservation of the copyright and permission notice. The original notice and disclaimer are included unchanged. Upstream: https://github.com/saubakirov/trace-first-starter/blob/master/LICENSE.
+
+Therefore this release can combine that TFW material with SVE-specific work distributed under **SVE Meta-License v5.5**, while retaining the MIT terms/rights of the original portions. Attribution appears in the README, Russian start guide, module documentation, export notices and `THIRD_PARTY_NOTICES.md`. The upstream tree is unchanged; SVE implementation choices are explicitly identified. There is no claim of exclusive new ownership of TFW.
+
+The full SVE text was retrieved from the public repository's LICENSE blob `a717563ff4f3c9996a6f6de783e190a6fed6239d` and included byte-for-byte. Source: https://github.com/skovnats/SVE-Systemic-Verification-Engineering/blob/master/LICENSE. It identifies itself as SVE Meta-License v5.5, with English authoritative, and refers to the signed canonical instrument and predecessor hash chain at https://zenodo.org/communities/sve. Those canonical cross-references remain intact. Cargo package metadata points to the actual license file.
+
+This is a source/distribution compliance check, not a judicial determination of all custom-license clauses. `LICENSE` is authoritative for the adopted working text; its own canonical-instrument priority remains unchanged. No unrelated third-party dependency's license is removed. The build does not publish or invent a new Zenodo/DOI registration: release-content hashes and upstream provenance are supplied for a subsequent real registration.

@@ -1,0 +1,1 @@
+This is an adapted SVE runtime realization, not a native TFW Full task. TFW UUID/SQLite authority, hash epochs and compressed artifacts are declared adapter choices. Native upstream remains unchanged under third_party/.

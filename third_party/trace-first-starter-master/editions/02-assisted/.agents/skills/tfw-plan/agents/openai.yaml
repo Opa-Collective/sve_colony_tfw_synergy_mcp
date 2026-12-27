@@ -1,0 +1,4 @@
+interface:
+  display_name: "TFW Plan"
+  short_description: "Планирует и координирует цикл TFW"
+  default_prompt: "Используй $tfw-plan, чтобы создать и согласовать задачу TFW и провести выбранный ручной или автономный цикл."

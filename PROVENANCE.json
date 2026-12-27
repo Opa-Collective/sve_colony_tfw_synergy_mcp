@@ -1,0 +1,38 @@
+{
+  "release": "SVE × TFW Synergy",
+  "version": "1.2.0",
+  "primary_license": "SVE License v6.0",
+  "sve_author": "Dr. Artiom A. Kovnatsky",
+  "sve_license": {
+    "source": "https://doi.org/10.5281/zenodo.19373736",
+    "git_blob": "8a6c627b0d897f9b3e21cb5a4b3d84b927416078",
+    "sha256": "732c4f16fe78400f8fe29c3f36d3527fc9b1bd54a9edfda35d6eeaca53a23417",
+    "canonical_registry": "https://zenodo.org/communities/sve",
+    "release_registry_record": "not published by this build"
+  },
+  "sve_baseline": {
+    "version": "0.9.0",
+    "archive_sha256": "a419222f6066af56235b57c5478e56d4ced0ab76f37e7b6361fea8c580f7d7b5"
+  },
+  "tfw": {
+    "author": "Sanzhar Aubakirov",
+    "upstream": "https://github.com/saubakirov/trace-first-starter",
+    "version": "3.8.1",
+    "license": "MIT",
+    "archive_sha256": "0369c010b119907cc80eeb85ddb501959d5d88875497f766decaa058689c6ff9",
+    "source_file_count": 139,
+    "revision_identity": "supplied archive SHA-256; Git commit not asserted"
+  },
+  "sle_context": {
+    "author": "Dr. Artiom A. Kovnatsky",
+    "version": "1.3",
+    "filename": "SLE_Single_Live_Environment_PREPRINT_v1_3(1).pdf",
+    "sha256": "1ff6f8930d2f97855f810e3b31c0b85e5b95e652f16b1605fe2e019e0fbea057",
+    "role": "architectural context; not an implementation-conformance claim"
+  },
+  "runtime_scope": "single active local P0 cell: immutable body snapshots, explicit shadow work, Core Wasm, Ed25519 CAS+effect outbox; no full preprint conformance, P2P or HA claim; v1.2 immutable digestion, local/S3 source adapters, official MCP, human originals and verified read-only food replicas",
+  "parent_release": {
+    "version": "1.1.0",
+    "archive_sha256": "32cc55eb3cdd8807d02dfbee3c30c5712e48d1049968a7fcf144f0a00cdb9171"
+  }
+}

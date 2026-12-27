@@ -1,0 +1,40 @@
+StreamableHTTP session manager started
+HTTP Request: POST http://127.0.0.1:38029/mcp "HTTP/1.1 200 OK"
+HTTP Request: POST http://127.0.0.1:38029/mcp "HTTP/1.1 200 OK"
+HTTP Request: POST http://127.0.0.1:38029/mcp "HTTP/1.1 200 OK"
+HTTP Request: POST http://127.0.0.1:38029/mcp "HTTP/1.1 200 OK"
+HTTP Request: POST http://127.0.0.1:38029/mcp "HTTP/1.1 200 OK"
+HTTP Request: POST http://127.0.0.1:38029/mcp "HTTP/1.1 200 OK"
+StreamableHTTP session manager shutting down
+{
+  "release": "SVE × TFW Synergy v1.2.0",
+  "scope": "controlled local P0",
+  "trace_id": "94312564-3d32-4276-bab0-2e2f5cc373f9",
+  "lifecycle": "DONE",
+  "snapshot_sha256": "d7585a4b6d8515f3681bc7dfbc5b71c18a206f9e3d485c691be5203f06054d5d",
+  "originals": 3,
+  "mcp_bites": 3,
+  "mcp_transport": "Streamable HTTP",
+  "replica_verified": true,
+  "offline_replay_passed": true,
+  "certificate_id": "0c0422af94c71dec99bf5c623e7e2c0124732a8737cba7304b94cd460bde523b",
+  "loopback_receiver_calls": 1,
+  "model_calls": 0,
+  "paid_api_calls": 0,
+  "remote_effects": 0,
+  "real": [
+    "PDF/ZIP extraction",
+    "SHA-256 CAS",
+    "MCP SDK/client and HTTP",
+    "Wasmtime",
+    "SQLite",
+    "Ed25519",
+    "loopback escrow delivery",
+    "food backup/restore"
+  ],
+  "fixtures": [
+    "Colony/PostgreSQL task API",
+    "human/reviewer identities"
+  ],
+  "live_contabo_docker_mega_paperclip_hermes": false
+}

@@ -1,0 +1,549 @@
+version: 1.2.0
+deployment:
+  name: sve-tfw-hermes-primary
+  profiles:
+  - core
+  - llm
+  - integration
+  - paperclip
+  - hermes
+  - food-mcp
+  - food-sync
+  - food-backup
+  bind_host: 127.0.0.1
+  public_bind_acknowledged: false
+  api_port: 8080
+  gateway_port: 8090
+  postgres_port: 5432
+  qdrant_port: 6333
+  ollama_port: 11434
+  state_dir: ./data/integration
+  projects_dir: ./projects
+  images:
+    postgres: postgres:17-bookworm
+    litellm: ghcr.io/berriai/litellm:main-v1.81.3-stable
+    qdrant: qdrant/qdrant:v1.16.0
+    ollama: ollama/ollama:0.13.5
+  nodes:
+  - name: hermes-ai
+    kind: linux
+    address: 127.0.0.1
+    profiles:
+    - core
+    - llm
+    - integration
+    - paperclip
+    - hermes
+    - food-mcp
+    - food-sync
+    - food-backup
+  - name: paperclip-ai
+    kind: linux
+    address: 100.64.0.11
+    profiles:
+    - food-mcp
+colony:
+  internal_url: http://colony-api:8080
+  host_url: http://127.0.0.1:8080
+  lease_seconds: 1200
+  poll_seconds: 3
+  worker_id: integration-1
+  worker_roles:
+  - digestor
+  - scout
+  - architect
+  - builder
+  - verifier
+  - historian
+  - janitor
+  - warden
+  - consortium
+  - wasm-executor
+  required_gates:
+  - unit_tests
+  - invariant_tests
+  - provenance_complete
+  - independent_reproduction
+paperclip:
+  enabled: true
+  source: https://github.com/paperclipai/paperclip.git
+  ref: v2026.1001.0
+  commit: 8f8a0ab7effbd6a0584107d8038736c134ee5047
+  internal_url: http://paperclip:3100
+  host_url: http://127.0.0.1:3100
+  port: 3100
+  deployment_mode: authenticated
+  exposure: private
+  allowed_hostnames:
+  - localhost
+  - paperclip
+  - colony.example.ts.net
+  company_name: SVE Colony
+  company_id: ''
+  heartbeat_seconds: 0
+  heartbeat_timeout_seconds: 1100
+  callback_url: http://integration:8090/paperclip/heartbeat
+  roles:
+  - architect
+  - scout
+  - builder
+  - verifier
+  - historian
+  - janitor
+  - warden
+  - hive
+  agent_monthly_budget_usd: 30
+  report_estimated_costs: true
+hermes:
+  enabled: true
+  source: https://github.com/NousResearch/hermes-agent.git
+  ref: v2026.9.24
+  commit: f97608f178d1ffeca59860195ab7da295f7c8e5f
+  max_turns: 24
+  max_concurrent_runs: 1
+  terminal_timeout_seconds: 120
+  instances:
+    builder:
+      mode: managed
+      default_model: router-code
+      api_url: http://hermes-builder:8642
+      api_key_env: HERMES_BUILDER_API_KEY
+      gateway_key_env: HERMES_BUILDER_GATEWAY_KEY
+      host_port: 8642
+      toolsets:
+      - terminal
+      - file
+      - todo
+      memory_enabled: false
+      allow_internet: false
+    researcher:
+      mode: managed
+      default_model: deepseek-flash
+      api_url: http://hermes-researcher:8642
+      api_key_env: HERMES_RESEARCHER_API_KEY
+      gateway_key_env: HERMES_RESEARCHER_GATEWAY_KEY
+      host_port: 8643
+      toolsets:
+      - file
+      - todo
+      memory_enabled: false
+      allow_internet: false
+gateway:
+  upstream_url: http://litellm:4000
+  internal_url: http://integration:8090
+  host_url: http://127.0.0.1:8090
+  request_timeout_seconds: 300
+  max_concurrency: 16
+  max_request_bytes: 524288
+  max_input_bytes: 393216
+  max_output_tokens: 32768
+  retries: 1
+  retry_delay_seconds: 2
+  health_probe_timeout_seconds: 5
+providers:
+  local:
+    kind: ollama
+    enabled: false
+    api_base: http://ollama:11434
+    api_key_env: ''
+  openrouter:
+    kind: openrouter
+    enabled: true
+    api_base: https://openrouter.ai/api/v1
+    api_key_env: OPENROUTER_API_KEY
+  deepseek:
+    kind: deepseek
+    enabled: true
+    api_base: https://api.deepseek.com
+    api_key_env: DEEPSEEK_API_KEY
+  anthropic:
+    kind: anthropic
+    enabled: false
+    api_base: https://api.anthropic.com
+    api_key_env: ANTHROPIC_API_KEY
+  openai:
+    kind: openai
+    enabled: true
+    api_base: https://api.openai.com/v1
+    api_key_env: OPENAI_API_KEY
+  local_mac:
+    kind: ollama
+    enabled: false
+    api_base: http://100.64.0.20:11434
+    api_key_env: ''
+  custom:
+    kind: openai
+    enabled: false
+    api_base: http://100.64.0.20:8000/v1
+    api_key_env: CUSTOM_API_KEY
+  gemini:
+    kind: openai
+    enabled: true
+    api_base: https://generativelanguage.googleapis.com/v1beta/openai
+    api_key_env: GEMINI_PAID_API_KEY
+  gemini_free:
+    kind: openai
+    enabled: true
+    api_base: https://generativelanguage.googleapis.com/v1beta/openai
+    api_key_env: GEMINI_FREE_API_KEY
+models:
+  deepseek-pro:
+    provider: deepseek
+    model: deepseek-v4-pro
+    family: deepseek
+    data_class: external
+    input_usd_per_million: 0.95
+    output_usd_per_million: 1.9
+    context_tokens: 128000
+  deepseek-flash:
+    provider: deepseek
+    model: deepseek-flash
+    family: deepseek
+    data_class: external
+    input_usd_per_million: 0.05
+    output_usd_per_million: 1.3
+    context_tokens: 128000
+  router-deepseek-pro:
+    provider: openrouter
+    model: deepseek/deepseek-v4-pro-0813
+    family: deepseek
+    data_class: external
+    input_usd_per_million: 0.66
+    output_usd_per_million: 1.98
+    context_tokens: 1048576
+  router-qwen-max:
+    provider: openrouter
+    model: qwen/qwen3.8-max-0902
+    family: qwen
+    data_class: external
+    input_usd_per_million: 2
+    output_usd_per_million: 6
+    context_tokens: 1000000
+  router-kimi-long:
+    provider: openrouter
+    model: moonshotai/kimi-k3
+    family: moonshot
+    data_class: external
+    input_usd_per_million: 0.73
+    output_usd_per_million: 13.5
+    context_tokens: 1048576
+  router-glm-flash:
+    provider: openrouter
+    model: z-ai/glm-5.3-flash
+    family: z-ai
+    data_class: external
+    input_usd_per_million: 0.0261
+    output_usd_per_million: 0.9
+    context_tokens: 1048576
+  claude-review:
+    provider: openrouter
+    model: anthropic/claude-opus-5.5
+    family: anthropic
+    data_class: external
+    input_usd_per_million: 4
+    output_usd_per_million: 20
+    context_tokens: 200000
+  claude-sonnet:
+    provider: openrouter
+    model: anthropic/claude-sonnet-5.5
+    family: anthropic
+    data_class: external
+    input_usd_per_million: 2
+    output_usd_per_million: 10
+    context_tokens: 200000
+  openai-reasoning:
+    provider: openai
+    model: gpt-5.5
+    family: openai
+    data_class: external
+    input_usd_per_million: 5
+    output_usd_per_million: 30
+    context_tokens: 200000
+  router-code:
+    provider: openrouter
+    model: qwen/qwen3-coder-next
+    family: qwen
+    data_class: external
+    input_usd_per_million: 0.12
+    output_usd_per_million: 0.8
+    context_tokens: 262144
+  gemini-pro:
+    provider: gemini
+    model: gemini-3.1-pro-preview
+    family: google
+    data_class: external
+    input_usd_per_million: 2
+    output_usd_per_million: 12
+    context_tokens: 200000
+  free-gemini:
+    provider: gemini_free
+    model: gemini-3.5-flash
+    billing: free
+    family: google
+    data_class: external
+    input_usd_per_million: 0.01
+    output_usd_per_million: 0.01
+    context_tokens: 200000
+  free-gemini-lite:
+    provider: gemini_free
+    model: gemini-3.5-flash-lite
+    billing: free
+    family: google
+    data_class: external
+    input_usd_per_million: 0.01
+    output_usd_per_million: 0.01
+    context_tokens: 200000
+roles:
+  wasm-executor:
+    runtime: wasm
+    models: []
+    max_cost_usd: 1
+  digestor:
+    runtime: llm
+    models:
+    - claude-sonnet
+    - gemini-pro
+    - claude-review
+    - deepseek-pro
+    - router-deepseek-pro
+    - router-qwen-max
+    - router-kimi-long
+    - router-glm-flash
+    - router-code
+    - deepseek-flash
+    - free-gemini
+    - free-gemini-lite
+    max_cost_usd: 1
+  scout:
+    runtime: hermes
+    instance: researcher
+    models:
+    - deepseek-flash
+    max_cost_usd: 3
+  architect:
+    runtime: llm
+    models:
+    - claude-sonnet
+    - gemini-pro
+    - free-gemini
+    - deepseek-pro
+    - router-deepseek-pro
+    - router-qwen-max
+    - router-kimi-long
+    - router-glm-flash
+    complexity_routes:
+      high:
+      - claude-review
+      - claude-sonnet
+      - gemini-pro
+      - free-gemini
+      - deepseek-pro
+      - router-deepseek-pro
+      - router-qwen-max
+      - router-kimi-long
+      - router-glm-flash
+      extreme:
+      - claude-review
+      - openai-reasoning
+    max_cost_usd: 3
+  builder:
+    runtime: hermes
+    instance: builder
+    models:
+    - router-code
+    - router-kimi-long
+    - router-glm-flash
+    - deepseek-pro
+    - claude-sonnet
+    max_cost_usd: 5
+  verifier:
+    runtime: llm
+    models:
+    - claude-review
+    - gemini-pro
+    - free-gemini
+    - openai-reasoning
+    - router-qwen-max
+    - router-glm-flash
+    independent_from_builder: true
+    max_cost_usd: 3
+  historian:
+    runtime: llm
+    models:
+    - free-gemini
+    - deepseek-flash
+    max_cost_usd: 1
+  janitor:
+    runtime: llm
+    models:
+    - free-gemini-lite
+    - deepseek-flash
+    max_cost_usd: 2
+  warden:
+    runtime: llm
+    models:
+    - gemini-pro
+    - claude-review
+    - openai-reasoning
+    max_cost_usd: 3
+  anthill:
+    runtime: wasm
+    models: []
+    max_cost_usd: 1
+  hive:
+    runtime: llm
+    models:
+    - claude-sonnet
+    - gemini-pro
+    - deepseek-pro
+    - openai-reasoning
+    max_cost_usd: 1
+review:
+  reviewers:
+  - claude-review
+  - openai-reasoning
+  - deepseek-pro
+  - gemini-pro
+  adjudicator: openai-reasoning
+  minimum_independent_families: 3
+  minimum_accept_fraction: 0.75
+budgets:
+  daily_usd: 10
+  monthly_usd: 100
+  default_task_usd: 5
+  max_call_usd: 2
+  max_calls_per_task: 24
+  max_inflight: 16
+  accounting_timezone: UTC
+  unknown_usage: charge_reservation
+autonomy:
+  canonical_promotion: human
+  allow_task_spawn: false
+  max_generated_tasks: 4
+  max_spawn_depth: 1
+  default_data_class: external
+food:
+  enabled: false
+  auto_digest: true
+  auto_create_tasks: false
+  chat_model: qwen3:8b
+  embed_model: bge-m3
+  embedding_base_url: http://ollama:11434
+  qdrant_url: http://qdrant:6333
+maintenance:
+  backup_dir: ./backups
+  retain_backups: 7
+  require_offsite_copy: true
+tfw:
+  enabled: true
+  require_approved_plan: true
+  require_environment_evidence: false
+  task_prefix: SVE
+  default_owner: human-operator
+materials:
+  enabled: true
+  max_upload_bytes: 1073741824
+  max_unpacked_bytes: 4294967296
+  max_archive_files: 20000
+  max_pdf_pages: 20000
+  max_text_bytes: 134217728
+  parse_timeout_seconds: 1800
+wasm:
+  enabled: true
+  max_module_bytes: 2097152
+  max_memory_bytes: 67108864
+  fuel: 1000000000
+  timeout_seconds: 15
+  max_input_bytes: 1048576
+  max_output_bytes: 1048576
+  max_concurrency: 2
+sle:
+  enabled: true
+  signing_key_env: SVE_CELL_SIGNING_KEY
+  enforce_effect_boundary: true
+  max_outputs: 64
+  max_body_bytes: 16777216
+effects:
+  enabled: true
+  auto_dispatch: false
+  allow_http_loopback: false
+  max_per_candidate: 16
+  max_payload_bytes: 131072
+  connectors: {}
+digestion:
+  enabled: true
+  role: primary
+  chunks:
+    max_bytes: 4096
+    max_per_material: 65536
+  mcp:
+    host: 127.0.0.1
+    port: 8091
+    allowed_hosts:
+    - 127.0.0.1:*
+    - localhost:*
+    - food-mcp:*
+    - colony.example.ts.net:*
+    allowed_origins:
+    - http://127.0.0.1:8091
+    - http://localhost:8091
+    - http://colony.example.ts.net:8091
+    private_token_env: FOOD_MCP_PRIVATE_TOKEN
+    external_token_env: FOOD_MCP_EXTERNAL_TOKEN
+    max_request_bytes: 65536
+    max_response_bytes: 32768
+    max_inflight: 8
+    max_calls_per_trace: 128
+    max_bytes_per_trace: 524288
+  agent:
+    initial_chunks: 12
+    max_tool_calls: 6
+    max_context_bytes: 98304
+  sync:
+    interval_seconds: 300
+    max_objects: 2000
+    max_catalog_objects: 20000
+    max_total_bytes: 8589934592
+    min_free_bytes: 1073741824
+  backup:
+    directory: ./backups/food
+    interval_seconds: 21600
+    retain: 3
+    max_bytes: 85899345920
+    min_free_bytes: 10737418240
+    max_age_seconds: 28800
+  sources:
+  - id: local-inbox
+    kind: local
+    enabled: true
+    root: ./food_inbox
+    data_class: private
+    include:
+    - '**/*'
+    exclude:
+    - .env
+    - '**/.env'
+    - .git/*
+    - '**/.git/*'
+    - '**/node_modules/*'
+    - '**/__pycache__/*'
+  - id: mega-s4
+    kind: s3
+    enabled: true
+    endpoint: https://s3.eu-central-1.s4.mega.io
+    region: eu-central-1
+    bucket: ant-food
+    prefix: ''
+    access_key_env: MEGA_S4_ACCESS_KEY_ID
+    secret_key_env: MEGA_S4_SECRET_ACCESS_KEY
+    data_class: external
+    include:
+    - '**/*'
+    exclude:
+    - '**/.env'
+    - .git/*
+    - '**/.git/*'
+    - '**/__pycache__/*'
+    - '**/.DS_Store'
+    - .DS_Store
+    - '**/*.pyc'

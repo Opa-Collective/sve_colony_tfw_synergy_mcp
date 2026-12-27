@@ -1,0 +1,12 @@
+---
+- name: Verify Docker Engine is installed
+  ansible.builtin.command: docker info
+  changed_when: false
+- name: Verify Docker Compose v2 or newer
+  ansible.builtin.command: docker compose version
+  changed_when: false
+- name: Allow the colony operator to use Docker
+  ansible.builtin.user:
+    name: "{{ colony_user }}"
+    groups: docker
+    append: true

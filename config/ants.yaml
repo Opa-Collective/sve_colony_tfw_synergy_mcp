@@ -1,0 +1,69 @@
+# Ant registry: who does what, where it lives, how it gets food. Every ant follows sve_runtime/labor_rules.md.
+# Colony ants are enforced by config/colony.yaml (models + roles); this file is the human map.
+# IDE ants are driven by a human in VS Code; they read colony food through the MCP endpoint.
+food_classes:  # set per source in colony.yaml digestion.sources[].data_class
+  private:  no model may read it (no local models); humans, Wasm and MCP with FOOD_MCP_PRIVATE_TOKEN only
+  external: everything not forbidden - cloud ants (no-training settings on), IDE ants via FOOD_MCP_EXTERNAL_TOKEN
+  # ant-food (MEGA) = external; local-inbox = private lane for sensitive drops
+
+houses:
+  hermesai:    {host: HermesAI, ip: 100.64.0.10, role: primary writer, food, MCP, Paperclip, Hermes}
+  paperclipai: {host: PaperclipAI, ip: 100.64.0.11, role: read-only food replica (MCP only)}
+
+ant_classes:  # equivalence classes; a mission spawns instances SVE-<CLASS>-1..N (count: N|auto=optimal|max=max_parallel);
+  # LLM classes pick a model per instance at random from their pool (optional pool: [aliases], default = role models), seed = mission time | ant name
+  digestor:  {role: digestor, runtime: llm, capabilities: [digest, cite], optimal: 2, max_parallel: 12}
+  screener:  {role: digestor, runtime: llm, capabilities: [screen], optimal: 8, max_parallel: 32, pool: [free-gemini, free-gemini-lite, deepseek-flash, deepseek-pro, router-deepseek-pro, router-qwen-max, router-kimi-long, router-glm-flash, router-code]}  # unassigned runs stay cheap; the Father may pin paid math routes
+  scout:     {role: scout, runtime: hermes, capabilities: [research, source], optimal: 1, max_parallel: 1}  # one Hermes instance = one run
+  architect: {role: architect, runtime: llm, capabilities: [plan, decompose], optimal: 2, max_parallel: 6}
+  builder:   {role: builder, runtime: hermes, capabilities: [implement, test], optimal: 1, max_parallel: 1}  # add Hermes instances to scale
+  verifier:  {role: verifier, runtime: llm, capabilities: [verify, falsify], optimal: 2, max_parallel: 6}
+  socrates:  {role: architect, runtime: llm, capabilities: [question, synergy], optimal: 1, max_parallel: 1}  # knows the goal, asks what else is worth doing
+  historian: {role: historian, runtime: llm, capabilities: [trace, summarize], optimal: 1, max_parallel: 4}
+  janitor:   {role: janitor, runtime: llm, capabilities: [simplify, audit], optimal: 1, max_parallel: 4}
+  warden:    {role: warden, runtime: llm, capabilities: [risk, policy], optimal: 1, max_parallel: 4}
+  ant:       {role: anthill, runtime: wasm, capabilities: [compute, replay], optimal: 8, max_parallel: 256}  # SVE-ANT-n: mini-CPU in the anthill of any fleet house, no LLM
+
+colony_castes:  # role -> models in priority order (colony.yaml)
+  digestor:  {models: [claude-sonnet, gemini-pro, claude-review, deepseek-pro, router-deepseek-pro, router-qwen-max, router-kimi-long, router-glm-flash, router-code, deepseek-flash], does: cited readings of external food (several readers per piece)}
+  scout:     {runtime: hermes/researcher, models: [deepseek-flash], does: cheap search and summaries}
+  architect: {models: [claude-sonnet, gemini-pro, free-gemini, deepseek-pro, router-deepseek-pro, router-qwen-max, router-kimi-long, router-glm-flash], high: [claude-review, claude-sonnet, gemini-pro, free-gemini, deepseek-pro, router-deepseek-pro, router-qwen-max, router-kimi-long, router-glm-flash], extreme: [claude-review, openai-reasoning], does: plans and decomposition}
+  builder:   {runtime: hermes/builder, models: [router-code, router-kimi-long, router-glm-flash, deepseek-pro, claude-sonnet], does: code and article bodies}
+  verifier:  {models: [claude-review, gemini-pro, free-gemini, openai-reasoning, router-qwen-max, router-glm-flash], does: independent check of the builder}
+  historian: {models: [free-gemini, deepseek-flash], does: journal and trace summaries}
+  janitor:   {models: [free-gemini-lite, deepseek-flash], does: repo hygiene proposals}
+  warden:    {models: [gemini-pro, claude-review, openai-reasoning], does: safety and policy review}
+  reviewers: [claude-review, openai-reasoning, deepseek-pro, gemini-pro]  # subscription first; one per family
+
+colony_models:  # alias -> upstream (USD per 1M tokens in/out)
+  deepseek-pro:     {via: deepseek, model: deepseek-v4-pro, cost: [0.95, 1.9]}
+  deepseek-flash:   {via: deepseek, model: deepseek-flash, cost: [0.05, 1.3]}
+  router-deepseek-pro: {via: openrouter, model: deepseek/deepseek-v4-pro-0813, family: deepseek, cost: [0.66, 1.98]}
+  router-qwen-max:  {via: openrouter, model: qwen/qwen3.8-max-0902, family: qwen, cost: [2, 6]}
+  router-kimi-long: {via: openrouter, model: moonshotai/kimi-k3, family: moonshot, cost: [0.73, 13.5]}
+  router-glm-flash: {via: openrouter, model: z-ai/glm-5.3-flash, family: z-ai, cost: [0.0261, 0.9]}
+  claude-review:    {via: openrouter, model: anthropic/claude-opus-5.5, cost: [4, 20]}
+  claude-sonnet:    {via: openrouter, model: anthropic/claude-sonnet-5.5, cost: [2, 10]}
+  openai-reasoning: {via: openai, model: gpt-5.5, cost: [5, 30]}
+  router-code:      {via: openrouter, model: qwen/qwen3-coder-next, cost: [0.12, 0.8]}
+  gemini-pro:       {via: google (paid key, no training), model: gemini-3.1-pro-preview, cost: [2, 12]}
+
+free_ants:  # free tiers: external food only, low-stakes castes only (free Gemini: Google may use inputs to improve products)
+  free-gemini:      {via: google free key, model: gemini-3.5-flash}
+  free-gemini-lite: {via: google free key, model: gemini-3.5-flash-lite}
+
+user_ants:  # Paperclip agents on your subscriptions; created by paperclip-provision next to their API twin SVE-<role>.
+  # Used first; quota-route pauses claude/codex at 80% and hands unstarted issues to the twin. Logins: ../devops/fleet login claude|codex|copilot
+  SVE-architect-claude-user:  {adapter: claude_local}
+  SVE-verifier-claude-user:   {adapter: claude_local}
+  SVE-builder-codex-user:     {adapter: codex_local}
+  SVE-scout-copilot-user:     {adapter: opencode_local, model: github-copilot/gpt-5-mini}
+  SVE-historian-copilot-user: {adapter: opencode_local, model: github-copilot/gpt-5-mini}
+  SVE-janitor-copilot-user:   {adapter: opencode_local, model: github-copilot/gpt-5-mini}
+  SVE-warden-copilot-user:    {adapter: opencode_local, model: github-copilot/claude-opus-5.5}  # premium; extra Copilot quota
+
+ide_ants:  # human-driven; food via MCP http://colony.example.ts.net:8091/mcp, bearer FOOD_MCP_EXTERNAL_TOKEN, approved external trace_id
+  claude-code: {house: desk, best_at: [multi-file refactors, repo-wide reasoning, ops/ansible], mcp: yes}
+  codex:       {house: desk, best_at: [focused implementation, test fixing], mcp: yes}
+  copilot:     {house: desk, best_at: [inline completion, small edits], mcp: yes (agent mode)}
+  roo-code:    {house: desk, models: [deepseek, openrouter/*], best_at: [cheap long agent loops, model switching], mcp: yes}

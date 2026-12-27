@@ -1,0 +1,8 @@
+# Merge into effects.connectors, then enter token and render before plan approval.
+publication:
+  enabled: false
+  endpoint: https://example.invalid/accepted-body
+  token_env: PUBLICATION_API_TOKEN
+  idempotency_supported: false # true only after verifying the actual receiver contract
+  allow_private_data: false
+  timeout_seconds: 15

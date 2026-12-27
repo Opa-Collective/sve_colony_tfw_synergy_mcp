@@ -1,0 +1,25 @@
+{
+  "release": "1.2.0",
+  "parent_archive_sha256": "32cc55eb3cdd8807d02dfbee3c30c5712e48d1049968a7fcf144f0a00cdb9171",
+  "tfw_original_files_byte_identical": 139,
+  "sql_files_byte_identical": 4,
+  "sve_license_sha256": "7afb120cd55f734bcc89b9d7cf2cc5b94aad6fbd8ac58992c6696cc44d842178",
+  "sve_license_git_blob": "a717563ff4f3c9996a6f6de783e190a6fed6239d",
+  "rust_changes_only_first_party_version": [
+    "Cargo.toml",
+    "crates/colony-api/src/main.rs",
+    "Cargo.lock"
+  ],
+  "rust_external_dependencies_unchanged": true,
+  "actual_v11_yaml_migration": {
+    "input_unchanged": true,
+    "strict_v12_validation": true,
+    "existing_output_refused": true
+  },
+  "actual_v11_material_migration": {
+    "old_code_ingest_new_code_digest": true,
+    "envelope_unchanged": true,
+    "original_sha256": "0c672315d8eae9956f68d929804d74176952770b7df96907ca283700b5723df3",
+    "material_sha256": "74034d6aeaf39c91930fc53e2ae0e40c0aa4247647ffadf36fe219cab47ec4db"
+  }
+}

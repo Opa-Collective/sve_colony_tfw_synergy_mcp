@@ -1,0 +1,29 @@
+# Operator input template. Get actual refs with material add and sle head.
+plan:
+  owner: human-operator
+  value: Produce and inspect a bounded hybrid body from preserved sources
+  constraints: [No model call, No external actions, Preserve originals]
+  acceptance_criteria: [Expected output artifacts with matching hashes, Actual runtime evidence and separate review]
+  verification_plan: [Inspect exported shadow artifacts, Replay captured Wasm, Verify no release before acceptance]
+  stop_conditions: [Trap or deadline, Stale head, Missing or failed evidence]
+  sources: []
+packet:
+  kind: hybrid-body
+  role: wasm-executor
+  objective: Create a bounded hybrid body candidate
+  priority: 10
+  complexity: low
+  risk: low
+  max_cost_usd: 1
+  payload:
+    data_class: private
+    allow_task_spawn: false
+    food_refs: [] # material envelope hashes
+    effect_permissions: []
+    body:
+      project: research
+      expected_head: '0000000000000000000000000000000000000000000000000000000000000000'
+    execution:
+      engine: wasm
+      module_sha256: REPLACE_WITH_UPLOADED_MODULE_ORIGINAL_SHA256
+      input: {purpose: bounded local hybrid-body demonstration}

@@ -1,0 +1,20 @@
+# Usable draft; owner must inspect before approve-plan.
+plan:
+  owner: human-operator
+  value: A new worker can inspect a bounded proposal and its unresolved claims without reconstructing chat.
+  constraints: [Canonical projects read-only, No deployment or irreversible actions]
+  acceptance_criteria: [Sourced proposal with explicit assumptions and uncertainty]
+  verification_plan: [Inspect the actual candidate, Attach relevant artifact-backed checks, Separate review before human acceptance]
+  stop_conditions: [Budget exceeded, Source missing, Scope or data-class changes]
+  sources: []
+  alternatives: [Direct chat without durable continuity]
+  unknowns: [No claim of real integration readiness before live checks]
+packet:
+  kind: tfw-human-task
+  role: architect
+  objective: Propose a small end-to-end check of the SVE and TFW integration and identify what still requires real environment evidence.
+  priority: 10
+  complexity: normal
+  risk: medium
+  max_cost_usd: 1.0
+  payload: {data_class: private, allow_task_spawn: false}

@@ -1,0 +1,162 @@
+{
+  "acceptance_rationale": "Accept exactly the bounded local fixture candidate",
+  "accepted_by": "human-operator",
+  "approved_at": "2026-10-10T11:06:37.870808+00:00",
+  "approved_by": "human-operator",
+  "candidate_digest": "7b6e43d2dc7a7484bec8a0b86f5ffa6252340c497790aa5b607345965ea864a1",
+  "colony_decision": {
+    "ok": true,
+    "status": "completed",
+    "task_id": "94312564-3d32-4276-bab0-2e2f5cc373f9"
+  },
+  "created": "2026-10-10T11:06:37.867063+00:00",
+  "evidence": [
+    {
+      "actor": "human-operator",
+      "candidate_digest": "7b6e43d2dc7a7484bec8a0b86f5ffa6252340c497790aa5b607345965ea864a1",
+      "environment": "local HTTP fixture",
+      "evidence_refs": [
+        "4d073ce3c2e14c8fde9380596085a8d88f8c70d8024a1491b0f044d17a41a7c8"
+      ],
+      "expected_revision": 3,
+      "gates": {
+        "body_hybrid": true,
+        "escrow_held": true,
+        "wasm_exec": true
+      },
+      "kind": "gate",
+      "plan_digest": "ce259fb4b6b34113b5a446860480a23a7c54ced773108b6ae0c9f6c5bc852f01",
+      "rationale": "Checked bounded task behavior",
+      "time": "2026-10-10T11:06:38.510341+00:00"
+    }
+  ],
+  "executor": "integration-1-f198ebc3",
+  "id": "94312564-3d32-4276-bab0-2e2f5cc373f9",
+  "knowledge_disposition": "candidate only; explicit human consolidation required",
+  "lifecycle": "DONE",
+  "owner": "human-operator",
+  "packet": {
+    "complexity": "normal",
+    "id": "94312564-3d32-4276-bab0-2e2f5cc373f9",
+    "kind": "trace-contract",
+    "max_cost_usd": 1.0,
+    "objective": "Inspect a bounded candidate",
+    "payload": {
+      "allow_task_spawn": false,
+      "body": {
+        "expected_head": "0000000000000000000000000000000000000000000000000000000000000000",
+        "project": "demo"
+      },
+      "data_class": "private",
+      "effect_permissions": [
+        "fixture"
+      ],
+      "execution": {
+        "engine": "wasm",
+        "input": {
+          "purpose": "controlled runtime test"
+        },
+        "module_sha256": "7374c59be5f3cefcf1db17cdacaf6b26506807b2c8b4514329b399421d25bdfc"
+      },
+      "food_refs": [
+        "e174f2e34bbc2dd5e67873cc6617c7fe999bdcd4cdf8ff8c48dac0b2fff3a588"
+      ],
+      "food_snapshot": "d7585a4b6d8515f3681bc7dfbc5b71c18a206f9e3d485c691be5203f06054d5d",
+      "tfw_trace_id": "94312564-3d32-4276-bab0-2e2f5cc373f9"
+    },
+    "priority": 10,
+    "risk": "medium",
+    "role": "wasm-executor"
+  },
+  "packet_digest": "7af23b51f5f5ff09cb34861d9e5b2b8336d7efac377a36771ca7f6d6c674c60b",
+  "plan": {
+    "acceptance_criteria": [
+      "Sourced proposal with uncertainty"
+    ],
+    "alternatives": [],
+    "constraints": [
+      "Canonical repository read-only"
+    ],
+    "owner": "human-operator",
+    "sources": [],
+    "stop_conditions": [
+      "Budget or scope exceeded"
+    ],
+    "unknowns": [],
+    "value": "Another worker can verify and continue a bounded result",
+    "verification_plan": [
+      "Run relevant checks and retain their actual outputs"
+    ]
+  },
+  "plan_approved": true,
+  "plan_digest": "ce259fb4b6b34113b5a446860480a23a7c54ced773108b6ae0c9f6c5bc852f01",
+  "policy": {
+    "config_digest": "1c46164547e7be61d59818a1d54cc664c9fa4f175b509348a81f1c75c3965435",
+    "require_environment_evidence": false,
+    "required_gates": [
+      "wasm_exec",
+      "escrow_held",
+      "body_hybrid"
+    ]
+  },
+  "result": {
+    "execution": {
+      "engine": "wasm",
+      "fuel_used": 198,
+      "input_sha256": "005dfc33c0af3f054e547d579fb116ca013efce0f9b743acd51c6203eb589e7a",
+      "module_sha256": "7374c59be5f3cefcf1db17cdacaf6b26506807b2c8b4514329b399421d25bdfc",
+      "output_sha256": "61252bfb6365caf91bf94ba92e995b3ae6c60e352a1f767d3f8fcf956828bed0",
+      "policy_digest": "6467585f549eee026af137646726292bb813083d9c01ed8f7fc9faa2134a795b",
+      "runtime": "wasmtime-49.0.0"
+    },
+    "hard_gates": {},
+    "human_required": true,
+    "proposal": "Wasm produced a bounded body candidate; effects held in escrow",
+    "result_artifact_sha256": "7b6e43d2dc7a7484bec8a0b86f5ffa6252340c497790aa5b607345965ea864a1",
+    "role": "wasm-executor",
+    "runtime": "wasm",
+    "sle": {
+      "authority": "shadow-candidate",
+      "body_sha256": "942ec8333d2844db62de397ead696571403afbdd7a0b0dd60e02e01e22c72437",
+      "candidate_id": "fd028491e5986ce82f931efef07a4e0c3599775901fbe43a4f57cd101eed56a2",
+      "effect_count": 1,
+      "expected_head": "0000000000000000000000000000000000000000000000000000000000000000",
+      "project": "demo"
+    },
+    "source_refs": [
+      "e174f2e34bbc2dd5e67873cc6617c7fe999bdcd4cdf8ff8c48dac0b2fff3a588"
+    ],
+    "tfw": {
+      "plan_digest": "ce259fb4b6b34113b5a446860480a23a7c54ced773108b6ae0c9f6c5bc852f01",
+      "tfw_id": "SVE_20261010-110637_T09F0F517",
+      "trace_id": "94312564-3d32-4276-bab0-2e2f5cc373f9"
+    }
+  },
+  "reviews": [
+    {
+      "actor": "reviewer",
+      "candidate_digest": "7b6e43d2dc7a7484bec8a0b86f5ffa6252340c497790aa5b607345965ea864a1",
+      "evidence_digest": "5ed8f2594c8f28f714f30191870caaa17c94c142fe2aab3e65a9064f58080f7b",
+      "evidence_refs": [
+        "4d073ce3c2e14c8fde9380596085a8d88f8c70d8024a1491b0f044d17a41a7c8"
+      ],
+      "expected_revision": 4,
+      "rationale": "Inspected actual local Wasm run, artifact identities and held escrow",
+      "reviewer": "reviewer",
+      "time": "2026-10-10T11:06:38.515784+00:00",
+      "verdict": "approve"
+    }
+  ],
+  "revision": 6,
+  "sle_commit": {
+    "certificate_id": "0c0422af94c71dec99bf5c623e7e2c0124732a8737cba7304b94cd460bde523b",
+    "effect_count": 1,
+    "generation": 1,
+    "head": "942ec8333d2844db62de397ead696571403afbdd7a0b0dd60e02e01e22c72437",
+    "public_key": "6652b1b07a975162b45b9d604b392f90506acd67803dab190daca5c5d7fdb947"
+  },
+  "task_id": "94312564-3d32-4276-bab0-2e2f5cc373f9",
+  "tfw_id": "SVE_20261010-110637_T09F0F517",
+  "title": "Inspect a bounded candidate",
+  "updated": "2026-10-10T11:06:38.530318+00:00"
+}

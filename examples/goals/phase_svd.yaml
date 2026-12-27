@@ -1,0 +1,34 @@
+name: phase-svd-speed-without-regression
+project: phase-svd
+repo_relpath: phase-svd
+objective: Improve Phase-SVD wall time without degrading mathematical correctness or memory materially.
+complexity: extreme
+risk: high
+priority: 20
+food_queries:
+  - Phase-SVD negative results reconstruction orthogonality performance
+  - prior implementations and superseded SVD approaches
+constraints:
+  - Rust core remains canonical implementation
+  - Python/MATLAB remain wrappers
+  - no hidden benchmark-specific branch
+acceptance:
+  - reconstruction_error must_not_regress
+  - orthogonality_error must_not_regress
+  - wall_time statistically noninferior and target >= 10 percent improvement
+  - peak_rss no worse than 2 percent unless justified
+  - independent reproduction on another worker
+workflow: [scout, architect, builder, verifier, janitor, consortium]
+human_gate: before_canonical_promotion
+budget: {planning_usd: 8, total_usd: 40}
+
+owner: human-operator
+value: Reuse a verified speed improvement without losing mathematical accuracy or repeating rejected approaches.
+verification_plan:
+  - Compare reconstruction and orthogonality on fixed ordinary and adversarial input families.
+  - Measure timing and memory with repeated runs and disclose the actual hardware/software.
+  - Independently reproduce results before any canonical acceptance.
+stop_conditions:
+  - Missing real repository or benchmark inputs.
+  - Budget, data-class or scope violation.
+  - Failed invariants or insufficient evidence.

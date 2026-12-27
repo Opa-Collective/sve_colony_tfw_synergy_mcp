@@ -1,0 +1,20 @@
+kind: candidate_review
+role: consortium
+objective: >
+  Review candidate phase-svd:v0.4 against baseline v0.3. Explain disagreements and
+  recommend accept/quarantine/reject without overriding executable hard gates.
+sources: [candidate:phase-svd:v0.4, baseline:phase-svd:v0.3, evidence:run-001]
+allowed_tools: [llm_gateway, read_evidence]
+forbidden_tools: [modify_candidate, deploy, promote]
+complexity: high
+risk: high
+acceptance:
+  - at least 3 independent base-model families
+  - anonymized adjudication
+  - human decision packet produced
+payload:
+  hard_gates:
+    status: pass
+    refs: [stat-gate:run-001, unit-tests:run-001, invariants:run-001]
+  candidate_summary: "Replace with candidate diff/artifact refs"
+max_cost_usd: 25.0

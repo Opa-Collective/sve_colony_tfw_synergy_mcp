@@ -1,0 +1,20 @@
+[
+  {
+    "actor": "human-operator",
+    "candidate_digest": "0eaf8045423f59e71e76bb4035c1e56cc614630214ade013fdc61aa70098f473",
+    "environment": "local HTTP fixture",
+    "evidence_refs": [
+      "4d073ce3c2e14c8fde9380596085a8d88f8c70d8024a1491b0f044d17a41a7c8"
+    ],
+    "expected_revision": 3,
+    "gates": {
+      "body_hybrid": true,
+      "escrow_held": true,
+      "wasm_exec": true
+    },
+    "kind": "gate",
+    "plan_digest": "95055e1539b34e2d530248f912465019619151d4083ccfa6a208b51d9c80fa19",
+    "rationale": "Checked bounded task behavior",
+    "time": "2026-10-04T13:01:49.533683+00:00"
+  }
+]

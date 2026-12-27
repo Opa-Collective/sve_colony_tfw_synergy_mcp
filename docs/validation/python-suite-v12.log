@@ -1,0 +1,168 @@
+test_hermes_food_gateway_preserves_native_tools_and_budget_across_turns (test_food.AgentTests.test_hermes_food_gateway_preserves_native_tools_and_budget_across_turns) ... ok
+test_hermes_mixed_or_exhausted_food_calls_fail_closed (test_food.AgentTests.test_hermes_mixed_or_exhausted_food_calls_fail_closed) ... ok
+test_model_cannot_change_grants_or_choose_arbitrary_tool (test_food.AgentTests.test_model_cannot_change_grants_or_choose_arbitrary_tool) ... ok
+test_model_requests_bites_and_read_receipts_bind_to_snapshot (test_food.AgentTests.test_model_requests_bites_and_read_receipts_bind_to_snapshot) ... ok
+test_budget_failure_never_publishes_partial_backup (test_food.BackupTests.test_budget_failure_never_publishes_partial_backup) ... ok
+test_corruption_symlinks_extra_files_and_overwrite_are_rejected (test_food.BackupTests.test_corruption_symlinks_extra_files_and_overwrite_are_rejected) ... ok
+test_snapshot_restore_real_readonly_mcp_and_secret_exclusion (test_food.BackupTests.test_snapshot_restore_real_readonly_mcp_and_secret_exclusion) ... ok
+test_stale_replica_fails_closed_and_retention_preserves_latest (test_food.BackupTests.test_stale_replica_fails_closed_and_retention_preserves_latest) ... ok
+test_complete_presets_and_replica_writer_rejection (test_food.ConfigTests.test_complete_presets_and_replica_writer_rejection) ... ok
+test_nonroot_container_users_and_private_mounts_follow_operator (test_food.ConfigTests.test_nonroot_container_users_and_private_mounts_follow_operator) ... ok
+test_replica_doctor_probes_only_food_without_primary_keys (test_food.ConfigTests.test_replica_doctor_probes_only_food_without_primary_keys) ... ok
+test_replica_init_does_not_generate_or_copy_primary_credentials (test_food.ConfigTests.test_replica_init_does_not_generate_or_copy_primary_credentials) ... ok
+test_chunk_limit_is_explicit_and_no_semantics_invented_for_binary (test_food.DigestionTests.test_chunk_limit_is_explicit_and_no_semantics_invented_for_binary) ... ok
+test_cold_primary_mcp_needs_no_sqlite_sidecar_writes (test_food.DigestionTests.test_cold_primary_mcp_needs_no_sqlite_sidecar_writes) ... ok
+test_legacy_v11_material_can_be_redigested_without_replacing_original (test_food.DigestionTests.test_legacy_v11_material_can_be_redigested_without_replacing_original) ... ok
+test_originals_unicode_bites_and_sqlite_history_are_immutable (test_food.DigestionTests.test_originals_unicode_bites_and_sqlite_history_are_immutable) ... ok
+test_pdf_page_and_zip_member_locators (test_food.DigestionTests.test_pdf_page_and_zip_member_locators) ... ok
+test_plan_freezes_exact_versions_and_rejects_wrong_snapshot (test_food.DigestionTests.test_plan_freezes_exact_versions_and_rejects_wrong_snapshot) ... ok
+test_search_never_crosses_snapshot_or_privacy_and_escapes_fts (test_food.DigestionTests.test_search_never_crosses_snapshot_or_privacy_and_escapes_fts) ... ok
+test_tampered_food_metadata_and_cas_are_detected (test_food.DigestionTests.test_tampered_food_metadata_and_cas_are_detected) ... ok
+test_deployment_food_probe_uses_real_mcp_and_human_original (test_food.MCPTests.test_deployment_food_probe_uses_real_mcp_and_human_original) ... StreamableHTTP session manager started
+HTTP Request: GET http://127.0.0.1:46307/healthz "HTTP/1.1 200 OK"
+HTTP Request: POST http://127.0.0.1:46307/mcp "HTTP/1.1 200 OK"
+HTTP Request: POST http://127.0.0.1:46307/mcp "HTTP/1.1 200 OK"
+HTTP Request: POST http://127.0.0.1:46307/mcp "HTTP/1.1 200 OK"
+HTTP Request: POST http://127.0.0.1:46307/mcp "HTTP/1.1 200 OK"
+HTTP Request: GET http://127.0.0.1:46307/human/trace/3aa8dcd6-841d-4303-ac76-c4acd11b057e/original/805fdfc49ead584483ade73e05232c0bc64e2b00110b0b457ddd6f5dd5f535b0 "HTTP/1.1 200 OK"
+StreamableHTTP session manager shutting down
+ok
+test_draft_unknown_and_exhausted_trace_denied_quota_survives_restart (test_food.MCPTests.test_draft_unknown_and_exhausted_trace_denied_quota_survives_restart) ... StreamableHTTP session manager started
+StreamableHTTP session manager shutting down
+ok
+test_http_auth_origin_size_and_human_original_bytes (test_food.MCPTests.test_http_auth_origin_size_and_human_original_bytes) ... StreamableHTTP session manager started
+HTTP Request: POST http://127.0.0.1:48297/mcp "HTTP/1.1 401 Unauthorized"
+HTTP Request: POST http://127.0.0.1:48297/mcp "HTTP/1.1 403 Forbidden"
+HTTP Request: POST http://127.0.0.1:48297/mcp "HTTP/1.1 413 Request Entity Too Large"
+HTTP Request: GET http://127.0.0.1:48297/human/trace/66fb0c1f-7f86-4e88-bcf5-8a7b16d91465/original/685a414df85412a739ac2aad7a45b375ee33481063dc14dba421b99908fbc4e8 "HTTP/1.1 403 Forbidden"
+HTTP Request: GET http://127.0.0.1:48297/human/trace/66fb0c1f-7f86-4e88-bcf5-8a7b16d91465/original/685a414df85412a739ac2aad7a45b375ee33481063dc14dba421b99908fbc4e8 "HTTP/1.1 200 OK"
+StreamableHTTP session manager shutting down
+ok
+test_human_can_inspect_draft_original_before_agent_authority (test_food.MCPTests.test_human_can_inspect_draft_original_before_agent_authority) ... StreamableHTTP session manager started
+HTTP Request: GET http://127.0.0.1:38833/human/trace/344816ce-2071-43db-8a93-0178b4cb2ec0/catalog "HTTP/1.1 200 OK"
+HTTP Request: GET http://127.0.0.1:38833/human/trace/344816ce-2071-43db-8a93-0178b4cb2ec0/original/beca6587d4273fcb3723e8d170c2e2d78e329b8b34dcc822b7f12d2b521ff019 "HTTP/1.1 200 OK"
+StreamableHTTP session manager shutting down
+ok
+test_real_http_mcp_handshake_tools_resources_and_privacy (test_food.MCPTests.test_real_http_mcp_handshake_tools_resources_and_privacy) ... StreamableHTTP session manager started
+HTTP Request: POST http://127.0.0.1:59267/mcp "HTTP/1.1 200 OK"
+HTTP Request: POST http://127.0.0.1:59267/mcp "HTTP/1.1 200 OK"
+HTTP Request: POST http://127.0.0.1:59267/mcp "HTTP/1.1 200 OK"
+HTTP Request: POST http://127.0.0.1:59267/mcp "HTTP/1.1 200 OK"
+HTTP Request: POST http://127.0.0.1:59267/mcp "HTTP/1.1 200 OK"
+HTTP Request: POST http://127.0.0.1:59267/mcp "HTTP/1.1 200 OK"
+Tool 'food_catalog' failed: 'Error executing tool food_catalog: Private trace cannot be read by an external food client'
+HTTP Request: POST http://127.0.0.1:59267/mcp "HTTP/1.1 200 OK"
+StreamableHTTP session manager shutting down
+ok
+test_real_stdio_subprocess_initializes_and_reads_only_frozen_food (test_food.MCPTests.test_real_stdio_subprocess_initializes_and_reads_only_frozen_food) ... ok
+test_concurrent_refresh_is_denied_before_ssh (test_food.ReplicaPullTests.test_concurrent_refresh_is_denied_before_ssh) ... ok
+test_failed_boot_restores_previous_verified_replica (test_food.ReplicaPullTests.test_failed_boot_restores_previous_verified_replica) ... ok
+test_failed_swap_restarts_the_previous_replica (test_food.ReplicaPullTests.test_failed_swap_restarts_the_previous_replica) ... ok
+test_replica_pull_refuses_primary_before_remote_actions (test_food.ReplicaPullTests.test_replica_pull_refuses_primary_before_remote_actions) ... ok
+test_verified_pull_switches_replica_and_uses_pinned_ssh (test_food.ReplicaPullTests.test_verified_pull_switches_replica_and_uses_pinned_ssh) ... ok
+test_another_sync_process_is_refused_without_partial_work (test_food.SourceTests.test_another_sync_process_is_refused_without_partial_work) ... ok
+test_incomplete_or_over_budget_sync_preserves_previous_heads (test_food.SourceTests.test_incomplete_or_over_budget_sync_preserves_previous_heads) ... ok
+test_incremental_versions_deletions_and_failure_never_erase_evidence (test_food.SourceTests.test_incremental_versions_deletions_and_failure_never_erase_evidence) ... ok
+test_invalid_package_is_quarantined_with_original_instead_of_dropped (test_food.SourceTests.test_invalid_package_is_quarantined_with_original_instead_of_dropped) ... ok
+test_large_sources_resume_in_bounded_batches_and_do_not_tombstone_early (test_food.SourceTests.test_large_sources_resume_in_bounded_batches_and_do_not_tombstone_early) ... ok
+test_nonportable_source_name_preserves_key_original_and_safe_download (test_food.SourceTests.test_nonportable_source_name_preserves_key_original_and_safe_download) ... ok
+test_real_s3_sdk_pagination_ifmatch_streaming_and_sha256 (test_food.SourceTests.test_real_s3_sdk_pagination_ifmatch_streaming_and_sha256) ... ok
+test_s3_bad_prefix_pagination_and_oversized_object_are_rejected (test_food.SourceTests.test_s3_bad_prefix_pagination_and_oversized_object_are_rejected) ... ok
+test_sources_receive_turns_even_with_one_object_budget (test_food.SourceTests.test_sources_receive_turns_even_with_one_object_budget) ... ok
+test_symlinks_fifos_and_private_dotenv_are_not_ingested (test_food.SourceTests.test_symlinks_fifos_and_private_dotenv_are_not_ingested) ... ok
+test_incomplete_checksum_manifest_is_refused_before_database_access (test_runtime.BackupTests.test_incomplete_checksum_manifest_is_refused_before_database_access) ... ok
+test_default_is_valid_and_private (test_runtime.ConfigTests.test_default_is_valid_and_private) ... ok
+test_dotenv_does_not_execute_shell (test_runtime.ConfigTests.test_dotenv_does_not_execute_shell) ... ok
+test_duplicate_yaml_key (test_runtime.ConfigTests.test_duplicate_yaml_key) ... ok
+test_explicit_external_route (test_runtime.ConfigTests.test_explicit_external_route) ... ok
+test_invalid_costs_public_bind_and_schema (test_runtime.ConfigTests.test_invalid_costs_public_bind_and_schema) ... ok
+test_no_private_fallback_to_cloud (test_runtime.ConfigTests.test_no_private_fallback_to_cloud) ... ok
+test_private_vpn_and_invalid_operational_types (test_runtime.ConfigTests.test_private_vpn_and_invalid_operational_types) ... ok
+test_reseller_family_does_not_make_independence (test_runtime.ConfigTests.test_reseller_family_does_not_make_independence) ... ok
+test_verifier_missing_builder_family_fails (test_runtime.ConfigTests.test_verifier_missing_builder_family_fails) ... ok
+test_checkout_conflict_does_not_execute (test_runtime.IntegrationTests.test_checkout_conflict_does_not_execute) ... ok
+test_gateway_context_and_token_limits (test_runtime.IntegrationTests.test_gateway_context_and_token_limits) ... ok
+test_gateway_private_data_and_auth (test_runtime.IntegrationTests.test_gateway_private_data_and_auth) ... ok
+test_hermes_without_active_task_denied (test_runtime.IntegrationTests.test_hermes_without_active_task_denied) ... ok
+test_http_auth_and_buffered_sse (test_runtime.IntegrationTests.test_http_auth_and_buffered_sse) ... ok
+test_interrupted_hermes_not_replayed (test_runtime.IntegrationTests.test_interrupted_hermes_not_replayed) ... ok
+test_local_only_panel_does_not_claim_quorum (test_runtime.IntegrationTests.test_local_only_panel_does_not_claim_quorum) ... ok
+test_malformed_upstream_usage_keeps_charge_and_releases_inflight (test_runtime.IntegrationTests.test_malformed_upstream_usage_keeps_charge_and_releases_inflight) ... ok
+test_only_rate_limit_is_retried (test_runtime.IntegrationTests.test_only_rate_limit_is_retried) ... ok
+test_paperclip_to_colony_to_model_and_back (test_runtime.IntegrationTests.test_paperclip_to_colony_to_model_and_back) ... ok
+test_provision_is_repeatable_without_duplicate_agents_or_keys (test_runtime.IntegrationTests.test_provision_is_repeatable_without_duplicate_agents_or_keys) ... ok
+test_scoped_hermes_inference_and_task_accounting (test_runtime.IntegrationTests.test_scoped_hermes_inference_and_task_accounting) ... ok
+test_unknown_agent_and_role_rejected (test_runtime.IntegrationTests.test_unknown_agent_and_role_rejected) ... ok
+test_atomic_parallel_reservations (test_runtime.LedgerTests.test_atomic_parallel_reservations) ... ok
+test_budget_survives_new_process_object (test_runtime.LedgerTests.test_budget_survives_new_process_object) ... ok
+test_double_settlement_rejected (test_runtime.LedgerTests.test_double_settlement_rejected) ... ok
+test_heartbeat_idempotency_and_restart (test_runtime.LedgerTests.test_heartbeat_idempotency_and_restart) ... ok
+test_rejected_request_releases_money (test_runtime.LedgerTests.test_rejected_request_releases_money) ... ok
+test_scope_cannot_overlap_jobs (test_runtime.LedgerTests.test_scope_cannot_overlap_jobs) ... ok
+test_task_budget (test_runtime.LedgerTests.test_task_budget) ... ok
+test_unknown_usage_charged_on_restart (test_runtime.LedgerTests.test_unknown_usage_charged_on_restart) ... ok
+test_secret_scope_compose_and_repeatable_init (test_runtime.RenderTests.test_secret_scope_compose_and_repeatable_init) ... ok
+test_archive_bomb_pdf_and_upload_limits (test_sle.MaterialTests.test_archive_bomb_pdf_and_upload_limits) ... ok
+test_dialogue_original_is_preserved_and_has_no_instruction_authority (test_sle.MaterialTests.test_dialogue_original_is_preserved_and_has_no_instruction_authority) ... ok
+test_forged_envelope_checksum_and_output_path_collisions (test_sle.MaterialTests.test_forged_envelope_checksum_and_output_path_collisions) ... ok
+test_pdf_parser_runs_and_retains_original_and_ocr_limit (test_sle.MaterialTests.test_pdf_parser_runs_and_retains_original_and_ocr_limit) ... ok
+test_software_and_hybrid_retain_members_and_strict_privacy (test_sle.MaterialTests.test_software_and_hybrid_retain_members_and_strict_privacy) ... ok
+test_traversal_and_symlink_archives_are_rejected_without_extraction (test_sle.MaterialTests.test_traversal_and_symlink_archives_are_rejected_without_extraction) ... ok
+test_ambiguous_effect_no_automatic_replay_and_idempotent_retry (test_sle.PipelineTests.test_ambiguous_effect_no_automatic_replay_and_idempotent_retry) ... ok
+test_authenticated_http_materials_and_body_export (test_sle.PipelineTests.test_authenticated_http_materials_and_body_export) ... ok
+test_candidate_can_be_inspected_without_promotion_or_dispatch (test_sle.PipelineTests.test_candidate_can_be_inspected_without_promotion_or_dispatch) ... ok
+test_concurrent_dispatch_has_one_claim (test_sle.PipelineTests.test_concurrent_dispatch_has_one_claim) ... ok
+test_configured_connector_cannot_be_added_without_frozen_plan_grant (test_sle.PipelineTests.test_configured_connector_cannot_be_added_without_frozen_plan_grant) ... ok
+test_corrupt_artifact_and_live_pointer_are_detected (test_sle.PipelineTests.test_corrupt_artifact_and_live_pointer_are_detected) ... ok
+test_effect_cancel_releases_no_http_action (test_sle.PipelineTests.test_effect_cancel_releases_no_http_action) ... ok
+test_export_carries_independent_replay_capsule_and_signed_certificate (test_sle.PipelineTests.test_export_carries_independent_replay_capsule_and_signed_certificate) ... ok
+test_full_hybrid_food_wasm_signed_promotion_and_effect_pipeline (test_sle.PipelineTests.test_full_hybrid_food_wasm_signed_promotion_and_effect_pipeline) ... ok
+test_interrupted_claim_is_held_and_never_resent_at_restart (test_sle.PipelineTests.test_interrupted_claim_is_held_and_never_resent_at_restart) ... ok
+test_no_effect_release_when_postgres_ack_precedes_local_failure_then_reconcile (test_sle.PipelineTests.test_no_effect_release_when_postgres_ack_precedes_local_failure_then_reconcile) ... {"event": "http_failure", "error_type": "RuntimeError"}
+ok
+test_no_idempotency_contract_no_retry (test_sle.PipelineTests.test_no_idempotency_contract_no_retry) ... ok
+test_noop_body_content_still_advances_unique_head (test_sle.PipelineTests.test_noop_body_content_still_advances_unique_head) ... ok
+test_pending_previous_effect_blocks_new_project_commit (test_sle.PipelineTests.test_pending_previous_effect_blocks_new_project_commit) ... ok
+test_signed_manifest_immutability_and_pinned_key (test_sle.PipelineTests.test_signed_manifest_immutability_and_pinned_key) ... ok
+test_stale_shadow_cannot_promote_or_resolve_remote_task (test_sle.PipelineTests.test_stale_shadow_cannot_promote_or_resolve_remote_task) ... ok
+test_tampered_effect_snapshot_and_corrupt_body_block_authority (test_sle.PipelineTests.test_tampered_effect_snapshot_and_corrupt_body_block_authority) ... ok
+test_abi_bad_pointer_and_duplicate_json_are_denied (test_sle.WasmTests.test_abi_bad_pointer_and_duplicate_json_are_denied) ... ok
+test_host_environment_not_forwarded (test_sle.WasmTests.test_host_environment_not_forwarded) ... ok
+test_infinite_loop_exhausts_fuel (test_sle.WasmTests.test_infinite_loop_exhausts_fuel) ... ok
+test_oversized_memory_is_denied (test_sle.WasmTests.test_oversized_memory_is_denied) ... ok
+test_parent_wall_deadline_is_enforced (test_sle.WasmTests.test_parent_wall_deadline_is_enforced) ... ok
+test_real_wasm_computes_input_length_and_returns_hybrid_body (test_sle.WasmTests.test_real_wasm_computes_input_length_and_returns_hybrid_body) ... ok
+test_truncated_http_response_is_an_ambiguous_transport_error (test_sle.WasmTests.test_truncated_http_response_is_an_ambiguous_transport_error) ... ok
+test_wasi_network_and_other_imports_are_denied (test_sle.WasmTests.test_wasi_network_and_other_imports_are_denied) ... ok
+test_draft_blocks_model_and_requires_owner_approval (test_trace.PaperclipTraceTests.test_draft_blocks_model_and_requires_owner_approval) ... ok
+test_acceptance_without_review_never_reaches_colony_decision (test_trace.RuntimeTests.test_acceptance_without_review_never_reaches_colony_decision) ... ok
+test_cli_refuses_to_guess_what_old_evidence_applies_to (test_trace.RuntimeTests.test_cli_refuses_to_guess_what_old_evidence_applies_to) ... ok
+test_complete_http_lifecycle_and_portable_export (test_trace.RuntimeTests.test_complete_http_lifecycle_and_portable_export) ... ok
+test_draft_creation_neither_submits_nor_calls_a_model (test_trace.RuntimeTests.test_draft_creation_neither_submits_nor_calls_a_model) ... ok
+test_quarantine_records_both_layers_and_blocks_acceptance (test_trace.RuntimeTests.test_quarantine_records_both_layers_and_blocks_acceptance) ... ok
+test_reconcile_result_after_interrupted_local_record (test_trace.RuntimeTests.test_reconcile_result_after_interrupted_local_record) ... ok
+test_reject_pending_task_cancels_before_execution (test_trace.RuntimeTests.test_reject_pending_task_cancels_before_execution) ... ok
+test_scope_tampering_before_model_has_zero_model_calls (test_trace.RuntimeTests.test_scope_tampering_before_model_has_zero_model_calls) ... ok
+test_unknown_or_corrupted_artifact_is_refused (test_trace.RuntimeTests.test_unknown_or_corrupted_artifact_is_refused) ... ok
+test_worker_and_paperclip_keys_cannot_approve (test_trace.RuntimeTests.test_worker_and_paperclip_keys_cannot_approve) ... ok
+test_config_or_policy_drift_cannot_lower_approved_guards (test_trace.StoreTests.test_config_or_policy_drift_cannot_lower_approved_guards) ... ok
+test_default_requires_a_human_approved_trace (test_trace.StoreTests.test_default_requires_a_human_approved_trace) ... ok
+test_export_contains_goal_frozen_plan_result_and_hash_chain (test_trace.StoreTests.test_export_contains_goal_frozen_plan_result_and_hash_chain) ... ok
+test_failed_gate_and_negative_review_block_acceptance (test_trace.StoreTests.test_failed_gate_and_negative_review_block_acceptance) ... ok
+test_fresh_evidence_invalidates_earlier_review (test_trace.StoreTests.test_fresh_evidence_invalidates_earlier_review) ... ok
+test_invalid_or_unstored_packet_fields_refused (test_trace.StoreTests.test_invalid_or_unstored_packet_fields_refused) ... ok
+test_missing_gates_block_acceptance (test_trace.StoreTests.test_missing_gates_block_acceptance) ... ok
+test_parallel_start_has_one_winner (test_trace.StoreTests.test_parallel_start_has_one_winner) ... ok
+test_plan_and_journal_are_append_only (test_trace.StoreTests.test_plan_and_journal_are_append_only) ... ok
+test_real_environment_requirement_is_distinct_from_gate (test_trace.StoreTests.test_real_environment_requirement_is_distinct_from_gate) ... ok
+test_rejected_trace_retains_its_plan (test_trace.StoreTests.test_rejected_trace_retains_its_plan) ... ok
+test_restart_preserves_state_and_disallows_replay (test_trace.StoreTests.test_restart_preserves_state_and_disallows_replay) ... ok
+test_scope_drift_prevents_execution (test_trace.StoreTests.test_scope_drift_prevents_execution) ... ok
+test_tampered_snapshot_cannot_export (test_trace.StoreTests.test_tampered_snapshot_cannot_export) ... ok
+test_wrong_candidate_evidence_and_self_review_refused (test_trace.StoreTests.test_wrong_candidate_evidence_and_self_review_refused) ... ok
+test_wrong_owner_and_stale_revision_refused (test_trace.StoreTests.test_wrong_owner_and_stale_revision_refused) ... ok
+
+----------------------------------------------------------------------
+Ran 131 tests in 42.871s
+
+OK

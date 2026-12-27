@@ -1,0 +1,17 @@
+diff --git a/packages/adapters/claude-local/src/server/quota.ts b/packages/adapters/claude-local/src/server/quota.ts
+index 8ff22ca..9137e35 100644
+--- a/packages/adapters/claude-local/src/server/quota.ts
++++ b/packages/adapters/claude-local/src/server/quota.ts
+@@ -491,10 +491,10 @@ function quoteForShell(value: string): string {
+ 
+ function buildClaudeCliShellProbeCommand(): string {
+   const feed = "(sleep 2; printf '/usage\\r'; sleep 6; printf '\\033'; sleep 1; printf '\\003')";
+-  const claudeCommand = "claude --tools \"\"";
+   if (process.platform === "darwin") {
+-    return `${feed} | script -q /dev/null ${claudeCommand}`;
++    return `${feed} | script -q /dev/null claude --tools \"\"`;
+   }
++  const claudeCommand = "timeout --signal=TERM --kill-after=1s 10s claude --tools \"\"";
+   return `${feed} | script -q -e -f -c ${quoteForShell(claudeCommand)} /dev/null`;
+ }
+ 

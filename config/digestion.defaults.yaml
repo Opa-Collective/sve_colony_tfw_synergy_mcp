@@ -1,0 +1,57 @@
+# Insert this complete section into a v1.1 config when migrating to v1.2.
+# No remote storage is contacted until explicitly enabled and credentials supplied.
+digestion:
+  enabled: true
+  role: primary
+  chunks:
+    max_bytes: 4096
+    max_per_material: 512
+  mcp:
+    host: 127.0.0.1
+    port: 8091
+    allowed_hosts: ["127.0.0.1:*", "localhost:*", "food-mcp:*"]
+    allowed_origins: ["http://127.0.0.1:8091", "http://localhost:8091"]
+    private_token_env: FOOD_MCP_PRIVATE_TOKEN
+    external_token_env: FOOD_MCP_EXTERNAL_TOKEN
+    max_request_bytes: 65536
+    max_response_bytes: 32768
+    max_inflight: 8
+    max_calls_per_trace: 128
+    max_bytes_per_trace: 524288
+  agent:
+    initial_chunks: 2
+    max_tool_calls: 6
+    max_context_bytes: 49152
+  sync:
+    interval_seconds: 300
+    max_objects: 1000
+    max_catalog_objects: 10000
+    max_total_bytes: 67108864
+    min_free_bytes: 1073741824
+  backup:
+    directory: ./backups/food
+    interval_seconds: 21600
+    retain: 3
+    max_bytes: 85899345920  # 80 GiB per independent snapshot; tune to actual free disk
+    min_free_bytes: 10737418240
+    max_age_seconds: 28800
+  sources:
+    - id: local-inbox
+      kind: local
+      enabled: true
+      root: ./food_inbox
+      data_class: private
+      include: ["**/*"]
+      exclude: [".env", "**/.env", ".git/*", "**/.git/*", "**/node_modules/*", "**/__pycache__/*"]
+    - id: mega-s4
+      kind: s3
+      enabled: false
+      endpoint: ""  # Copy the HTTPS endpoint from the MEGA S4 console.
+      region: ""    # Signing region as configured in your S4 account/client.
+      bucket: ant-food
+      prefix: food/
+      access_key_env: MEGA_S4_ACCESS_KEY_ID
+      secret_key_env: MEGA_S4_SECRET_ACCESS_KEY
+      data_class: private
+      include: ["**/*"]
+      exclude: ["**/.env", "**/.git/*"]

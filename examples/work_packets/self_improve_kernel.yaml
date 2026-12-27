@@ -1,0 +1,17 @@
+kind: architecture_review
+role: verifier
+objective: >
+  Review the Colony Seed trusted core and propose ONE change that reduces trusted code or increases reproducibility.
+  Do not modify or promote kernel code. Return a candidate branch proposal and falsifier.
+sources: [tag:kernel]
+allowed_tools: [read_repo, static_analysis]
+forbidden_tools: [deploy, mutate_canonical, production_secrets]
+complexity: high
+risk: critical
+acceptance:
+  - explicit_falsifier
+  - security_boundary_review
+  - human_certificate_required
+payload:
+  self_modification: true
+max_cost_usd: 10.0

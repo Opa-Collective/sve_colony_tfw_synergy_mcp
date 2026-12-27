@@ -1,0 +1,561 @@
+name: sve-tfw-hermes-primary
+services:
+  postgres:
+    image: postgres:17-bookworm
+    profiles:
+    - core
+    environment:
+      POSTGRES_USER: colony
+      POSTGRES_DB: colony
+    volumes:
+    - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test:
+      - CMD-SHELL
+      - pg_isready -U colony -d colony
+      interval: 5s
+      timeout: 3s
+      retries: 20
+    ports:
+    - 127.0.0.1:5432:5432
+    restart: unless-stopped
+    env_file:
+    - path: runtime/postgres.env
+      format: raw
+    logging:
+      driver: json-file
+      options:
+        max-size: 10m
+        max-file: '3'
+  colony-api:
+    build: .
+    profiles:
+    - core
+    environment:
+      COLONY_BIND: 0.0.0.0:8080
+      COLONY_ARTIFACT_ROOT: /var/lib/colony/artifacts
+      COLONY_UI_ROOT: /opt/colony/ui
+      RUST_LOG: colony_api=info
+    volumes:
+    - artifacts:/var/lib/colony/artifacts
+    ports:
+    - 127.0.0.1:8080:8080
+    depends_on:
+      postgres:
+        condition: service_healthy
+    restart: unless-stopped
+    env_file:
+    - path: runtime/api.env
+      format: raw
+    healthcheck:
+      test:
+      - CMD
+      - curl
+      - --fail
+      - http://127.0.0.1:8080/healthz
+      interval: 10s
+      timeout: 5s
+      retries: 12
+    logging:
+      driver: json-file
+      options:
+        max-size: 10m
+        max-file: '3'
+  colony-worker:
+    build: .
+    profiles:
+    - worker
+    command:
+    - colony-worker
+    environment:
+      COLONY_WORKER_ID: legacy-worker
+      COLONY_WORKER_ROLES: digestor,scout,architect,builder,verifier,historian,janitor,warden,consortium,wasm-executor
+      RUST_LOG: colony_worker=info
+    restart: unless-stopped
+    env_file:
+    - path: runtime/client.env
+      format: raw
+    logging:
+      driver: json-file
+      options:
+        max-size: 10m
+        max-file: '3'
+  llm-agent:
+    build:
+      context: .
+      dockerfile: Dockerfile.agent
+    profiles:
+    - agent
+    environment:
+      COLONY_WORKER_ID: legacy-llm
+      COLONY_AGENT_ROLES: digestor,scout,architect,builder,verifier,historian,janitor,warden,wasm-executor
+      COLONY_MODELS_CONFIG: /app/config/models.yaml
+    volumes:
+    - ./config/models.yaml:/app/config/models.yaml:ro
+    restart: unless-stopped
+    env_file:
+    - path: runtime/client.env
+      format: raw
+    logging:
+      driver: json-file
+      options:
+        max-size: 10m
+        max-file: '3'
+  consortium-worker:
+    build:
+      context: .
+      dockerfile: Dockerfile.agent
+    profiles:
+    - consortium
+    command:
+    - python3
+    - /app/consortium_worker.py
+    - --config
+    - /app/config/consortium.yaml
+    environment:
+      COLONY_WORKER_ID: ${COLONY_CONSORTIUM_WORKER_ID:-consortium-worker-1}
+    volumes:
+    - ./config/consortium.yaml:/app/config/consortium.yaml:ro
+    restart: unless-stopped
+    env_file:
+    - path: runtime/client.env
+      format: raw
+    logging:
+      driver: json-file
+      options:
+        max-size: 10m
+        max-file: '3'
+  litellm:
+    image: ghcr.io/berriai/litellm:main-v1.81.3-stable
+    profiles:
+    - llm
+    command:
+    - --config
+    - /app/config.yaml
+    - --port
+    - '4000'
+    env_file:
+    - path: runtime/providers.env
+      format: raw
+    volumes:
+    - ./runtime/litellm.yaml:/app/config.yaml:ro
+    restart: unless-stopped
+    environment:
+      SVE_CONFIG_SHA256: 75079cfafb54871ad10ba22e7b9055b4568ef4cfd5b0ddf407461070dfaf6132
+    healthcheck:
+      test:
+      - CMD
+      - python3
+      - -c
+      - import urllib.request; urllib.request.urlopen('http://127.0.0.1:4000/health/liveliness',
+        timeout=3)
+      interval: 10s
+      timeout: 5s
+      retries: 24
+      start_period: 30s
+    logging:
+      driver: json-file
+      options:
+        max-size: 10m
+        max-file: '3'
+  qdrant:
+    image: qdrant/qdrant:v1.16.0
+    profiles:
+    - knowledge
+    volumes:
+    - qdrantdata:/qdrant/storage
+    ports:
+    - 127.0.0.1:6333:6333
+    restart: unless-stopped
+    logging:
+      driver: json-file
+      options:
+        max-size: 10m
+        max-file: '3'
+  ollama:
+    image: ollama/ollama:0.13.5
+    profiles:
+    - local-llm
+    environment:
+      OLLAMA_HOST: 0.0.0.0:11434
+      OLLAMA_KEEP_ALIVE: ${OLLAMA_KEEP_ALIVE:-30m}
+    volumes:
+    - ollamadata:/root/.ollama
+    ports:
+    - 127.0.0.1:11434:11434
+    restart: unless-stopped
+    cpus: 2
+    logging:
+      driver: json-file
+      options:
+        max-size: 10m
+        max-file: '3'
+  food-intelligence:
+    build:
+      context: .
+      dockerfile: Dockerfile.intelligence
+    profiles:
+    - intelligence
+    command:
+    - python3
+    - /app/tools/food_intelligence.py
+    - daemon
+    - --config
+    - /app/config/food_pipeline.yaml
+    environment:
+      COLONY_API_URL: http://colony-api:8080
+      QDRANT_URL: http://qdrant:6333
+      OLLAMA_URL: http://ollama:11434
+      FOOD_AUTO_DIGEST: '1'
+      FOOD_AUTO_CREATE_TASKS: '0'
+    volumes:
+    - artifacts:/var/lib/colony/artifacts
+    - ./config/food_pipeline.yaml:/app/config/food_pipeline.yaml:ro
+    restart: unless-stopped
+    env_file:
+    - path: runtime/food.env
+      format: raw
+    logging:
+      driver: json-file
+      options:
+        max-size: 10m
+        max-file: '3'
+  code-agent:
+    build:
+      context: .
+      dockerfile: Dockerfile.code-agent
+    profiles:
+    - code-agent
+    environment:
+      COLONY_WORKER_ID: ${COLONY_CODE_WORKER_ID:-code-builder-1}
+      COLONY_PROJECTS_ROOT: /workspace/projects
+      COLONY_MODELS_CONFIG: /app/config/models.yaml
+      COLONY_BUILDER_MODEL: router-code
+    volumes:
+    - ./projects:/workspace/projects:ro
+    - ./config/models.yaml:/app/config/models.yaml:ro
+    restart: unless-stopped
+    env_file:
+    - path: runtime/client.env
+      format: raw
+    logging:
+      driver: json-file
+      options:
+        max-size: 10m
+        max-file: '3'
+  janitor:
+    build:
+      context: .
+      dockerfile: Dockerfile.maintenance
+    profiles:
+    - janitor
+    environment: {}
+    volumes:
+    - ./projects:/workspace/projects:ro
+    - ./config/maintenance.yaml:/app/config/maintenance.yaml:ro
+    command:
+    - python3
+    - /app/tools/janitor_optimizer.py
+    - scan
+    - --path
+    - /workspace/projects
+    - --config
+    - /app/config/maintenance.yaml
+    logging:
+      driver: json-file
+      options:
+        max-size: 10m
+        max-file: '3'
+    env_file:
+    - path: runtime/client.env
+      format: raw
+  integration:
+    build:
+      context: .
+      dockerfile: Dockerfile.integration
+    profiles:
+    - integration
+    user: 1000:1000
+    env_file:
+    - path: runtime/integration.env
+      format: raw
+    environment:
+      SVE_IN_CONTAINER: '1'
+      SVE_STATE_DIR: /state
+      SVE_CONFIG: /app/config/colony.yaml
+      PYTHONUNBUFFERED: '1'
+      SVE_CONFIG_SHA256: 75079cfafb54871ad10ba22e7b9055b4568ef4cfd5b0ddf407461070dfaf6132
+    volumes:
+    - ./config/colony.yaml:/app/config/colony.yaml:ro
+    - ./data/integration:/state
+    - ./runtime/paperclip:/app/runtime/paperclip:ro
+    - ./config/ants.yaml:/app/config/ants.yaml:ro
+    - ./data/hermes/builder/workspace:/workspaces/builder:ro
+    - ./data/hermes/researcher/workspace:/workspaces/researcher:ro
+    ports:
+    - 127.0.0.1:8090:8090
+    restart: unless-stopped
+    init: true
+    healthcheck:
+      test:
+      - CMD
+      - python
+      - -m
+      - sve_runtime.cli
+      - local-health
+      interval: 15s
+      timeout: 5s
+      retries: 12
+    depends_on:
+      colony-api:
+        condition: service_healthy
+      litellm:
+        condition: service_healthy
+    security_opt:
+    - no-new-privileges:true
+    cap_drop:
+    - ALL
+    pids_limit: 256
+    mem_limit: 2g
+    cpus: 2
+    networks:
+    - default
+    - agent-sandbox
+    logging:
+      driver: json-file
+      options:
+        max-size: 10m
+        max-file: '3'
+  food-mcp:
+    build:
+      context: .
+      dockerfile: Dockerfile.integration
+    user: 1000:1000
+    environment:
+      SVE_IN_CONTAINER: '1'
+      SVE_STATE_DIR: /state
+      SVE_CONFIG: /app/config/colony.yaml
+      PYTHONUNBUFFERED: '1'
+      FOOD_USAGE_DIR: /usage
+    restart: unless-stopped
+    init: true
+    security_opt:
+    - no-new-privileges:true
+    cap_drop:
+    - ALL
+    pids_limit: 128
+    mem_limit: 2g
+    cpus: 2
+    profiles:
+    - food-mcp
+    env_file:
+    - path: runtime/food-mcp.env
+      format: raw
+    command:
+    - python
+    - -m
+    - sve_runtime.food_cli
+    - mcp
+    volumes:
+    - ./config/colony.yaml:/app/config/colony.yaml:ro
+    - ./data/integration:/state:ro
+    - ./data/food-usage:/usage
+    ports:
+    - 127.0.0.1:8091:8091
+    healthcheck:
+      test:
+      - CMD
+      - python
+      - -c
+      - import urllib.request; urllib.request.urlopen('http://127.0.0.1:8091/healthz',timeout=3)
+      interval: 15s
+      timeout: 5s
+      retries: 12
+    depends_on:
+      integration:
+        condition: service_healthy
+    logging:
+      driver: json-file
+      options:
+        max-size: 10m
+        max-file: '3'
+  food-sync:
+    build:
+      context: .
+      dockerfile: Dockerfile.integration
+    user: 1000:1000
+    environment:
+      SVE_IN_CONTAINER: '1'
+      SVE_STATE_DIR: /state
+      SVE_CONFIG: /app/config/colony.yaml
+      PYTHONUNBUFFERED: '1'
+    restart: unless-stopped
+    init: true
+    security_opt:
+    - no-new-privileges:true
+    cap_drop:
+    - ALL
+    pids_limit: 128
+    mem_limit: 2g
+    cpus: 2
+    profiles:
+    - food-sync
+    command:
+    - python
+    - -m
+    - sve_runtime.food_cli
+    - watch
+    volumes:
+    - ./config/colony.yaml:/app/config/colony.yaml:ro
+    - ./data/integration:/state
+    - ./food_inbox:/sources/local-inbox:ro
+    depends_on:
+      integration:
+        condition: service_healthy
+    env_file:
+    - path: runtime/food-sources.env
+      format: raw
+    logging:
+      driver: json-file
+      options:
+        max-size: 10m
+        max-file: '3'
+  food-backup:
+    build:
+      context: .
+      dockerfile: Dockerfile.integration
+    user: 1000:1000
+    environment:
+      SVE_IN_CONTAINER: '1'
+      SVE_STATE_DIR: /state
+      SVE_CONFIG: /app/config/colony.yaml
+      PYTHONUNBUFFERED: '1'
+    restart: unless-stopped
+    init: true
+    security_opt:
+    - no-new-privileges:true
+    cap_drop:
+    - ALL
+    pids_limit: 128
+    mem_limit: 2g
+    cpus: 2
+    profiles:
+    - food-backup
+    command:
+    - python
+    - -m
+    - sve_runtime.food_cli
+    - backup-watch
+    volumes:
+    - ./config/colony.yaml:/app/config/colony.yaml:ro
+    - ./data/integration:/state
+    - ./backups/food:/backups/food
+    depends_on:
+      integration:
+        condition: service_healthy
+    logging:
+      driver: json-file
+      options:
+        max-size: 10m
+        max-file: '3'
+  paperclip:
+    build:
+      context: .vendor/paperclip
+      target: production
+    profiles:
+    - paperclip
+    init: true
+    environment:
+      HOST: 0.0.0.0
+      PORT: '3100'
+      PAPERCLIP_HOME: /paperclip
+      PAPERCLIP_DEPLOYMENT_MODE: authenticated
+      PAPERCLIP_DEPLOYMENT_EXPOSURE: private
+      PAPERCLIP_PUBLIC_URL: http://127.0.0.1:3100
+      PAPERCLIP_ALLOWED_HOSTNAMES: localhost,paperclip,colony.example.ts.net
+      PAPERCLIP_HTTP_ADAPTER_PRIVATE_ENDPOINT_ALLOWLIST: http://integration:8090
+    ports:
+    - 127.0.0.1:3100:3100
+    volumes:
+    - ./data/paperclip:/paperclip
+    - ./sve_runtime/labor_rules.md:/sve/labor_rules.md:ro
+    - ./projects:/projects:ro
+    restart: unless-stopped
+    pids_limit: 2048
+    env_file:
+    - path: runtime/paperclip.env
+      format: raw
+    hostname: paperclip
+    logging:
+      driver: json-file
+      options:
+        max-size: 10m
+        max-file: '3'
+  hermes-builder:
+    build:
+      context: .vendor/hermes
+    profiles:
+    - hermes
+    command:
+    - gateway
+    - run
+    volumes:
+    - ./data/hermes/builder:/opt/data
+    - ./projects:/projects:ro
+    ports:
+    - 127.0.0.1:8642:8642
+    restart: unless-stopped
+    environment:
+      HERMES_DASHBOARD: '0'
+      HERMES_UID: '1000'
+      HERMES_GID: '1000'
+      SVE_CONFIG_SHA256: 75079cfafb54871ad10ba22e7b9055b4568ef4cfd5b0ddf407461070dfaf6132
+    pids_limit: 256
+    extra_hosts:
+    - host.docker.internal:host-gateway
+    networks:
+    - agent-sandbox
+    logging:
+      driver: json-file
+      options:
+        max-size: 10m
+        max-file: '3'
+  hermes-researcher:
+    build:
+      context: .vendor/hermes
+    profiles:
+    - hermes
+    command:
+    - gateway
+    - run
+    volumes:
+    - ./data/hermes/researcher:/opt/data
+    - ./projects:/projects:ro
+    ports:
+    - 127.0.0.1:8643:8642
+    restart: unless-stopped
+    environment:
+      HERMES_DASHBOARD: '0'
+      HERMES_UID: '1000'
+      HERMES_GID: '1000'
+      SVE_CONFIG_SHA256: 75079cfafb54871ad10ba22e7b9055b4568ef4cfd5b0ddf407461070dfaf6132
+    pids_limit: 256
+    extra_hosts:
+    - host.docker.internal:host-gateway
+    networks:
+    - agent-sandbox
+    logging:
+      driver: json-file
+      options:
+        max-size: 10m
+        max-file: '3'
+volumes:
+  pgdata: {}
+  natsdata: {}
+  artifacts: {}
+  qdrantdata: {}
+  ollamadata: {}
+networks:
+  default: {}
+  agent-sandbox:
+    internal: true

@@ -1,0 +1,12 @@
+[Unit]
+Description=Allow the separate SSH backup user to read only food snapshots
+
+[Service]
+Type=oneshot
+User=root
+ExecStart=/usr/bin/setfacl -Rm u:foodbackup:r-X /opt/sve-colony/backups/food
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=strict
+ReadWritePaths=/opt/sve-colony/backups/food
+UMask=0077

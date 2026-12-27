@@ -1,0 +1,31 @@
+policies:
+  phase-svd-default:
+    hard_metrics:
+      - name: reconstruction_error
+        direction: lower_is_better
+        scale: absolute
+        non_inferiority_margin: 1.0e-10
+        confidence: 0.95
+        min_samples: 5
+        bootstrap_iterations: 4000
+      - name: wall_time_ms
+        direction: lower_is_better
+        scale: relative
+        non_inferiority_margin: 0.05   # candidate may be up to 5% slower only if other policy allows
+        confidence: 0.95
+        min_samples: 10
+        bootstrap_iterations: 4000
+      - name: peak_rss_mb
+        direction: lower_is_better
+        scale: relative
+        non_inferiority_margin: 0.05
+        confidence: 0.95
+        min_samples: 10
+        bootstrap_iterations: 4000
+    required_boolean_gates:
+      - unit_tests
+      - invariant_tests
+      - provenance_complete
+      - independent_reproduction
+    on_inconclusive: quarantine
+    on_regression: quarantine

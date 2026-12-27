@@ -1,0 +1,83 @@
+diff --git a/server/src/adapters/http/execute.test.ts b/server/src/adapters/http/execute.test.ts
+index 7d6cd79..3903dd5 100644
+--- a/server/src/adapters/http/execute.test.ts
++++ b/server/src/adapters/http/execute.test.ts
+@@ -9,14 +9,16 @@ vi.mock("./remote-fetch.js", () => ({
+ }));
+ 
+ afterEach(() => {
++  vi.useRealTimers();
+   guardedFetchMock.mockReset();
+ });
+ 
+ describe("http adapter execute", () => {
+   it("delivers the complete runtime connection descriptor and shared guidance", async () => {
+     const onDispatch = vi.fn();
+-    guardedFetchMock.mockImplementation(async (_url: string, init?: RequestInit) => {
++    guardedFetchMock.mockImplementation(async (_url: string, init?: RequestInit, options?: unknown) => {
+       expect(onDispatch).toHaveBeenCalledOnce();
++      expect(options).toEqual({});
+       const body = JSON.parse(String(init?.body)) as Record<string, unknown>;
+       expect(body.paperclipRuntimeTools).toEqual({
+         version: 1,
+@@ -70,9 +72,46 @@ describe("http adapter execute", () => {
+     expect(onDispatch).toHaveBeenCalledOnce();
+   });
+ 
++  it("allows a response beyond 30s when the adapter timeout is longer", async () => {
++    vi.useFakeTimers();
++    guardedFetchMock.mockImplementation(async (_url: string, _init?: RequestInit, options?: unknown) => {
++      expect(options).toEqual({ responseTimeoutMs: 35_000 });
++      await new Promise((resolve) => setTimeout(resolve, 34_001));
++      return new Response(null, { status: 204 });
++    });
++
++    const pending = execute({
++      runId: "run-1",
++      agent: {
++        id: "agent-1",
++        companyId: "company-1",
++        name: "Agent",
++        adapterType: "http",
++        adapterConfig: {},
++      },
++      runtime: {
++        sessionId: null,
++        sessionParams: null,
++        sessionDisplayId: null,
++        taskKey: null,
++      },
++      config: {
++        url: "https://example.test/webhook",
++        timeoutMs: 35_000,
++      },
++      context: {},
++      onLog: async () => {},
++    });
++
++    await vi.advanceTimersByTimeAsync(34_001);
++    await expect(pending).resolves.toMatchObject({ exitCode: 0, timedOut: false });
++    expect(guardedFetchMock).toHaveBeenCalledOnce();
++  });
++
+   it("reports configured request timeout as timed_out", async () => {
+     guardedFetchMock.mockImplementation(
+-      (_url: string, init?: RequestInit) => new Promise((_resolve, reject) => {
++      (_url: string, init?: RequestInit, options?: unknown) => new Promise((_resolve, reject) => {
++        expect(options).toEqual({ responseTimeoutMs: 1 });
+         init?.signal?.addEventListener("abort", () => {
+           reject(new DOMException("Aborted", "AbortError"));
+         });
+diff --git a/server/src/adapters/http/execute.ts b/server/src/adapters/http/execute.ts
+index 272cd61..941a1ae 100644
+--- a/server/src/adapters/http/execute.ts
++++ b/server/src/adapters/http/execute.ts
+@@ -35,7 +35,7 @@ export async function execute(ctx: AdapterExecutionContext): Promise<AdapterExec
+       },
+       body: JSON.stringify(body),
+       ...(timer ? { signal: controller.signal } : {}),
+-    });
++    }, timeoutMs > 0 ? { responseTimeoutMs: timeoutMs } : {});
+ 
+     if (!res.ok) {
+       throw new Error(`HTTP invoke failed with status ${res.status}`);

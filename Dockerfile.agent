@@ -1,0 +1,8 @@
+FROM python:3.13-slim
+RUN pip install --no-cache-dir PyYAML requests
+WORKDIR /app
+COPY tools/llm_agent.py /app/llm_agent.py
+COPY tools/consortium_review.py /app/consortium_review.py
+COPY tools/consortium_worker.py /app/consortium_worker.py
+COPY config /app/config
+CMD ["python3","/app/llm_agent.py","--models","/app/config/models.yaml"]

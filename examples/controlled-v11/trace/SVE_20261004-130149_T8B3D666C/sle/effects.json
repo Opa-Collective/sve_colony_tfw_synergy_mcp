@@ -1,0 +1,23 @@
+[
+  {
+    "id": "2492b7cc9fcc0256cf3c55c91eaf7af6c28284eabe4e4f3c4617a8f1fda85128",
+    "project": "demo",
+    "candidate_id": "cb9dbc6e033a0a914314165b91f966b416ba50e5f7b22bea15e7494903a3ce44",
+    "certificate_id": "274c7ceb67658c17b014420d2665b0bdbbace0187940fdb41dd8890f265963dc",
+    "ordinal": 0,
+    "state": "succeeded",
+    "body": {
+      "connector": "fixture",
+      "payload": {
+        "purpose": "loopback escrow test"
+      }
+    },
+    "claim": "6162cf3181ac4e7e877dbb1b351d8c95",
+    "receipt": {
+      "delivered_at": "2026-10-04T13:01:49.550433+00:00",
+      "idempotency_key": "2492b7cc9fcc0256cf3c55c91eaf7af6c28284eabe4e4f3c4617a8f1fda85128",
+      "response_sha256": "e066deba4e5894d18a5ab7bc36113e9a33ae1e95fded873429c91473c38dbfda",
+      "transport": "HTTP successful response; application semantics remain connector responsibility"
+    }
+  }
+]

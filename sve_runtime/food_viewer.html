@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="ru"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>SVE × TFW — оригиналы материалов</title>
+<style>
+body{font:16px system-ui;max-width:960px;margin:40px auto;padding:0 20px;background:#f4f6f8;color:#162338}
+h1{font-size:28px}label{display:block;margin:16px 0}input,select{display:block;font:inherit;box-sizing:border-box;width:100%;padding:12px;border:1px solid #adb8c7;border-radius:8px}
+button{padding:10px 16px;background:#164d57;color:white;border:0;border-radius:8px;cursor:pointer;margin:4px}
+article{background:white;padding:20px;border:1px solid #dbe2e9;border-radius:12px;margin:18px 0}code,pre{overflow-wrap:anywhere;white-space:pre-wrap}
+small{color:#526376}#status{margin:16px 0}#info{background:#e8f0f2;border-radius:8px;padding:12px;margin:8px 0}#info:empty{display:none}
+</style>
+<h1>SVE × TFW · Человеческий вид «еды»</h1>
+<p>Здесь доступны оригиналы закреплённой версии материалов задачи. Агенты читают фрагменты; скачивание ниже возвращает исходные байты.</p>
+<label>Ключ человека<input id="token" type="password" autocomplete="off" placeholder="COLONY_HUMAN_TOKEN, затем Enter"></label>
+<label>Задача<select id="pick"><option value="">— введите ключ, чтобы увидеть задачи —</option></select></label>
+<div id="info"></div>
+<label>или UUID задачи вручную<input id="trace" placeholder="UUID задачи, включая черновик плана" autocomplete="off"></label>
+<button id="load">Открыть материалы</button><button id="clear">Очистить</button>
+<p><small>Ключ остаётся только в памяти этой вкладки. Приватный VPN или SSH-туннель необходимы при доступе по HTTP. Код и HTML из материалов показываются текстом, программы не запускаются.</small></p>
+<div id="status" role="status"></div><div id="items"></div>
+<script>
+const el=id=>document.getElementById(id);
+let cursor=0,activeTrace="",credential="";
+function node(tag,text,parent){const n=document.createElement(tag);n.textContent=text;parent.append(n);return n}
+async function api(path){const r=await fetch(path,{headers:{Authorization:"Bearer "+credential},cache:"no-store"});if(!r.ok)throw Error("Доступ недоступен: HTTP "+r.status);return r}
+async function load(){try{
+ credential=el("token").value;activeTrace=el("trace").value.trim();
+ if(!/^[0-9a-f-]{36}$/i.test(activeTrace))throw Error("Укажите UUID задачи");
+ const data=await(await api("/human/trace/"+encodeURIComponent(activeTrace)+"/catalog?offset="+cursor)).json();
+ el("status").textContent="Статус: "+data.lifecycle+" · "+(data.plan_approved?"план одобрен":"план ещё не одобрен")+" · Набор: "+data.snapshot_sha256;
+ for(const item of data.items){
+  const card=node("article","",el("items"));node("h2",item.name,card);node("p",item.kind+" · фрагментов: "+item.chunks,card);
+  node("code","Оригинал SHA-256: "+item.original_sha256,card);
+  for(const note of item.notes)node("p",note,card);
+  const button=node("button","Скачать оригинал",card);button.onclick=async()=>{try{
+   const r=await api("/human/trace/"+encodeURIComponent(activeTrace)+"/original/"+item.material_sha256);
+   const blob=await r.blob(),url=URL.createObjectURL(blob),a=document.createElement("a");
+   a.href=url;a.download=item.name.split("/").pop();a.click();setTimeout(()=>URL.revokeObjectURL(url),60000);
+  }catch(e){el("status").textContent=e.message}};
+  if(["text","dialogue"].includes(item.kind)){const preview=node("button","Показать оригинал текстом",card);
+   preview.onclick=async()=>{try{const r=await api("/human/trace/"+encodeURIComponent(activeTrace)+"/original/"+item.material_sha256);
+    node("pre",await r.text(),card);preview.remove()}catch(e){el("status").textContent=e.message}};
+  }
+ }
+ if(data.next_offset!==null){cursor=data.next_offset;const more=node("button","Ещё материалы",el("items"));more.onclick=()=>{more.remove();load()}}
+}catch(e){el("status").textContent=e.message}}
+const LIFE={TS_DRAFT:"черновик, план не одобрен",TS_APPROVED:"план одобрен",TS_RUNNING:"в работе",TS_REVIEW:"на проверке",DONE:"готово",REJECTED:"отклонена",BLOCKED:"заблокирована"};
+let traces=[];
+async function list(){try{credential=el("token").value;
+ traces=(await(await api("/human/traces")).json()).items;
+ el("pick").replaceChildren();node("option",traces.length?"— выберите задачу ("+traces.length+") —":"задач с едой пока нет",el("pick")).value="";
+ for(const t of traces){const o=node("option",[t.tfw_id,LIFE[t.lifecycle]||t.lifecycle,t.role,t.files+" файл.",(t.title||"").slice(0,70)].join(" · "),el("pick"));o.value=t.id}
+}catch(e){el("status").textContent=e.message}}
+el("token").addEventListener("change",list);el("token").addEventListener("keydown",e=>{if(e.key==="Enter")list()});
+el("pick").onchange=()=>{const t=traces.find(x=>x.id===el("pick").value);el("info").replaceChildren();if(!t)return;
+ node("strong",t.title||"",el("info"));node("p","Роль: "+t.role+" · статус: "+(LIFE[t.lifecycle]||t.lifecycle)+" · приватность: "+t.data_class+" · файлов: "+t.files,el("info"));
+ node("small","UUID: "+t.id,el("info"));el("trace").value=t.id;cursor=0;el("items").replaceChildren();load()};
+el("load").onclick=()=>{cursor=0;el("items").replaceChildren();load()};
+el("clear").onclick=()=>{credential="";activeTrace="";traces=[];el("token").value="";el("trace").value="";el("info").replaceChildren();el("pick").replaceChildren();node("option","— введите ключ, чтобы увидеть задачи —",el("pick")).value="";el("items").replaceChildren();el("status").textContent=""};
+</script></html>

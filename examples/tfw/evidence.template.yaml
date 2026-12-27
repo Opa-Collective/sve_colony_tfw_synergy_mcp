@@ -1,0 +1,14 @@
+# Template only: replace identities/observations with actual facts.
+actor: human-operator
+candidate_digest: REPLACE_WITH_EXACT_CANDIDATE_SHA256_FROM_STATUS
+plan_digest: REPLACE_WITH_EXACT_APPROVED_PLAN_SHA256_FROM_STATUS
+kind: gate                  # environment only for actual environment observations
+environment: Describe exact hardware/software/config and the check's limits.
+rationale: Describe what these files actually establish and what they do not.
+gates:
+  unit_tests: false
+  invariant_tests: false
+  provenance_complete: false
+  independent_reproduction: false
+files: []                   # local files relative to this YAML; CLI uploads bytes
+evidence_refs: []           # previously uploaded exact artifact SHA-256 values

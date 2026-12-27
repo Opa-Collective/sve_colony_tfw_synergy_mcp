@@ -1,0 +1,19 @@
+name: colony-self-improvement
+project: colony
+repo_relpath: SVE_Colony_Seed_v0_5_0
+objective: Find the highest-value simplification, reliability or security improvement in the Colony kernel, implement it as a candidate, independently verify it, then run the Janitor pass.
+complexity: high
+risk: critical
+priority: 30
+constraints:
+  - kernel cannot self-promote
+  - no weakening of tests, provenance or human authority
+  - prefer reducing trusted computing base
+acceptance:
+  - repository validation passes
+  - prior behaviors remain available
+  - code-health gate non-regresses
+  - independent review from a different model family
+workflow: [warden, architect, builder, verifier, janitor, consortium]
+human_gate: always
+budget: {planning_usd: 8, total_usd: 30}

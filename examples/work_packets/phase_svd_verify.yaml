@@ -1,0 +1,22 @@
+kind: benchmark
+role: verifier
+objective: >
+  Compare candidate Phase-SVD against the declared baseline on reconstruction error,
+  orthogonality, wall time and peak RSS. Quarantine if any hard non-regression gate is inconclusive or worse.
+sources:
+  - spec:phase-svd
+  - baseline:lapack-dgesdd
+allowed_tools: [cargo, python, benchmark-harness, readonly-dataset]
+forbidden_tools: [deploy, production-secrets, arbitrary-network-write]
+complexity: high
+risk: high
+acceptance:
+  - unit_tests
+  - reconstruction_error_gate
+  - orthogonality_gate
+  - wall_time_non_regression
+  - peak_rss_non_regression
+  - provenance_complete
+payload:
+  gate_policy: phase-svd-default
+max_cost_usd: 5.0

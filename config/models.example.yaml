@@ -1,0 +1,76 @@
+# Logical model aliases. Keep brands/endpoints replaceable.
+# provider_family identifies the base-model family for independence accounting.
+models:
+  local-fast:
+    gateway_model: local-fast
+    provider_family: local-primary
+    cost_tier: 0
+    roles: [digestor, scout, historian, janitor]
+    strengths: [classification, extraction, deduplication, simple-refactor]
+
+  cheap-cloud:
+    gateway_model: cheap-cloud
+    provider_family: mixed-cheap
+    cost_tier: 1
+    roles: [digestor, scout, builder, janitor]
+    strengths: [general, routine-code, documentation]
+
+  strong-code:
+    gateway_model: strong-code
+    provider_family: family-code-a
+    cost_tier: 3
+    roles: [architect, builder, janitor]
+    strengths: [rust, systems, algorithms, refactoring]
+
+  strong-math:
+    gateway_model: strong-math
+    provider_family: family-math-b
+    cost_tier: 3
+    roles: [architect, verifier]
+    strengths: [mathematics, proofs, numerical-analysis]
+
+  independent-reviewer:
+    gateway_model: reviewer-a
+    provider_family: family-review-c
+    cost_tier: 3
+    roles: [verifier, warden]
+    strengths: [adversarial-review, code-review]
+
+  adjudicator:
+    gateway_model: adjudicator
+    provider_family: family-adjudicator-d
+    cost_tier: 4
+    roles: [adjudicator]
+    strengths: [synthesis, conflict-resolution, mathematics, code-review]
+
+routes:
+  - roles: [digestor, historian]
+    complexity: [trivial, low, normal]
+    prefer: [local-fast, cheap-cloud]
+  - roles: [scout]
+    complexity: [low, normal]
+    prefer: [local-fast, cheap-cloud]
+  - roles: [janitor]
+    complexity: [trivial, low, normal]
+    prefer: [local-fast, cheap-cloud, strong-code]
+  - roles: [janitor]
+    complexity: [high, extreme]
+    prefer: [strong-code]
+  - roles: [builder]
+    complexity: [normal]
+    prefer: [cheap-cloud, strong-code]
+  - roles: [builder, architect]
+    complexity: [high, extreme]
+    prefer: [strong-code, strong-math]
+  - roles: [verifier]
+    risk: [high, critical]
+    prefer: [independent-reviewer, strong-math]
+    require_independent_provider_family: true
+  - roles: [adjudicator]
+    complexity: [normal, high, extreme]
+    prefer: [adjudicator]
+
+budgets:
+  default_max_usd_per_task: 2.00
+  high_max_usd_per_task: 10.00
+  extreme_max_usd_per_task: 40.00

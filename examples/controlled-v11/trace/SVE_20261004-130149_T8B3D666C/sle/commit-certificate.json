@@ -1,0 +1,24 @@
+{
+  "algorithm": "Ed25519",
+  "payload": {
+    "accepted_by": "human-operator",
+    "candidate_id": "cb9dbc6e033a0a914314165b91f966b416ba50e5f7b22bea15e7494903a3ce44",
+    "effects_digest": "09c24d3c71fb7757de435ca0536cf089a026cb1ba977690964187f97f19942ad",
+    "evidence_digest": "79942594fdd94fc9396db3fdbf84ced37aa81ecc55e4cc8ed445804e839b8de9",
+    "generation": 1,
+    "issued_at": "2026-10-04T13:01:49.546317+00:00",
+    "new_head": "f95c0e73315801c2a117a1e019a9a58d39172108c6e0859d35e5e1c942ba14fa",
+    "old_head": "0000000000000000000000000000000000000000000000000000000000000000",
+    "plan_digest": "95055e1539b34e2d530248f912465019619151d4083ccfa6a208b51d9c80fa19",
+    "policy_digest": "289610065a6c065f6f8887ae4d60695eba8431d93badacf9b566bf294cfd8a02",
+    "project": "demo",
+    "public_key": "773766fad528ce077ed05188844a9818b6e39d77d61a5bcf16e621dad5219891",
+    "rationale": "Accept exactly the bounded local fixture candidate",
+    "result_sha256": "0eaf8045423f59e71e76bb4035c1e56cc614630214ade013fdc61aa70098f473",
+    "review_digest": "de3a6b7e19419579f7f0a878b91af0ace48ace93cf1fe40e53e7652c5f886f45",
+    "schema": "sve.commit-certificate.v1",
+    "task_id": "fde2a890-d924-4870-8d9c-8cf4d4a9d41d",
+    "trace_id": "fde2a890-d924-4870-8d9c-8cf4d4a9d41d"
+  },
+  "signature": "1dfc548284c5f739cae7d15059230559b475afd5a131d3c0d7551264c075a4e71deb11bc730cec9633fa299d00f3568d445553a08b8fbd7ca6999af37b86c409"
+}

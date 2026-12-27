@@ -1,0 +1,25 @@
+{
+  "python_compileall": true,
+  "inline_javascript": [
+    {
+      "file": "sve_runtime/food_viewer.html",
+      "blocks": 1,
+      "ok": true
+    },
+    {
+      "file": "ui/index.html",
+      "blocks": 1,
+      "ok": true
+    }
+  ],
+  "external_javascript": [
+    "ui/app.js"
+  ],
+  "shell_scripts": [
+    "colony.sh",
+    "scripts/pull_local_models.sh",
+    "scripts/backup.sh",
+    "scripts/smoke.sh",
+    "scripts/restore_test.sh"
+  ]
+}

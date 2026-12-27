@@ -1,0 +1,46 @@
+# Consensus is a routing/adjudication signal, not a truth oracle.
+# Keep reviewer aliases on genuinely different base-model families.
+# If OpenRouter forwards to Claude, that is still provider_family: anthropic.
+reviewers:
+  - alias: reviewer-a
+    gateway_model: reviewer-a
+    provider_family: openai
+    weight: 1.0
+  - alias: reviewer-b
+    gateway_model: reviewer-b
+    provider_family: anthropic
+    weight: 1.0
+  - alias: reviewer-c
+    gateway_model: reviewer-c
+    provider_family: deepseek
+    weight: 1.0
+  - alias: reviewer-d
+    gateway_model: reviewer-d
+    provider_family: moonshot
+    weight: 1.0
+
+adjudicator:
+  alias: adjudicator
+  gateway_model: adjudicator
+  provider_family: anthropic
+  # Good place to map a strong Claude model if desired.
+
+policy:
+  minimum_independent_families: 3
+  strong_consensus_fraction: 0.75
+  maximum_disagreement_entropy_for_strong_consensus: 0.45
+  require_human_for_canonical: true
+  require_human_for_risk: [high, critical]
+  require_human_for_self_modify: true
+  auto_accept_low_risk: false
+  # Later, if enabled, auto-accept must STILL require executable/statistical hard gates.
+  random_human_audit_fraction: 0.10
+
+review_schema:
+  required_fields:
+    - recommendation
+    - confidence
+    - strongest_reason
+    - critical_objections
+    - missing_evidence
+    - falsifier

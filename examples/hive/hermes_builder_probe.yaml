@@ -1,0 +1,17 @@
+name: hermes-builder-probe
+objective: Smoke-test the Hermes builder end to end - write one small Rust file into the candidate directory and report it with the ant protocol.
+data_class: external
+complexity: low
+risk: low
+max_cost_usd: 1
+stages:
+  - id: build
+    ants:
+      - class: builder
+        objective: Write src/phasor.rs (the exact 2x2 Phase Algebra phasor microkernel from /projects/phase_algebra/BRIEF.md item 1 with one unit test) into the candidate directory; report files written and checks actually run.
+        attempt_key: probe:hermes-builder
+  - id: verify
+    ants:
+      - class: verifier
+        objective: Check the builder protocol for the written file list, honest checks_run, and the sigma1 = rho+ + rho-, sigma2 = |rho+ - rho-| identities.
+        attempt_key: probe:hermes-verify

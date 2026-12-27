@@ -1,0 +1,351 @@
+[
+  {
+    "name": "annotated-types",
+    "version": "0.8.0",
+    "license": "MIT",
+    "license_files": [
+      "third_party/runtime-licenses/annotated-types-0.8.0-LICENSE"
+    ],
+    "purpose": "Installed runtime dependency; upstream rights retained; not relicensed by SVE"
+  },
+  {
+    "name": "anyio",
+    "version": "4.15.1",
+    "license": "MIT",
+    "license_files": [
+      "third_party/runtime-licenses/anyio-4.15.1-LICENSE"
+    ],
+    "purpose": "Installed runtime dependency; upstream rights retained; not relicensed by SVE"
+  },
+  {
+    "name": "attrs",
+    "version": "26.1.0",
+    "license": "MIT",
+    "license_files": [
+      "third_party/runtime-licenses/attrs-26.1.0-LICENSE"
+    ],
+    "purpose": "Installed runtime dependency; upstream rights retained; not relicensed by SVE"
+  },
+  {
+    "name": "boto3",
+    "version": "1.43.111",
+    "license": "Apache-2.0",
+    "license_files": [
+      "third_party/runtime-licenses/boto3-1.43.111-LICENSE",
+      "third_party/runtime-licenses/boto3-1.43.111-NOTICE"
+    ],
+    "purpose": "Installed runtime dependency; upstream rights retained; not relicensed by SVE"
+  },
+  {
+    "name": "botocore",
+    "version": "1.43.111",
+    "license": "Apache-2.0",
+    "license_files": [
+      "third_party/runtime-licenses/botocore-1.43.111-LICENSE.txt",
+      "third_party/runtime-licenses/botocore-1.43.111-NOTICE"
+    ],
+    "purpose": "Installed runtime dependency; upstream rights retained; not relicensed by SVE"
+  },
+  {
+    "name": "cffi",
+    "version": "2.1.1",
+    "license": "MIT-0",
+    "license_files": [
+      "third_party/runtime-licenses/cffi-2.1.1-LICENSE"
+    ],
+    "purpose": "Installed runtime dependency; upstream rights retained; not relicensed by SVE"
+  },
+  {
+    "name": "click",
+    "version": "8.5.0",
+    "license": "BSD-3-Clause",
+    "license_files": [
+      "third_party/runtime-licenses/click-8.5.0-LICENSE.txt"
+    ],
+    "purpose": "Installed runtime dependency; upstream rights retained; not relicensed by SVE"
+  },
+  {
+    "name": "cryptography",
+    "version": "50.0.2",
+    "license": "Apache-2.0 OR BSD-3-Clause",
+    "license_files": [
+      "third_party/runtime-licenses/cryptography-50.0.2-LICENSE",
+      "third_party/runtime-licenses/cryptography-50.0.2-LICENSE.APACHE",
+      "third_party/runtime-licenses/cryptography-50.0.2-LICENSE.BSD"
+    ],
+    "purpose": "Installed runtime dependency; upstream rights retained; not relicensed by SVE"
+  },
+  {
+    "name": "h11",
+    "version": "0.16.0",
+    "license": "MIT",
+    "license_files": [
+      "third_party/runtime-licenses/h11-0.16.0-LICENSE.txt"
+    ],
+    "purpose": "Installed runtime dependency; upstream rights retained; not relicensed by SVE"
+  },
+  {
+    "name": "httpcore2",
+    "version": "2.13.1",
+    "license": "BSD-3-Clause",
+    "license_files": [
+      "third_party/runtime-licenses/httpcore2-2.13.1-LICENSE.md"
+    ],
+    "purpose": "Installed runtime dependency; upstream rights retained; not relicensed by SVE"
+  },
+  {
+    "name": "httpx2",
+    "version": "2.13.1",
+    "license": "BSD-3-Clause",
+    "license_files": [
+      "third_party/runtime-licenses/httpx2-2.13.1-LICENSE.md"
+    ],
+    "purpose": "Installed runtime dependency; upstream rights retained; not relicensed by SVE"
+  },
+  {
+    "name": "idna",
+    "version": "3.20",
+    "license": "BSD-3-Clause",
+    "license_files": [
+      "third_party/runtime-licenses/idna-3.20-LICENSE.md"
+    ],
+    "purpose": "Installed runtime dependency; upstream rights retained; not relicensed by SVE"
+  },
+  {
+    "name": "jmespath",
+    "version": "1.1.0",
+    "license": "MIT",
+    "license_files": [
+      "third_party/runtime-licenses/jmespath-1.1.0-LICENSE"
+    ],
+    "purpose": "Installed runtime dependency; upstream rights retained; not relicensed by SVE"
+  },
+  {
+    "name": "jsonschema",
+    "version": "4.26.0",
+    "license": "MIT",
+    "license_files": [
+      "third_party/runtime-licenses/jsonschema-4.26.0-COPYING"
+    ],
+    "purpose": "Installed runtime dependency; upstream rights retained; not relicensed by SVE"
+  },
+  {
+    "name": "jsonschema-specifications",
+    "version": "2025.9.1",
+    "license": "MIT",
+    "license_files": [
+      "third_party/runtime-licenses/jsonschema-specifications-2025.9.1-COPYING"
+    ],
+    "purpose": "Installed runtime dependency; upstream rights retained; not relicensed by SVE"
+  },
+  {
+    "name": "mcp",
+    "version": "2.3.0",
+    "license": "MIT",
+    "license_files": [
+      "third_party/runtime-licenses/mcp-2.3.0-LICENSE"
+    ],
+    "purpose": "Installed runtime dependency; upstream rights retained; not relicensed by SVE"
+  },
+  {
+    "name": "mcp-types",
+    "version": "2.3.0",
+    "license": "MIT",
+    "license_files": [
+      "third_party/runtime-licenses/mcp-types-2.3.0-LICENSE"
+    ],
+    "purpose": "Installed runtime dependency; upstream rights retained; not relicensed by SVE"
+  },
+  {
+    "name": "opentelemetry-api",
+    "version": "1.45.1",
+    "license": "Apache-2.0",
+    "license_files": [
+      "third_party/runtime-licenses/opentelemetry-api-1.45.1-LICENSE"
+    ],
+    "purpose": "Installed runtime dependency; upstream rights retained; not relicensed by SVE"
+  },
+  {
+    "name": "pycparser",
+    "version": "3.0",
+    "license": "BSD-3-Clause",
+    "license_files": [
+      "third_party/runtime-licenses/pycparser-3.0-LICENSE"
+    ],
+    "purpose": "Installed runtime dependency; upstream rights retained; not relicensed by SVE"
+  },
+  {
+    "name": "pydantic",
+    "version": "2.14.0",
+    "license": "MIT",
+    "license_files": [
+      "third_party/runtime-licenses/pydantic-2.14.0-LICENSE"
+    ],
+    "purpose": "Installed runtime dependency; upstream rights retained; not relicensed by SVE"
+  },
+  {
+    "name": "pydantic_core",
+    "version": "2.50.0",
+    "license": "MIT",
+    "license_files": [
+      "third_party/runtime-licenses/pydantic_core-2.50.0-LICENSE"
+    ],
+    "purpose": "Installed runtime dependency; upstream rights retained; not relicensed by SVE"
+  },
+  {
+    "name": "PyJWT",
+    "version": "2.15.1",
+    "license": "MIT",
+    "license_files": [
+      "third_party/runtime-licenses/PyJWT-2.15.1-AUTHORS.rst",
+      "third_party/runtime-licenses/PyJWT-2.15.1-LICENSE"
+    ],
+    "purpose": "Installed runtime dependency; upstream rights retained; not relicensed by SVE"
+  },
+  {
+    "name": "pypdf",
+    "version": "6.19.0",
+    "license": "BSD-3-Clause",
+    "license_files": [
+      "third_party/runtime-licenses/pypdf-6.19.0-LICENSE"
+    ],
+    "purpose": "Installed runtime dependency; upstream rights retained; not relicensed by SVE"
+  },
+  {
+    "name": "python-dateutil",
+    "version": "2.9.0.post0",
+    "license": "Dual License",
+    "license_files": [
+      "third_party/runtime-licenses/python-dateutil-2.9.0.post0-LICENSE"
+    ],
+    "purpose": "Installed runtime dependency; upstream rights retained; not relicensed by SVE"
+  },
+  {
+    "name": "python-multipart",
+    "version": "0.0.32",
+    "license": "Apache-2.0",
+    "license_files": [
+      "third_party/runtime-licenses/python-multipart-0.0.32-LICENSE.txt"
+    ],
+    "purpose": "Installed runtime dependency; upstream rights retained; not relicensed by SVE"
+  },
+  {
+    "name": "PyYAML",
+    "version": "6.0.3",
+    "license": "MIT",
+    "license_files": [
+      "third_party/runtime-licenses/PyYAML-6.0.3-LICENSE"
+    ],
+    "purpose": "Installed runtime dependency; upstream rights retained; not relicensed by SVE"
+  },
+  {
+    "name": "referencing",
+    "version": "0.37.0",
+    "license": "MIT",
+    "license_files": [
+      "third_party/runtime-licenses/referencing-0.37.0-COPYING"
+    ],
+    "purpose": "Installed runtime dependency; upstream rights retained; not relicensed by SVE"
+  },
+  {
+    "name": "rpds-py",
+    "version": "2026.9.1",
+    "license": "MIT",
+    "license_files": [
+      "third_party/runtime-licenses/rpds-py-2026.9.1-LICENSE"
+    ],
+    "purpose": "Installed runtime dependency; upstream rights retained; not relicensed by SVE"
+  },
+  {
+    "name": "s3transfer",
+    "version": "0.19.2",
+    "license": "Apache License 2.0",
+    "license_files": [
+      "third_party/runtime-licenses/s3transfer-0.19.2-LICENSE.txt",
+      "third_party/runtime-licenses/s3transfer-0.19.2-NOTICE.txt"
+    ],
+    "purpose": "Installed runtime dependency; upstream rights retained; not relicensed by SVE"
+  },
+  {
+    "name": "six",
+    "version": "1.17.0",
+    "license": "MIT",
+    "license_files": [
+      "third_party/runtime-licenses/six-1.17.0-LICENSE"
+    ],
+    "purpose": "Installed runtime dependency; upstream rights retained; not relicensed by SVE"
+  },
+  {
+    "name": "sse-starlette",
+    "version": "3.5.0",
+    "license": "BSD-3-Clause",
+    "license_files": [
+      "third_party/runtime-licenses/sse-starlette-3.5.0-AUTHORS",
+      "third_party/runtime-licenses/sse-starlette-3.5.0-LICENSE"
+    ],
+    "purpose": "Installed runtime dependency; upstream rights retained; not relicensed by SVE"
+  },
+  {
+    "name": "starlette",
+    "version": "1.7.0",
+    "license": "BSD-3-Clause",
+    "license_files": [
+      "third_party/runtime-licenses/starlette-1.7.0-LICENSE.md"
+    ],
+    "purpose": "Installed runtime dependency; upstream rights retained; not relicensed by SVE"
+  },
+  {
+    "name": "truststore",
+    "version": "0.10.4",
+    "license": "MIT",
+    "license_files": [
+      "third_party/runtime-licenses/truststore-0.10.4-LICENSE"
+    ],
+    "purpose": "Installed runtime dependency; upstream rights retained; not relicensed by SVE"
+  },
+  {
+    "name": "typing-inspection",
+    "version": "0.4.4",
+    "license": "MIT",
+    "license_files": [
+      "third_party/runtime-licenses/typing-inspection-0.4.4-LICENSE"
+    ],
+    "purpose": "Installed runtime dependency; upstream rights retained; not relicensed by SVE"
+  },
+  {
+    "name": "typing_extensions",
+    "version": "4.16.0",
+    "license": "PSF-2.0",
+    "license_files": [
+      "third_party/runtime-licenses/typing_extensions-4.16.0-LICENSE"
+    ],
+    "purpose": "Installed runtime dependency; upstream rights retained; not relicensed by SVE"
+  },
+  {
+    "name": "urllib3",
+    "version": "2.8.0",
+    "license": "MIT",
+    "license_files": [
+      "third_party/runtime-licenses/urllib3-2.8.0-LICENSE.txt"
+    ],
+    "purpose": "Installed runtime dependency; upstream rights retained; not relicensed by SVE"
+  },
+  {
+    "name": "uvicorn",
+    "version": "0.54.0",
+    "license": "BSD-3-Clause",
+    "license_files": [
+      "third_party/runtime-licenses/uvicorn-0.54.0-LICENSE.md"
+    ],
+    "purpose": "Installed runtime dependency; upstream rights retained; not relicensed by SVE"
+  },
+  {
+    "name": "wasmtime",
+    "version": "49.0.0",
+    "license": "Apache-2.0 WITH LLVM-exception",
+    "license_files": [
+      "third_party/runtime-licenses/wasmtime-49.0.0-LICENSE"
+    ],
+    "purpose": "Installed runtime dependency; upstream rights retained; not relicensed by SVE"
+  }
+]

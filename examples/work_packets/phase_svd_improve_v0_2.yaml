@@ -1,0 +1,20 @@
+kind: phase_svd_improvement
+role: builder
+objective: >
+  Improve Phase-SVD wall-time on the declared matrix family without statistically
+  significant regression in reconstruction error, orthogonality, or peak RSS.
+sources: [phase-svd-current, phase-svd-previous, phase-svd-notes]
+allowed_tools: [cargo, python, benchmark_runner]
+forbidden_tools: [deploy, production_secrets]
+complexity: high
+risk: medium
+acceptance:
+  - cargo tests pass
+  - numerical invariants pass
+  - bootstrap non-inferiority gates pass
+  - independent reproduction exists
+payload:
+  baseline: phase-svd:v0.3
+  hard_gates:
+    status: unknown
+max_cost_usd: 15.0

@@ -1,0 +1,10 @@
+FROM python:3.13-slim
+COPY requirements-runtime.txt /tmp/requirements-runtime.txt
+RUN pip install --no-cache-dir -r /tmp/requirements-runtime.txt
+WORKDIR /app
+COPY sve_runtime /app/sve_runtime
+COPY config/colony.example.yaml /app/config/colony.example.yaml
+COPY LICENSE THIRD_PARTY_NOTICES.md /app/
+COPY third_party/trace-first-starter-master/LICENSE /app/third_party/trace-first-starter-master/LICENSE
+ENV PYTHONUNBUFFERED=1
+CMD ["python", "-m", "sve_runtime.server"]

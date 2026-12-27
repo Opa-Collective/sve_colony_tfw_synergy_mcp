@@ -1,0 +1,15 @@
+{
+  "baseline": [100.1, 99.8, 100.4, 101.0, 99.7, 100.0, 100.2, 99.9, 100.3, 100.0],
+  "candidate": [98.0, 98.3, 97.9, 98.7, 98.1, 98.2, 98.4, 98.0, 98.3, 98.1],
+  "policy": {
+    "name": "wall_time_ms",
+    "direction": "lower_is_better",
+    "scale": "relative",
+    "non_inferiority_margin": 0.05,
+    "confidence": 0.95,
+    "min_samples": 10,
+    "bootstrap_iterations": 4000,
+    "paired": false
+  },
+  "seed": 42
+}

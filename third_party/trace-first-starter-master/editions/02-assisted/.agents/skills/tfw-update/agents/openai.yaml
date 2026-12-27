@@ -1,0 +1,4 @@
+interface:
+  display_name: "TFW Update"
+  short_description: "Проверяет и безопасно обновляет полный пакет TFW"
+  default_prompt: "Используй $tfw-update, чтобы проверить целый пакет, показать version-specific изменения в одной точке согласования и безопасно обновить service set без потери protected данных."

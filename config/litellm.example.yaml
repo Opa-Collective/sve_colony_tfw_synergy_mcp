@@ -1,0 +1,32 @@
+# Edit model IDs to match the APIs you actually have. Provider secrets stay in environment/SOPS.
+# Multiple aliases can point through OpenRouter or directly to providers; independence must be declared in models.yaml.
+model_list:
+  - model_name: local-fast
+    litellm_params:
+      model: openai/local-model
+      api_base: os.environ/LOCAL_LLM_BASE_URL
+      api_key: local
+  - model_name: cheap-cloud
+    litellm_params:
+      model: os.environ/CHEAP_MODEL_ID
+      api_key: os.environ/CHEAP_MODEL_API_KEY
+  - model_name: strong-code
+    litellm_params:
+      model: os.environ/STRONG_CODE_MODEL_ID
+      api_key: os.environ/STRONG_CODE_API_KEY
+  - model_name: strong-math
+    litellm_params:
+      model: os.environ/STRONG_MATH_MODEL_ID
+      api_key: os.environ/STRONG_MATH_MODEL_API_KEY
+  - model_name: reviewer-a
+    litellm_params: {model: os.environ/REVIEWER_A_MODEL_ID, api_key: os.environ/REVIEWER_A_API_KEY}
+  - model_name: reviewer-b
+    litellm_params: {model: os.environ/REVIEWER_B_MODEL_ID, api_key: os.environ/REVIEWER_B_API_KEY}
+  - model_name: reviewer-c
+    litellm_params: {model: os.environ/REVIEWER_C_MODEL_ID, api_key: os.environ/REVIEWER_C_API_KEY}
+  - model_name: reviewer-d
+    litellm_params: {model: os.environ/REVIEWER_D_MODEL_ID, api_key: os.environ/REVIEWER_D_API_KEY}
+  - model_name: adjudicator
+    litellm_params: {model: os.environ/ADJUDICATOR_MODEL_ID, api_key: os.environ/ADJUDICATOR_API_KEY}
+general_settings:
+  master_key: os.environ/LITELLM_MASTER_KEY

@@ -1,0 +1,24 @@
+name: first-fleet-replication
+objective: Run one deterministic Core-Wasm module as 64 ants (SVE-ANT-1..64) across the fleet anthills and confirm every house returns the identical output hash.
+owner: human-operator
+data_class: external
+complexity: low
+risk: low
+priority: 20
+max_cost_usd: 0.5
+constraints:
+  - Ants only execute the approved module in the bounded sandbox; no network, files or deployment.
+  - The verifier compares sealed output hashes and names every house that disagrees.
+stages:
+  - id: anthill
+    ants:
+      - class: ant
+        count: 64
+        objective: Execute the demo module on the shared input and report the output hash.
+        attempt_key: fleet:replication-demo
+        wasm: {module_sha256: f84e50147c9a667745931c544983e870dc18ce40a4889d2181efb38dadd0ea05, input: {probe: fleet-replication}}
+  - id: replication-verification
+    ants:
+      - class: verifier
+        objective: Compare all sealed ant output_sha256 values; any disagreement is a negative result naming the house.
+        attempt_key: fleet:replication-verification

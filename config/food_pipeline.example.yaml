@@ -1,0 +1,52 @@
+# SVE Colony v0.5 food-intelligence pipeline.
+# Embeddings/retrieval propose neighborhoods. They never prove equivalence or truth.
+chunking:
+  target_chars: 5200
+  overlap_chars: 700
+  max_file_bytes: 268435456       # legacy fallback
+  max_text_file_bytes: 268435456
+  max_pdf_bytes: 2147483648       # large PDF originals; pdftotext streams them
+  max_archive_member_bytes: 33554432
+  max_archive_text_bytes: 268435456
+  text_extensions: [.md,.txt,.rs,.py,.m,.tex,.toml,.yaml,.yml,.json,.sql,.wit,.tla,.cfg,.sh,.html,.js,.css,.csv,.cpp,.cc,.c,.h,.hpp]
+
+vector_store:
+  kind: qdrant
+  url: ${QDRANT_URL:-http://qdrant:6333}
+  collection: sve-food-bge-m3-v1  # tie collection to embedding model/version; use a new collection when the model changes
+  distance: Cosine
+
+embedding:
+  backend: ollama            # ollama | openai_compatible
+  base_url: ${OLLAMA_URL:-http://ollama:11434}
+  model: ${LOCAL_EMBED_MODEL:-bge-m3}  # example only; benchmark on your corpus
+  batch_size: 16
+
+retrieval:
+  vector_top_k: 18
+  lexical_top_k: 18
+  final_top_k: 16
+  rrf_k: 60
+  adjacent_chunks: 1
+
+local_deliberation:
+  enabled: true
+  backend: ollama            # ollama | openai_compatible
+  base_url: ${OLLAMA_URL:-http://ollama:11434}
+  model: ${LOCAL_CHAT_MODEL:-qwen3:8b}  # example only; replace for your hardware
+  temperature: 0.15
+  max_context_chars: 42000
+  stages: [reader, critic, historian, synthesizer]
+
+escalation:
+  create_review_task_on_contradiction: true
+  create_review_task_if_importance_gte: 0.80
+  create_review_task_if_uncertainty_gte: 0.45
+  create_build_tasks: true
+  max_generated_tasks_per_session: 8
+
+originals:
+  retain_original_binary: true
+  require_source_refs: true
+  preserve_pdf_page_locator: true
+  never_replace_original_with_summary: true

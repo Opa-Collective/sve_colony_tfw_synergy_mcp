@@ -1,0 +1,30 @@
+name: weekly-hive-feedback-candidate
+objective: Produce a bounded candidate for improving Hive routing, protocol adherence, reliability, or code size from retained outcomes; never modify or promote the runtime automatically.
+owner: human-operator
+data_class: external
+complexity: normal
+risk: high
+priority: 5
+max_cost_usd: 2
+schedule: {interval_hours: 168, candidate_only: true}
+constraints:
+  - Analyze retained claims and exact result artifacts only.
+  - Generate an advisory candidate; do not edit, deploy, accept, or promote anything.
+  - Preserve failed and inconclusive attempts and propose measurable falsifiers.
+stages:
+  - id: feedback-analysis
+    ants:
+      - class: historian
+        objective: Summarize recurring outcomes, retries, unchecked work, and negative results with exact references.
+        attempt_key: feedback:weekly-history
+      - class: janitor
+        objective: Propose the smallest reliability or simplification candidate supported by retained evidence.
+        attempt_key: feedback:weekly-simplification
+      - class: warden
+        objective: Find safety, authority, privacy, and reward-hacking risks in the proposed feedback direction.
+        attempt_key: feedback:weekly-risk
+  - id: feedback-verification
+    ants:
+      - class: verifier
+        objective: Independently verify the feedback candidate and provide reproducible checks before any human-authorized implementation.
+        attempt_key: feedback:weekly-verification

@@ -1,0 +1,9 @@
+# Run on PaperclipAI. Replace example VPN address and install a pinned host key.
+ssh_target: foodbackup@100.64.0.11
+ssh_port: 22
+identity_file: /etc/sve-food/replica_ed25519
+known_hosts_file: /etc/sve-food/known_hosts
+primary_snapshot_dir: /opt/sve-colony/backups/food
+replica_release_dir: /opt/sve-colony
+replica_config: config/colony.yaml
+download_dir: /opt/sve-colony/backups/incoming-food

@@ -1,0 +1,34 @@
+[
+  {
+    "preset": "colony.example.yaml",
+    "init": "pass",
+    "validate": "pass",
+    "compose_all_profiles": "pass",
+    "human_secret_scoping": "pass",
+    "provider_calls": 0
+  },
+  {
+    "preset": "colony.contabo.example.yaml",
+    "init": "pass",
+    "validate": "pass",
+    "compose_all_profiles": "pass",
+    "human_secret_scoping": "pass",
+    "provider_calls": 0
+  },
+  {
+    "preset": "colony.api-only.example.yaml",
+    "init": "pass",
+    "validate": "pass",
+    "compose_all_profiles": "pass",
+    "human_secret_scoping": "pass",
+    "provider_calls": 0
+  },
+  {
+    "preset": "colony.mac-inference.example.yaml",
+    "init": "pass",
+    "validate": "pass",
+    "compose_all_profiles": "pass",
+    "human_secret_scoping": "pass",
+    "provider_calls": 0
+  }
+]

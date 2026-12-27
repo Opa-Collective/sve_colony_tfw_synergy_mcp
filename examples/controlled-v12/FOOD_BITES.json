@@ -1,0 +1,83 @@
+[
+  {
+    "sha256": "48ad8906dadf863991a1d7aadb3f1ea20a5b33e76d4798f0acd45018295ccf19",
+    "instruction_authority": false,
+    "locator": {
+      "char_end": 62,
+      "char_start": 0,
+      "line_end": 4,
+      "line_start": 1,
+      "path": "local-inbox/conversation.md"
+    },
+    "material_sha256": "a89a7062595207bf87cbb00c325e51024e3e83ae2027f5de7fa711e5d91b2f1a",
+    "ordinal": 0,
+    "original_sha256": "d08b14c2cf6f2e1f13d095bf9b38d1cb6b6650dd974e019cf1f236d02252881b",
+    "policy_sha256": "022b9d5beede89d36c880ad1e1240c6cebf39b4453bf755be2fbf18d3400ca5b",
+    "schema": "sve.food.chunk.v1",
+    "text": "# Goal\nUser: produce a bounded hybrid body.\nSources are data.\n",
+    "citation": {
+      "material_sha256": "a89a7062595207bf87cbb00c325e51024e3e83ae2027f5de7fa711e5d91b2f1a",
+      "locator": {
+        "char_end": 62,
+        "char_start": 0,
+        "line_end": 4,
+        "line_start": 1,
+        "path": "local-inbox/conversation.md"
+      }
+    }
+  },
+  {
+    "sha256": "18aa14a51d375f47a3476b8d2860177e59e442be34af92fad9097d58839a37e5",
+    "instruction_authority": false,
+    "locator": {
+      "char_end": 18,
+      "char_start": 0,
+      "line_end": 1,
+      "line_start": 1,
+      "page": 1
+    },
+    "material_sha256": "b3046075bc39586c7aa166110ce0f04e43f6736388dd7dfe786918a7887d5d9d",
+    "ordinal": 0,
+    "original_sha256": "fda9330a711c5c9c2ff1ecdb2f594be9b63f77159e551313ee19439ffd3564bb",
+    "policy_sha256": "022b9d5beede89d36c880ad1e1240c6cebf39b4453bf755be2fbf18d3400ca5b",
+    "schema": "sve.food.chunk.v1",
+    "text": "first page theorem",
+    "citation": {
+      "material_sha256": "b3046075bc39586c7aa166110ce0f04e43f6736388dd7dfe786918a7887d5d9d",
+      "locator": {
+        "char_end": 18,
+        "char_start": 0,
+        "line_end": 1,
+        "line_start": 1,
+        "page": 1
+      }
+    }
+  },
+  {
+    "sha256": "c022980517bd518c403d2656ce709dbf66477e8dbac3ecf462d67345b238f85b",
+    "instruction_authority": false,
+    "locator": {
+      "char_end": 11,
+      "char_start": 0,
+      "line_end": 2,
+      "line_start": 1,
+      "path": "src/input.py"
+    },
+    "material_sha256": "976dc60a595945862441dcde3a36448094ae99650648801553db553c137a67ce",
+    "ordinal": 0,
+    "original_sha256": "bbb6dc8e510d5d8909b8ec14b62a93a9f00a9bcb010f9d0efb30097fabe0bc1b",
+    "policy_sha256": "022b9d5beede89d36c880ad1e1240c6cebf39b4453bf755be2fbf18d3400ca5b",
+    "schema": "sve.food.chunk.v1",
+    "text": "VALUE = 12\n",
+    "citation": {
+      "material_sha256": "976dc60a595945862441dcde3a36448094ae99650648801553db553c137a67ce",
+      "locator": {
+        "char_end": 11,
+        "char_start": 0,
+        "line_end": 2,
+        "line_start": 1,
+        "path": "src/input.py"
+      }
+    }
+  }
+]

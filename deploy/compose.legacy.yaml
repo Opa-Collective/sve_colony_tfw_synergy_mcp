@@ -1,0 +1,147 @@
+name: sve-colony
+services:
+  postgres:
+    image: postgres:17-bookworm
+    profiles: [core]
+    environment:
+      POSTGRES_USER: colony
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD}
+      POSTGRES_DB: colony
+    volumes: [pgdata:/var/lib/postgresql/data]
+    healthcheck: {test: ["CMD-SHELL", "pg_isready -U colony -d colony"], interval: 5s, timeout: 3s, retries: 20}
+    ports: ["${POSTGRES_BIND_HOST:-127.0.0.1}:5432:5432"]
+    restart: unless-stopped
+
+  nats:
+    image: nats:2-alpine
+    profiles: [core]
+    command: ["-js", "-sd", "/data"]
+    volumes: [natsdata:/data]
+    restart: unless-stopped
+
+  colony-api:
+    build: .
+    profiles: [core]
+    environment:
+      DATABASE_URL: ${DATABASE_URL}
+      COLONY_API_TOKEN: ${COLONY_API_TOKEN}
+      COLONY_BIND: 0.0.0.0:8080
+      COLONY_ARTIFACT_ROOT: /var/lib/colony/artifacts
+      COLONY_UI_ROOT: /opt/colony/ui
+      RUST_LOG: colony_api=info,tower_http=info
+    volumes: [artifacts:/var/lib/colony/artifacts]
+    ports: ["${COLONY_BIND_HOST:-127.0.0.1}:8080:8080"]
+    depends_on: {postgres: {condition: service_healthy}}
+    restart: unless-stopped
+
+  colony-worker:
+    build: .
+    profiles: [worker]
+    command: ["colony-worker"]
+    environment:
+      COLONY_API_URL: ${COLONY_API_URL}
+      COLONY_API_TOKEN: ${COLONY_API_TOKEN}
+      COLONY_WORKER_ID: ${COLONY_WORKER_ID}
+      COLONY_WORKER_ROLES: ${COLONY_WORKER_ROLES}
+      RUST_LOG: colony_worker=info
+    restart: unless-stopped
+
+  llm-agent:
+    build: {context: ., dockerfile: Dockerfile.agent}
+    profiles: [agent]
+    environment:
+      COLONY_API_URL: ${COLONY_API_URL}
+      COLONY_API_TOKEN: ${COLONY_API_TOKEN}
+      COLONY_WORKER_ID: ${COLONY_WORKER_ID:-llm-agent-1}
+      COLONY_AGENT_ROLES: ${COLONY_AGENT_ROLES:-digestor,scout,architect,historian,verifier,warden}
+      COLONY_MODELS_CONFIG: /app/config/models.yaml
+      LLM_GATEWAY_URL: ${LLM_GATEWAY_URL}
+      LITELLM_MASTER_KEY: ${LITELLM_MASTER_KEY}
+    volumes: ["./config/models.yaml:/app/config/models.yaml:ro"]
+    restart: unless-stopped
+
+  consortium-worker:
+    build: {context: ., dockerfile: Dockerfile.agent}
+    profiles: [consortium]
+    command: ["python3", "/app/consortium_worker.py", "--config", "/app/config/consortium.yaml"]
+    environment:
+      COLONY_API_URL: ${COLONY_API_URL}
+      COLONY_API_TOKEN: ${COLONY_API_TOKEN}
+      COLONY_WORKER_ID: ${COLONY_CONSORTIUM_WORKER_ID:-consortium-worker-1}
+      LLM_GATEWAY_URL: ${LLM_GATEWAY_URL}
+      LITELLM_MASTER_KEY: ${LITELLM_MASTER_KEY}
+    volumes: ["./config/consortium.yaml:/app/config/consortium.yaml:ro"]
+    restart: unless-stopped
+
+  litellm:
+    image: ${LITELLM_IMAGE:-ghcr.io/berriai/litellm:main-latest}
+    profiles: [llm]
+    command: ["--config", "/app/config.yaml", "--port", "4000"]
+    env_file: [.env]
+    volumes: ["./config/litellm.yaml:/app/config.yaml:ro"]
+    ports: ["${LITELLM_BIND_HOST:-127.0.0.1}:4000:4000"]
+    restart: unless-stopped
+
+  qdrant:
+    image: ${QDRANT_IMAGE:-qdrant/qdrant:latest}
+    profiles: [knowledge]
+    volumes: [qdrantdata:/qdrant/storage]
+    ports: ["${QDRANT_BIND_HOST:-127.0.0.1}:6333:6333"]
+    restart: unless-stopped
+
+  ollama:
+    image: ${OLLAMA_IMAGE:-ollama/ollama:latest}
+    profiles: [local-llm]
+    environment:
+      OLLAMA_HOST: 0.0.0.0:11434
+      OLLAMA_KEEP_ALIVE: ${OLLAMA_KEEP_ALIVE:-30m}
+    volumes: [ollamadata:/root/.ollama]
+    ports: ["${OLLAMA_BIND_HOST:-127.0.0.1}:11434:11434"]
+    restart: unless-stopped
+
+  food-intelligence:
+    build: {context: ., dockerfile: Dockerfile.intelligence}
+    profiles: [intelligence]
+    command: ["python3","/app/tools/food_intelligence.py","daemon","--config","/app/config/food_pipeline.yaml"]
+    environment:
+      DATABASE_URL: ${DATABASE_URL}
+      COLONY_API_URL: ${COLONY_API_URL}
+      COLONY_API_TOKEN: ${COLONY_API_TOKEN}
+      QDRANT_URL: ${QDRANT_URL:-http://qdrant:6333}
+      OLLAMA_URL: ${OLLAMA_URL:-http://ollama:11434}
+      FOOD_AUTO_DIGEST: ${FOOD_AUTO_DIGEST:-1}
+      FOOD_AUTO_CREATE_TASKS: ${FOOD_AUTO_CREATE_TASKS:-0}
+    volumes:
+      - artifacts:/var/lib/colony/artifacts
+      - ./config/food_pipeline.yaml:/app/config/food_pipeline.yaml:ro
+    restart: unless-stopped
+
+  code-agent:
+    build: {context: ., dockerfile: Dockerfile.code-agent}
+    profiles: [code-agent]
+    environment:
+      COLONY_API_URL: ${COLONY_API_URL}
+      COLONY_API_TOKEN: ${COLONY_API_TOKEN}
+      COLONY_WORKER_ID: ${COLONY_CODE_WORKER_ID:-code-builder-1}
+      COLONY_PROJECTS_ROOT: /workspace/projects
+      COLONY_MODELS_CONFIG: /app/config/models.yaml
+      COLONY_BUILDER_MODEL: ${COLONY_BUILDER_MODEL:-strong-code}
+      LLM_GATEWAY_URL: ${LLM_GATEWAY_URL}
+      LITELLM_MASTER_KEY: ${LITELLM_MASTER_KEY}
+    volumes:
+      - ${COLONY_PROJECTS_ROOT_HOST:-./projects}:/workspace/projects:ro
+      - ./config/models.yaml:/app/config/models.yaml:ro
+    restart: unless-stopped
+
+  janitor:
+    build: {context: ., dockerfile: Dockerfile.maintenance}
+    profiles: [janitor]
+    environment:
+      COLONY_API_URL: ${COLONY_API_URL}
+      COLONY_API_TOKEN: ${COLONY_API_TOKEN}
+    volumes:
+      - ${COLONY_PROJECTS_ROOT_HOST:-./projects}:/workspace/projects:ro
+      - ./config/maintenance.yaml:/app/config/maintenance.yaml:ro
+    command: ["python3","/app/tools/janitor_optimizer.py","scan","--path","/workspace/projects","--config","/app/config/maintenance.yaml"]
+
+volumes: {pgdata: {}, natsdata: {}, artifacts: {}, qdrantdata: {}, ollamadata: {}}

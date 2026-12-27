@@ -1,0 +1,32 @@
+version: 1
+role:
+  name: janitor
+  objective: >-
+    Simplify code, documentation and configuration while preserving intended behavior,
+    public interfaces, evidence, provenance and tests. Prefer deletion, reuse, clearer names,
+    smaller modules and fewer moving parts. Do not hide complexity by weakening tests.
+repo_relpath: null
+complexity: normal
+risk: medium
+priority: -5
+max_cost_usd: 3.0
+constraints:
+  - no semantic behavior change unless explicitly requested
+  - never weaken/remove a failing test merely to make a candidate pass
+  - do not delete negative results, provenance, source references or migration history
+  - new dependencies require explicit justification and verifier approval
+  - preserve backward compatibility unless the goal explicitly authorizes a break
+  - prefer DRY only when abstraction is clearer than duplication; avoid abstraction for abstraction's sake
+acceptance:
+  - existing functional/invariant tests pass
+  - measurable performance is statistically non-inferior under the project gate
+  - dependency count does not increase without justification
+  - duplicate_line_ratio does not increase
+  - large_file_count does not increase unless decomposition would reduce clarity
+  - canonical history remains intact
+gate:
+  metrics:
+    duplicate_line_ratio: {mode: no_increase, tolerance: 0.0}
+    dependency_entries: {mode: no_increase, tolerance: 0.0}
+    large_file_count: {mode: no_increase, tolerance: 0.0}
+    code_nonblank_lines: {mode: no_increase, tolerance: 0.05}

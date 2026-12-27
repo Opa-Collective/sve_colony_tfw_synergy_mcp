@@ -1,0 +1,39 @@
+name: e36-bridge-final-verification
+owner: human-operator
+data_class: external
+complexity: high
+risk: low
+priority: 42
+max_cost_usd: 3.0
+objective: Build one evidence-typed E36/E37 candidate from the exact recovery report and subject it to a genuinely independent three-family verification quorum.
+constraints:
+- DeepSeek direct and OpenRouter count as one family.
+- Verification families must differ from the candidate builder family and from each other.
+- Executable exact gates outrank LLM consensus.
+- No projection, discarded residue, classical matrix solver core or preterminal materialization.
+- Keep theorem, executable gate, hypothesis, negative result and missing experiment distinct.
+stages:
+- id: candidate
+  tails: false
+  quorum: 1
+  ants:
+  - class: architect
+    models: [deepseek-pro]
+    objective: Assemble the smallest candidate ledger from the supplied report; reconcile the separable-flush no-go with the exact ordered transported flush and expose every unproved claim.
+    attempt_key: e36v:deepseek:candidate-ledger
+- id: independent_verify
+  tails: false
+  quorum: 3
+  ants:
+  - class: verifier
+    models: [claude-review]
+    objective: Verify all retained algebraic identities and reject projection, discarded residue, hidden materialization and unsupported solver claims.
+    attempt_key: e36v:anthropic:algebra
+  - class: verifier
+    models: [openai-reasoning]
+    objective: Independently falsify the candidate and classify theorem, executable gate, hypothesis, rejected route and missing hard-matrix evidence.
+    attempt_key: e36v:openai:falsifier
+  - class: verifier
+    models: [gemini-pro]
+    objective: Verify complexity, bridge and fiber counts, freshness/closure contracts and the cheapest next decisive experiment.
+    attempt_key: e36v:google:complexity

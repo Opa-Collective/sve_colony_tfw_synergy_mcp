@@ -1,0 +1,51 @@
+name: sve-tfw-paperclip-food-replica
+services:
+  food-mcp:
+    build:
+      context: .
+      dockerfile: Dockerfile.integration
+    user: 0:0
+    profiles:
+    - food-mcp
+    env_file:
+    - path: runtime/food-mcp.env
+      format: raw
+    command:
+    - python
+    - -m
+    - sve_runtime.food_cli
+    - mcp
+    environment:
+      SVE_IN_CONTAINER: '1'
+      SVE_STATE_DIR: /state
+      SVE_CONFIG: /app/config/colony.yaml
+      FOOD_USAGE_DIR: /usage
+    volumes:
+    - ./config/colony.yaml:/app/config/colony.yaml:ro
+    - ./data/food-replica:/state:ro
+    - ./data/food-usage:/usage
+    ports:
+    - 127.0.0.1:8091:8091
+    restart: unless-stopped
+    init: true
+    security_opt:
+    - no-new-privileges:true
+    cap_drop:
+    - ALL
+    pids_limit: 128
+    mem_limit: 2g
+    cpus: 2
+    logging:
+      driver: json-file
+      options:
+        max-size: 10m
+        max-file: '3'
+    healthcheck:
+      test:
+      - CMD
+      - python
+      - -c
+      - import urllib.request; urllib.request.urlopen('http://127.0.0.1:8091/healthz',timeout=3)
+      interval: 15s
+      timeout: 5s
+      retries: 12

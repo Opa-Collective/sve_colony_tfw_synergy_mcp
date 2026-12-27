@@ -1,0 +1,15 @@
+colony_user: colony
+colony_root: /opt/sve-colony
+colony_repo_local_path: "{{ playbook_dir }}/.."
+colony_api_url: "http://10.44.0.10:8080"
+colony_api_token: "REPLACE_VIA_VAULT_OR_SOPS"
+postgres_password: "REPLACE_VIA_VAULT_OR_SOPS"
+colony_bind_host: "127.0.0.1"
+postgres_bind_host: "127.0.0.1"
+qdrant_bind_host: "127.0.0.1"
+ollama_bind_host: "127.0.0.1"
+litellm_bind_host: "127.0.0.1"
+litellm_master_key: "REPLACE_VIA_VAULT_OR_SOPS"
+local_llm_base_url: "http://10.44.0.23:11434/v1"
+llm_gateway_url: "http://10.44.0.23:4000"
+# Put actual paid-provider variables in Ansible Vault/SOPS, not this plaintext example.

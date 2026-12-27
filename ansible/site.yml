@@ -1,0 +1,11 @@
+---
+- name: Deploy SVE x TFW Synergy v1.2 from the local release
+  hosts: all
+  become: true
+  vars:
+    colony_user: colony
+    colony_root: /opt/sve-colony
+    colony_repo_local_path: "{{ playbook_dir }}/.."
+    colony_config_local_path: "{{ playbook_dir }}/../config/colony.yaml"
+    colony_secrets_local_path: "{{ playbook_dir }}/../.env"
+  roles: [base, docker, colony]

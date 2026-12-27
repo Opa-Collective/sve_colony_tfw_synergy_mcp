@@ -1,0 +1,27 @@
+name: first-hive-calibration
+objective: Verify semantic memory reuse, parallel fanout, reciprocal blind-spot tails, and separate verification without changing canonical state.
+owner: human-operator
+data_class: external
+complexity: low
+risk: low
+priority: 20
+max_cost_usd: 1
+constraints:
+  - Read and reason only; do not modify a repository or deploy anything.
+  - Return the exact Hive ant protocol JSON and distinguish checks_run from unchecked.
+stages:
+  - id: independent-probes
+    ants:
+      - class: architect
+        objective: Identify one deliberately unsupported Hive capability and record the bounded negative result.
+        attempt_key: calibration:hive-memory-negative
+        memory_outcome: negative_result
+      - class: historian
+        objective: Inspect the supplied mission context and list the immutable identities needed for later continuation.
+        attempt_key: calibration:hive-continuity
+  - id: independent-verification
+    ants:
+      - class: verifier
+        objective: Verify the sealed fanout and reciprocal tails, and confirm that the prior negative attempt was injected from semantic memory.
+        attempt_key: calibration:hive-memory-negative
+        repeat_rationale: This verifier intentionally rechecks the exact negative attempt to prove retrieval and must not reinterpret it as a new experiment.

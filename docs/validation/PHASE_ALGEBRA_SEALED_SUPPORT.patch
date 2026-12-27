@@ -1,0 +1,426 @@
+# before_sha256 lib.rs b21342fa2dd56a21ba5c2e5e6aed3796e3a57c4cd40a7e3df367c7cd7113dec0
+# after_sha256 lib.rs cb4d3885c1056e918e5c285784b76b88890e7101bd06413b62a5529654cdac71
+# new_sha256 active_support.rs e3844e4de34fad17928caeab02955979a307cd8bc91a0329eb5fa7a5da349fb6
+# new_sha256 tests/active_support.rs 66adf9eed6fca2f29917f54a4d34284ca7e2aff55020bfcb7385ade14fb2b3b6
+
+diff --git a/projects/phase_algebra_engine/experiments/E42-rectangular-streaming/src/lib.rs b/projects/phase_algebra_engine/experiments/E42-rectangular-streaming/src/lib.rs
+--- a/projects/phase_algebra_engine/experiments/E42-rectangular-streaming/src/lib.rs
++++ b/projects/phase_algebra_engine/experiments/E42-rectangular-streaming/src/lib.rs
+@@ -1,3 +1,4 @@
++pub mod active_support;
+ pub mod beat2;
+ pub mod beat4;
+ pub mod certificate;
+
+diff --git a/projects/phase_algebra_engine/experiments/E42-rectangular-streaming/src/active_support.rs b/projects/phase_algebra_engine/experiments/E42-rectangular-streaming/src/active_support.rs
+new file mode 100644
+index 0000000..a5a5309
+--- /dev/null
++++ b/projects/phase_algebra_engine/experiments/E42-rectangular-streaming/src/active_support.rs
+@@ -0,0 +1,243 @@
++use crate::cl11::Absolute;
++
++#[derive(Clone, Copy, Debug, Eq, PartialEq)]
++pub struct FrameBinding {
++    pub absolute: Absolute,
++    pub frame_digest: u64,
++    pub epoch: u64,
++}
++
++#[derive(Clone, Copy, Debug, Eq, PartialEq)]
++pub enum SupportState {
++    Active,
++    Frozen { cluster: usize },
++}
++
++#[derive(Clone, Debug, Eq, PartialEq)]
++pub struct BilateralSupport {
++    pub left: Vec<usize>,
++    pub right: Vec<usize>,
++}
++
++impl BilateralSupport {
++    pub fn new(left: Vec<usize>, right: Vec<usize>) -> Self {
++        Self { left, right }
++    }
++}
++
++#[derive(Clone, Copy, Debug, Eq, PartialEq)]
++pub enum ActionKind {
++    Physical,
++    ClusterGauge { cluster: usize },
++}
++
++#[derive(Clone, Debug, Eq, PartialEq)]
++pub struct TargetWordSupport {
++    pub semantic: BilateralSupport,
++    pub primitives: Vec<BilateralSupport>,
++    pub opened_bridges: Vec<usize>,
++    pub closed_bridges: Vec<usize>,
++    pub kind: ActionKind,
++}
++
++#[derive(Clone, Debug, Eq, PartialEq)]
++pub struct SealedCluster {
++    pub id: usize,
++    pub support: BilateralSupport,
++    pub sealed_at: FrameBinding,
++}
++
++#[derive(Clone, Debug, Eq, PartialEq)]
++pub struct SealedSupportReceipt {
++    rows: usize,
++    columns: usize,
++    binding: FrameBinding,
++    left: Vec<SupportState>,
++    right: Vec<SupportState>,
++    clusters: Vec<SealedCluster>,
++}
++
++impl SealedSupportReceipt {
++    pub fn new(rows: usize, columns: usize, binding: FrameBinding) -> Self {
++        Self {
++            rows,
++            columns,
++            binding,
++            left: vec![SupportState::Active; rows],
++            right: vec![SupportState::Active; columns],
++            clusters: Vec::new(),
++        }
++    }
++
++    pub fn binding(&self) -> FrameBinding {
++        self.binding
++    }
++
++    pub fn left_state(&self, axis: usize) -> SupportState {
++        self.left[axis]
++    }
++
++    pub fn right_state(&self, axis: usize) -> SupportState {
++        self.right[axis]
++    }
++
++    pub fn clusters(&self) -> &[SealedCluster] {
++        &self.clusters
++    }
++
++    pub fn seal_cluster(
++        &mut self,
++        expected: FrameBinding,
++        next_frame_digest: u64,
++        support: BilateralSupport,
++    ) -> FrameBinding {
++        self.assert_binding(expected);
++        self.assert_bilateral_cluster(&support);
++        self.assert_active(&support, "cluster seal touches frozen support");
++
++        let next = FrameBinding {
++            absolute: expected.absolute,
++            frame_digest: next_frame_digest,
++            epoch: expected
++                .epoch
++                .checked_add(1)
++                .expect("support epoch overflow"),
++        };
++        let id = self.clusters.len();
++        for &axis in &support.left {
++            self.left[axis] = SupportState::Frozen { cluster: id };
++        }
++        for &axis in &support.right {
++            self.right[axis] = SupportState::Frozen { cluster: id };
++        }
++        self.clusters.push(SealedCluster {
++            id,
++            support,
++            sealed_at: next,
++        });
++        self.binding = next;
++        next
++    }
++
++    pub fn invalidate_for_stream_update(
++        self,
++        expected: FrameBinding,
++        next_frame_digest: u64,
++    ) -> FrameBinding {
++        self.assert_binding(expected);
++        FrameBinding {
++            absolute: expected.absolute,
++            frame_digest: next_frame_digest,
++            epoch: expected
++                .epoch
++                .checked_add(1)
++                .expect("support epoch overflow"),
++        }
++    }
++
++    pub fn validate_target_word(&self, expected: FrameBinding, word: &TargetWordSupport) {
++        self.assert_binding(expected);
++        self.assert_support(&word.semantic, "semantic support");
++        assert_sorted_unique(&word.opened_bridges, "opened bridge ids");
++        assert_sorted_unique(&word.closed_bridges, "closed bridge ids");
++        assert_eq!(
++            word.opened_bridges, word.closed_bridges,
++            "target word leaves an open bridge"
++        );
++        for primitive in &word.primitives {
++            self.assert_support(primitive, "primitive support");
++            assert!(
++                primitive
++                    .left
++                    .iter()
++                    .all(|axis| word.semantic.left.binary_search(axis).is_ok())
++                    && primitive.right.iter().all(|axis| word
++                        .semantic
++                        .right
++                        .binary_search(axis)
++                        .is_ok()),
++                "primitive support escapes semantic support"
++            );
++        }
++
++        let supports = std::iter::once(&word.semantic).chain(&word.primitives);
++        match word.kind {
++            ActionKind::Physical => {
++                for support in supports {
++                    self.assert_active(support, "physical action touches frozen support");
++                }
++            }
++            ActionKind::ClusterGauge { cluster } => {
++                assert!(cluster < self.clusters.len(), "unknown frozen cluster");
++                for support in supports {
++                    assert!(
++                        support
++                            .left
++                            .iter()
++                            .all(|&axis| { self.left[axis] == SupportState::Frozen { cluster } })
++                            && support.right.iter().all(|&axis| {
++                                self.right[axis] == SupportState::Frozen { cluster }
++                            }),
++                        "cluster gauge escapes frozen cluster"
++                    );
++                }
++            }
++        }
++    }
++
++    fn assert_binding(&self, expected: FrameBinding) {
++        assert_eq!(
++            expected.absolute, self.binding.absolute,
++            "stale absolute chart"
++        );
++        assert_eq!(expected.epoch, self.binding.epoch, "stale support epoch");
++        assert_eq!(
++            expected.frame_digest, self.binding.frame_digest,
++            "stale frame digest"
++        );
++    }
++
++    fn assert_bilateral_cluster(&self, support: &BilateralSupport) {
++        self.assert_support(support, "cluster support");
++        assert!(!support.left.is_empty(), "cannot seal an empty cluster");
++        assert_eq!(
++            support.left.len(),
++            support.right.len(),
++            "bilateral cluster cardinality mismatch"
++        );
++    }
++
++    fn assert_support(&self, support: &BilateralSupport, name: &str) {
++        assert_sorted_unique(&support.left, name);
++        assert_sorted_unique(&support.right, name);
++        assert!(
++            support.left.iter().all(|&axis| axis < self.rows),
++            "{name} has an out-of-range left axis"
++        );
++        assert!(
++            support.right.iter().all(|&axis| axis < self.columns),
++            "{name} has an out-of-range right axis"
++        );
++    }
++
++    fn assert_active(&self, support: &BilateralSupport, message: &str) {
++        assert!(
++            support
++                .left
++                .iter()
++                .all(|&axis| self.left[axis] == SupportState::Active)
++                && support
++                    .right
++                    .iter()
++                    .all(|&axis| self.right[axis] == SupportState::Active),
++            "{message}"
++        );
++    }
++}
++
++fn assert_sorted_unique(values: &[usize], name: &str) {
++    assert!(
++        values.windows(2).all(|pair| pair[0] < pair[1]),
++        "{name} must be sorted and unique"
++    );
++}
+
+diff --git a/projects/phase_algebra_engine/experiments/E42-rectangular-streaming/tests/active_support.rs b/projects/phase_algebra_engine/experiments/E42-rectangular-streaming/tests/active_support.rs
+new file mode 100644
+index 0000000..3041918
+--- /dev/null
++++ b/projects/phase_algebra_engine/experiments/E42-rectangular-streaming/tests/active_support.rs
+@@ -0,0 +1,155 @@
++use ndarray::{array, Array2};
++use phase_algebra_rectangular_streaming::{
++    active_support::{
++        ActionKind, BilateralSupport, FrameBinding, SealedSupportReceipt, SupportState,
++        TargetWordSupport,
++    },
++    cl11::Absolute,
++};
++use std::panic::catch_unwind;
++
++fn binding(frame_digest: u64, epoch: u64) -> FrameBinding {
++    FrameBinding {
++        absolute: Absolute::EInf,
++        frame_digest,
++        epoch,
++    }
++}
++
++fn word(axes: &[usize], bridge: usize, kind: ActionKind) -> TargetWordSupport {
++    let support = BilateralSupport::new(axes.to_vec(), axes.to_vec());
++    TargetWordSupport {
++        semantic: support.clone(),
++        primitives: vec![support],
++        opened_bridges: vec![bridge],
++        closed_bridges: vec![bridge],
++        kind,
++    }
++}
++
++#[test]
++fn frozen_mode_is_bit_identical_while_active_pair_moves() {
++    let start = binding(10, 0);
++    let mut receipt = SealedSupportReceipt::new(3, 3, start);
++    let current = receipt.seal_cluster(start, 11, BilateralSupport::new(vec![0], vec![0]));
++    let mut carrier: Array2<f64> = array![[8.0, 1.0, 2.0], [3.0, 5.0, 7.0], [4.0, 6.0, 9.0]];
++    let frozen: Vec<_> = carrier
++        .row(0)
++        .iter()
++        .chain(carrier.column(0).iter())
++        .map(|value| f64::to_bits(*value))
++        .collect();
++    receipt.validate_target_word(current, &word(&[1, 2], 4, ActionKind::Physical));
++    carrier.swap((1, 1), (2, 2));
++    carrier.swap((1, 2), (2, 1));
++    let after: Vec<_> = carrier
++        .row(0)
++        .iter()
++        .chain(carrier.column(0).iter())
++        .map(|value| f64::to_bits(*value))
++        .collect();
++    assert_eq!(after, frozen);
++}
++
++#[test]
++fn frozen_touch_is_rejected_before_mutation() {
++    let start = binding(20, 0);
++    let mut receipt = SealedSupportReceipt::new(3, 3, start);
++    let current = receipt.seal_cluster(start, 21, BilateralSupport::new(vec![0], vec![0]));
++    let carrier = Array2::<f64>::eye(3);
++    let before = carrier.clone();
++    let result = catch_unwind(|| {
++        receipt.validate_target_word(current, &word(&[0, 1], 0, ActionKind::Physical));
++    });
++    assert!(result.is_err());
++    assert_eq!(carrier, before);
++}
++
++#[test]
++fn seals_are_monotone_across_epochs() {
++    let e0 = binding(30, 7);
++    let mut receipt = SealedSupportReceipt::new(3, 3, e0);
++    let e1 = receipt.seal_cluster(e0, 31, BilateralSupport::new(vec![0], vec![0]));
++    let e2 = receipt.seal_cluster(e1, 32, BilateralSupport::new(vec![1], vec![1]));
++    assert_eq!((e1.epoch, e2.epoch), (8, 9));
++    assert_eq!(receipt.left_state(0), SupportState::Frozen { cluster: 0 });
++    assert_eq!(receipt.left_state(1), SupportState::Frozen { cluster: 1 });
++    assert_eq!(receipt.left_state(2), SupportState::Active);
++}
++
++#[test]
++fn stale_digest_and_epoch_are_rejected() {
++    let current = binding(40, 2);
++    let receipt = SealedSupportReceipt::new(2, 2, current);
++    assert!(catch_unwind(|| {
++        receipt.validate_target_word(binding(39, 2), &word(&[0, 1], 0, ActionKind::Physical));
++    })
++    .is_err());
++    assert!(catch_unwind(|| {
++        receipt.validate_target_word(binding(40, 1), &word(&[0, 1], 0, ActionKind::Physical));
++    })
++    .is_err());
++    let mut other_absolute = current;
++    other_absolute.absolute = Absolute::E0;
++    assert!(catch_unwind(|| {
++        receipt.validate_target_word(other_absolute, &word(&[0, 1], 0, ActionKind::Physical));
++    })
++    .is_err());
++}
++
++#[test]
++#[should_panic(expected = "bilateral cluster cardinality mismatch")]
++fn mismatched_left_right_cluster_is_rejected() {
++    let current = binding(50, 0);
++    let mut receipt = SealedSupportReceipt::new(3, 4, current);
++    receipt.seal_cluster(current, 51, BilateralSupport::new(vec![0, 1], vec![0]));
++}
++
++#[test]
++fn repeated_cluster_is_sealed_as_one_block_with_internal_gauge_only() {
++    let start = binding(60, 0);
++    let mut receipt = SealedSupportReceipt::new(3, 3, start);
++    let current = receipt.seal_cluster(start, 61, BilateralSupport::new(vec![0, 1], vec![0, 1]));
++    assert_eq!(receipt.clusters().len(), 1);
++    assert_eq!(receipt.left_state(0), SupportState::Frozen { cluster: 0 });
++    assert_eq!(receipt.left_state(1), SupportState::Frozen { cluster: 0 });
++    receipt.validate_target_word(
++        current,
++        &word(&[0, 1], 3, ActionKind::ClusterGauge { cluster: 0 }),
++    );
++    assert!(catch_unwind(|| {
++        receipt.validate_target_word(current, &word(&[0, 1], 3, ActionKind::Physical));
++    })
++    .is_err());
++}
++
++#[test]
++fn target_word_closes_bridge_and_rejects_frozen_target() {
++    let start = binding(70, 0);
++    let mut receipt = SealedSupportReceipt::new(3, 3, start);
++    let current = receipt.seal_cluster(start, 71, BilateralSupport::new(vec![0], vec![0]));
++    receipt.validate_target_word(current, &word(&[1, 2], 9, ActionKind::Physical));
++
++    let mut open = word(&[1, 2], 9, ActionKind::Physical);
++    open.closed_bridges.clear();
++    assert!(catch_unwind(|| receipt.validate_target_word(current, &open)).is_err());
++    assert!(catch_unwind(|| {
++        receipt.validate_target_word(current, &word(&[0], 9, ActionKind::Physical));
++    })
++    .is_err());
++
++    let mut escaped = word(&[1], 9, ActionKind::Physical);
++    escaped.primitives[0] = BilateralSupport::new(vec![1, 2], vec![1]);
++    assert!(catch_unwind(|| receipt.validate_target_word(current, &escaped)).is_err());
++}
++
++#[test]
++fn streaming_epoch_invalidates_previous_authority() {
++    let old = binding(80, 4);
++    let receipt = SealedSupportReceipt::new(2, 2, old);
++    let current = receipt.invalidate_for_stream_update(old, 81);
++    let replacement = SealedSupportReceipt::new(2, 2, current);
++    let active = word(&[0, 1], 2, ActionKind::Physical);
++    assert!(catch_unwind(|| replacement.validate_target_word(old, &active)).is_err());
++    replacement.validate_target_word(current, &active);
++}
+

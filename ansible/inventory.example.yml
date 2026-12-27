@@ -1,0 +1,13 @@
+all:
+  vars:
+    ansible_user: root
+    colony_root: /opt/sve-colony
+  hosts:
+    contabo_core:
+      ansible_host: 100.64.0.10
+      colony_profiles: [core, llm, integration, paperclip, hermes, local-llm]
+      # optional: colony_config_local_path: /absolute/path/contabo.yaml
+    # llm_linux:
+    #   ansible_host: 100.64.0.20
+    #   colony_profiles: [local-llm]
+    #   colony_config_local_path: /absolute/path/llm-linux.yaml
