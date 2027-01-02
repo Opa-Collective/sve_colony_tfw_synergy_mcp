@@ -1,4 +1,4 @@
-"""v1.2 digestion policy. SVE License v6.0."""
+"""v1.2 digestion policy. SVE License v7.0."""
 import re
 from pathlib import Path
 from .config import ConfigError, url

@@ -1,6 +1,6 @@
 """Immutable digestion, bounded bites and CPU lexical search.
 
-SVE License v6.0. Original materials never acquire instruction authority.
+SVE License v7.0. Original materials never acquire instruction authority.
 """
 import base64
 import hashlib

@@ -1,4 +1,4 @@
-"""Authenticated materials and accepted body CLI. SVE License v6.0."""
+"""Authenticated materials and accepted body CLI. SVE License v7.0."""
 import argparse
 import base64
 import hashlib

@@ -3,7 +3,7 @@
 Local TraceStore SQLite is the authority for the body and effect release. A
 PostgreSQL task decision is a reconciled prerequisite, not a distributed commit.
 External services must implement idempotency themselves; ambiguous delivery is
-held for human reconciliation. SVE License v6.0.
+held for human reconciliation. SVE License v7.0.
 """
 import base64
 import hashlib

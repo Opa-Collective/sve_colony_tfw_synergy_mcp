@@ -1,5 +1,5 @@
 """Immutable originals, explicit privacy labels and hybrid input manifests.
-SVE License v6.0. No source text or package grants instruction authority.
+SVE License v7.0. No source text or package grants instruction authority.
 """
 import base64
 import hashlib

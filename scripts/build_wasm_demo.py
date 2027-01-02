@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Build the release's own minimal Core-Wasm SDK example (SVE v5.5)."""
+"""Build the release's own minimal Core-Wasm SDK example (SVE v7.0)."""
 import json
 from pathlib import Path
 import wasmtime

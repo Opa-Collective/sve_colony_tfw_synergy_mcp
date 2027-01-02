@@ -1,13 +1,18 @@
 {
   "release": "SVE × TFW Synergy",
   "version": "1.2.0",
-  "primary_license": "SVE License v6.0",
+  "primary_license": "SVE License v7.0",
   "sve_author": "Dr. Artiom A. Kovnatsky",
   "sve_license": {
-    "source": "https://doi.org/10.5281/zenodo.19373736",
-    "git_blob": "8a6c627b0d897f9b3e21cb5a4b3d84b927416078",
-    "sha256": "732c4f16fe78400f8fe29c3f36d3527fc9b1bd54a9edfda35d6eeaca53a23417",
-    "canonical_registry": "https://zenodo.org/communities/sve",
+    "source": "https://archive.org/details/sve-meta-license-v-7-0",
+    "git_blob": "91533fc2c1622b069616a6c41865cc504d2f1c7d",
+    "sha256": "fbce58a10c745b0205400863645a8c9e2042e6de3043db6bb5df084958a5b1a8",
+    "spdx_identifier": "LicenseRef-SVE-7.0",
+    "signed_pdf_sha256": "34d2d2c8fd4bb9123929dca4a3f284eeef4389d13d38a51a953636098fcd641b",
+    "signed_published_date": "2027-01-02",
+    "status": "in force; covers earlier works",
+    "author_adaptations_until": "2027-03-22 22:22 CET",
+    "canonical_registry": "https://codeberg.org/skovnats/sve-archive/src/branch/master/sve-license-registry",
     "release_registry_record": "not published by this build"
   },
   "sve_baseline": {

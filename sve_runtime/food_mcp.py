@@ -1,7 +1,7 @@
 """Official MCP SDK server: stdio/Streamable HTTP, approved snapshot scopes.
 
 Static service credentials are for private infrastructure, not a public OAuth
-service. SVE License v6.0; modelcontextprotocol/python-sdk is MIT.
+service. SVE License v7.0; modelcontextprotocol/python-sdk is MIT.
 """
 import contextvars
 import hashlib

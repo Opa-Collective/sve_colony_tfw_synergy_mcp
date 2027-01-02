@@ -1,3 +1,7 @@
+# 2027-01-02 — SVE License v7.0
+
+Adopt SVE License v7.0 (LicenseRef-SVE-7.0), signed and published on 2 January 2027 and in force for earlier works too. Author adaptations remain possible until 22 March 2027, 22:22 CET. Signed text: https://archive.org/details/sve-meta-license-v-7-0; registry: https://codeberg.org/skovnats/sve-archive/src/branch/master/sve-license-registry. Update licensing notices and checksums; retain original TFW MIT rights.
+
 # v1.2.0 — SVE × TFW Synergy: Food Digestion
 
 Local/S3-compatible source ingestion with resumable CPU batches and retained source versions; immutable page/file/line-cited chunks; lexical search; approved plan food snapshots; real MCP stdio/Streamable HTTP tools/resources; on-demand LLM/Hermes bites; human original downloads/viewing; verified read-only food backups/restore and pinned-SSH replica refresh. Parser failures retain original bytes as explicitly quarantined opaque materials.

@@ -1,6 +1,6 @@
 # SVE × TFW runtime contract
 
-TFW origin: Sanzhar Aubakirov, https://github.com/saubakirov/trace-first-starter, MIT. Primary SVE integration license: SVE Meta-License v5.5. The new adapter binds TFW continuity to the existing SVE runtime instead of simply shipping a renamed template pack.
+TFW origin: Sanzhar Aubakirov, https://github.com/saubakirov/trace-first-starter, MIT. Primary SVE integration license: SVE License v7.0. The new adapter binds TFW continuity to the existing SVE runtime instead of simply shipping a renamed template pack.
 
 ## One owner for each kind of state
 

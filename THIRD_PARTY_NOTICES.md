@@ -18,7 +18,7 @@ The supplied archive is identified by its own checksum and embedded version; no 
 
 Paperclip: https://github.com/paperclipai/paperclip; Hermes: https://github.com/NousResearch/hermes-agent. They are fetched from pinned upstream commits by the operator. Original licenses/notices remain in those checkouts. Rust/Python/container/model dependencies retain their own licenses. This source archive does not relicense those external projects or their models under SVE. Sources and pins: `docs/dao/v1_2/UPSTREAM_SOURCES.md`, YAML profiles and `Cargo.lock`.
 
-The combined release and new SVE-specific work use SVE License v6.0. The original MIT grant for TFW portions remains available, with its copyright, permission notice and warranty disclaimer intact.
+The combined release and new SVE-specific work use SVE License v7.0. The original MIT grant for TFW portions remains available, with its copyright, permission notice and warranty disclaimer intact.
 
 ## v1.1 Python runtime additions
 
@@ -28,4 +28,4 @@ Pinned distributions and retained license copies are listed in `RUNTIME_DEPENDEN
 
 Model Context Protocol Python SDK and mcp-types 2.3.0: https://github.com/modelcontextprotocol/python-sdk (MIT; original notices retained). boto3/botocore/s3transfer by Amazon Web Services and contributors: https://github.com/boto/boto3 (Apache-2.0; notices retained). These are installed distributions, not copied or relicensed framework implementations. All 38 pinned distributions and retained license files are enumerated in RUNTIME_DEPENDENCIES.json; LICENSE/NOTICE files reside under third_party/runtime-licenses/. Their original rights and native library notices remain applicable.
 
-The food schema/original storage does not relicense ingested documents or software. The immutable TFW source tree remains exactly the supplied MIT starter by Sanzhar Aubakirov, https://github.com/saubakirov/trace-first-starter. New integration work is under the root SVE License v6.0; no upstream endorsement/coauthorship is asserted.
+The food schema/original storage does not relicense ingested documents or software. The immutable TFW source tree remains exactly the supplied MIT starter by Sanzhar Aubakirov, https://github.com/saubakirov/trace-first-starter. New integration work is under the root SVE License v7.0; no upstream endorsement/coauthorship is asserted.

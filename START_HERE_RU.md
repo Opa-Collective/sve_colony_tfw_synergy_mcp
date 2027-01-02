@@ -72,4 +72,4 @@ python3 scripts/check_release.py
 
 Успешный ответ модели не равен проверенному результату. Не выполненная команда должна быть указана как предложение, failure сохраняется как evidence, а interrupted task не запускается повторно до осмотра trace/artifacts/budget.
 
-Лицензия framework-кода: SVE License v6.0. TFW starter и third-party dependencies сохраняют исходные notices и права; см. [LICENSE](LICENSE), [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md) и [PROVENANCE.json](PROVENANCE.json).
+Лицензия framework-кода: SVE License v7.0 (LicenseRef-SVE-7.0), [подписанный текст](https://archive.org/details/sve-meta-license-v-7-0). Подписана и опубликована 2 января 2027 года, действует и для прежних работ; Автор может адаптировать текст до 22 марта 2027 года, 22:22 CET. TFW starter и third-party dependencies сохраняют исходные notices и права; см. [LICENSE](LICENSE), [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md) и [PROVENANCE.json](PROVENANCE.json).

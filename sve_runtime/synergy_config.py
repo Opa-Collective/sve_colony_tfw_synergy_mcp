@@ -1,4 +1,4 @@
-"""v1.1 authority, parser and sandbox policy validation. SVE License v6.0."""
+"""v1.1 authority, parser and sandbox policy validation. SVE License v7.0."""
 import re
 from urllib.parse import urlparse
 from .config import ConfigError, url

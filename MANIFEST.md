@@ -1,6 +1,6 @@
 # SVE × TFW Synergy v1.2.0 release
 
-Primary license: exact SVE License v6.0 root LICENSE. Original TFW starter by Sanzhar Aubakirov: https://github.com/saubakirov/trace-first-starter; all 139 supplied files remain byte-identical under MIT. See PROVENANCE.json and THIRD_PARTY_NOTICES.md.
+Primary license: SVE License v7.0 root LICENSE (LicenseRef-SVE-7.0), exact supplied text with project/copyright fields filled. Signed text: https://archive.org/details/sve-meta-license-v-7-0. Original TFW starter by Sanzhar Aubakirov: https://github.com/saubakirov/trace-first-starter; all 139 supplied files remain byte-identical under MIT. See PROVENANCE.json and THIRD_PARTY_NOTICES.md.
 
 Entrypoints: colony.sh, START_HERE_RU.md, README.md. Complete settings: config/colony*.yaml and digestion.defaults.yaml. Digestion/source/MCP/agent/backup implementations: sve_runtime/food*.py plus materials/sandbox/trace/gateway/worker integration. Core Wasm/SLE/escrow remain in sandbox.py and sle.py.
 

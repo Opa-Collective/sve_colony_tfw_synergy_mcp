@@ -49,8 +49,8 @@ def build(output):
             if p.is_file():
                 paths.append(p)
     license_hash = hashlib.sha256((ROOT / 'LICENSE').read_bytes()).hexdigest()
-    if license_hash != '732c4f16fe78400f8fe29c3f36d3527fc9b1bd54a9edfda35d6eeaca53a23417':
-        raise ValueError('Preserve the required exact SVE License v6.0')
+    if license_hash != 'fbce58a10c745b0205400863645a8c9e2042e6de3043db6bb5df084958a5b1a8':
+        raise ValueError('Preserve the required exact SVE License v7.0 with project/copyright fields filled')
     manifest = ROOT / 'SHA256SUMS'
     manifest.write_text(''.join(hashlib.sha256(p.read_bytes()).hexdigest() + '  ' + p.relative_to(ROOT).as_posix() + '\n' for p in paths))
     manifest.chmod(0o644)

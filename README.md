@@ -4,7 +4,7 @@ Self-hosted bounded human–AI work with immutable source snapshots, explicit ve
 
 SVE author: **Dr. Artiom A. Kovnatsky**. TFW: **Sanzhar Aubakirov**, [trace-first-starter](https://github.com/saubakirov/trace-first-starter). This repository is an independent integration, not upstream endorsement or native TFW Full schema conformance.
 
-Primary license: **SVE License v6.0**, operative text in [LICENSE](LICENSE). The supplied TFW starter retains its MIT license. Provenance and dependency notices: [PROVENANCE.json](PROVENANCE.json), [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md), [RUNTIME_DEPENDENCIES.json](RUNTIME_DEPENDENCIES.json).
+Primary license: **SVE License v7.0** (LicenseRef-SVE-7.0), operative text in [LICENSE](LICENSE), [signed text](https://archive.org/details/sve-meta-license-v-7-0). Signed and published on 2 January 2027; in force for earlier works too, with Author adaptations possible until 22 March 2027, 22:22 CET. The supplied TFW starter retains its MIT license. Provenance and dependency notices: [PROVENANCE.json](PROVENANCE.json), [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md), [RUNTIME_DEPENDENCIES.json](RUNTIME_DEPENDENCIES.json).
 
 ## Documentation
 

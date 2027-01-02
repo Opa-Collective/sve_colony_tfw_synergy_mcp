@@ -3,7 +3,7 @@
 No WASI, imports, sockets, clocks, files or credentials are exposed to a guest.
 The process environment is reduced; Linux CPU/address-space limits complement
 Wasmtime linear-memory/fuel limits and a parent wall deadline.
-SVE License v6.0; Wasmtime is Apache-2.0 WITH LLVM-exception.
+SVE License v7.0; Wasmtime is Apache-2.0 WITH LLVM-exception.
 """
 import base64
 import io

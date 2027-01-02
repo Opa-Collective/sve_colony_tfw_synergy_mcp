@@ -1,6 +1,6 @@
 """SVE runtime realization of TFW continuity, bounded delegation and acceptance.
 
-SVE License v6.0. TFW concepts: Sanzhar Aubakirov, MIT;
+SVE License v7.0. TFW concepts: Sanzhar Aubakirov, MIT;
 https://github.com/saubakirov/trace-first-starter. See THIRD_PARTY_NOTICES.md.
 SQLite is authoritative here; Markdown is an explicitly read-only export.
 This adapter is not the native Git-based TFW Full implementation.

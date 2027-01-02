@@ -2,7 +2,7 @@
 
 Дополнение релиза v1.2: Synergy теперь связывает источник → сохранённый оригинал → неизменяемые цитируемые фрагменты → MCP/задачу → результат. Конкретная версия «еды» входит в одобряемый план; человек видит оригиналы, агент читает только закреплённый набор порциями. Есть local/S3 ingestion, CPU lexical search и проверяемая read-only food replica. Ни поиск, ни MCP, ни согласие агентов сами по себе не подтверждают истинность документа. Таблица ниже сохраняет более широкий контекст v1.1, механизмы которого остаются в v1.2.
 
-Основание: приложенный TFW starter 3.8.1 и его Philosophy of Trace/Project North Star, SVE Meta-License v5.5 и материалы SVE, весь SLE preprint v1.3 (47 страниц), исходный SVE Colony v0.9 и фактически реализованный v1.1. SVE — рамка проверки и ответственности; SLE — относящаяся к ней архитектурная программа исполнения. Их следует различать. Под Others понимаются разные классы решений, а не один универсальный соперник. Нет проведённых здесь сравнительных бенчмарков или доказательства превосходства.
+Основание: приложенный TFW starter 3.8.1 и его Philosophy of Trace/Project North Star, SVE License v7.0 и материалы SVE, весь SLE preprint v1.3 (47 страниц), исходный SVE Colony v0.9 и фактически реализованный v1.1. SVE — рамка проверки и ответственности; SLE — относящаяся к ней архитектурная программа исполнения. Их следует различать. Под Others понимаются разные классы решений, а не один универсальный соперник. Нет проведённых здесь сравнительных бенчмарков или доказательства превосходства.
 
 ## Четыре позиции
 
@@ -19,7 +19,7 @@
 | Продолжение / knowledge | Verified knowledge может накапливаться; сырой note не knowledge | Проверенное знание сохраняет условия применимости | Trace переносится; knowledge disposition остаётся explicit human consolidation | Память/RAG помогают извлечению, но сами не дают acceptance authority |
 | Цена | Proportional discipline; economics учитывает ресурсы и неопределённость | Цена ошибок, проверки, риска и ответственности | Gateway call/token/task budgets; локальный CPU/человек/подписки не объявлены invoice/ROI | Зрелые billing/observability инструменты могут дать более полную экономику |
 | Граница v1.1 | Native Assisted/Full starter независим и сохранён | SLE preprint — blueprint, не доказанная универсальная платформа | Одна P0-ячейка, no HA/P2P, no native Full schema claim, no safety certification | Для HA/distributed workflow/deploy maturity лучше использовать профильные продукты |
-| Лицензия | MIT, Sanzhar Aubakirov | SVE Meta-License v5.5 по требованию автора | Новая работа SVE v5.5; исходные TFW MIT права/notice сохранены | Зависит от конкретного проекта, модели и сервиса |
+| Лицензия | MIT, Sanzhar Aubakirov | SVE License v7.0 по требованию автора | Новая работа SVE v7.0; исходные TFW MIT права/notice сохранены | Зависит от конкретного проекта, модели и сервиса |
 
 ## В чём синергия
 
@@ -75,7 +75,7 @@ v1.1 связывает это конкретно: утверждённый plan
 
 - Приложенный SLE v1.3, Artiom A. Kovnatsky: все 47 страниц, особенно §§2–3, 10–12, 16–18, 20–23; hash в PROVENANCE.json.
 - TFW 3.8.1 / Sanzhar Aubakirov: неизменённый supplied starter, .tfw/README.md (Philosophy/North Star), conventions/workflows/economics; https://github.com/saubakirov/trace-first-starter.
-- SVE и working v5.5 text: https://github.com/skovnats/SVE-Systemic-Verification-Engineering; canonical registry https://zenodo.org/communities/sve. Новый registry record этим build не опубликован.
+- SVE и текст v7.0: https://archive.org/details/sve-meta-license-v-7-0; canonical registry https://codeberg.org/skovnats/sve-archive/src/branch/master/sve-license-registry. Новый registry record этим build не опубликован.
 - LangGraph: https://docs.langchain.com/oss/python/langgraph/overview; CrewAI: https://docs.crewai.com/en/concepts/flows.
 - Temporal: https://docs.temporal.io/workflow-execution; Argo: https://argo-rollouts.readthedocs.io/en/stable/features/canary/.
 - Debezium: https://debezium.io/documentation/reference/stable/transformations/outbox-event-router.html; Wasmtime: https://docs.wasmtime.dev/security.html.
